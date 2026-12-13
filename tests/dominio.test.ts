@@ -122,7 +122,6 @@ describe('la lista de archivos con la URL escrita a mano', () => {
     // CSS de impresión: `content:` no puede leer una constante de TypeScript.
     'src/styles/global.css',
     // Documentación.
-    'CLAUDE.md',
     'docs/MIGRACION-DOMINIO.md',
   ];
 

@@ -18,7 +18,7 @@ const t = getDictionary(lang).widgets;
 
 // El CTA lleva al silo del idioma de la página, no siempre al español: desde
 // una lección de /en/de/ mandaba a /es, sacando al usuario de su propio silo.
-const ctaHref = `/${userLang ?? ACTIVE_USER_LANGUAGES[0].id}`;
+const ctaHref = `/${userLang ?? ACTIVE_USER_LANGUAGES[0].id}/`;
 ---
 
 <DismissibleBar

@@ -161,7 +161,7 @@ Como el problema es de producción y no de comprensión, leer más portugués no
 arregla: hay que **producir**. Aprendé la palabra dentro de una frase que
 tengas que decir entera —_«Ela ficou embaraçada com o elogio»_— en vez de en una
 lista de dos columnas. Es lo que hacen las
-[lecciones de portugués A1](/es/pt/a1) de PolyLingua.
+[lecciones de portugués A1](/es/pt/a1/) de PolyLingua.
 
 Y anotá los tuyos, que con este idioma van a ser muchos. No es mala señal: cada
 uno que anotás es uno que dejaste de entender pasivamente y empezaste a usar.
@@ -196,4 +196,4 @@ aparecen _embaraçada_, _esquisito_ y _presunto_, sin contexto que te salve. Y
 antes de estudiar cualquier lista, decidí qué portugués querés: _rapariga_,
 _bica_ o _propina_ no se comportan igual en Lisboa que en São Paulo. La medida
 real de tu nivel es cuánto podés producir, no cuánto entendés. Empezá a
-producir en las [lecciones de portugués](/es/pt) de PolyLingua.
+producir en las [lecciones de portugués](/es/pt/) de PolyLingua.

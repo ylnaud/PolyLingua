@@ -6,22 +6,22 @@ const defaultUserLangHref = `/${ACTIVE_USER_LANGUAGES[0].id}`;
 ---
 
 <BaseLayout
-  title="Pagina no encontrada"
-  description="La pagina que buscas no existe o fue movida."
+  title="Página no encontrada"
+  description="La página que buscas no existe o fue movida."
   path="/404"
   noindex
 >
   <section class="container not-found-page">
     <span class="not-found-icon" aria-hidden="true">🔍</span>
-    <h1>Pagina no encontrada</h1>
+    <h1>Página no encontrada</h1>
     <p class="not-found-desc">
-      La pagina que buscas no existe, fue movida o la URL tiene un error. Prueba volver al inicio o
+      La página que buscas no existe, fue movida o la URL tiene un error. Prueba volver al inicio o
       buscar lo que necesitas.
     </p>
     <div class="not-found-actions">
       <a class="btn btn-primary" href="/">Ir al inicio</a>
-      <a class="btn btn-ghost" href={defaultUserLangHref}>Idiomas</a>
-      <a class="btn btn-ghost" href="/buscar">Buscar</a>
+      <a class="btn btn-ghost" href={`${defaultUserLangHref}/`}>Idiomas</a>
+      <a class="btn btn-ghost" href="/buscar/">Buscar</a>
     </div>
   </section>
 </BaseLayout>

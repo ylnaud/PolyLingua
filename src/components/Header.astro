@@ -30,9 +30,9 @@ const siloHref = `/${userLang}`;
       <span class="logo-text">PolyLingua</span>
     </a>
     <nav class="nav-desktop" aria-label={t.header.navAria}>
-      <a href={siloHref}>{t.header.nav.idiomas}</a>
-      <a href="/buscar">{t.header.nav.buscar}</a>
-      <a href="/blog">{t.header.nav.blog}</a>
+      <a href={`${siloHref}/`}>{t.header.nav.idiomas}</a>
+      <a href="/buscar/">{t.header.nav.buscar}</a>
+      <a href="/blog/">{t.header.nav.blog}</a>
       <a href="/#por-que">{t.header.nav.porQue}</a>
       <a href="/#faq">{t.header.nav.faq}</a>
     </nav>
@@ -46,34 +46,34 @@ const siloHref = `/${userLang}`;
         <div class="tools-panel">
           <a
             class="tools-link"
-            href={`${siloHref}/repasar`}
+            href={`${siloHref}/repasar/`}
             data-astro-reload
             aria-label={t.header.tools.repasarAria}>📚 {t.header.tools.repasar}</a
           >
           <a
             class="tools-link"
-            href={`${siloHref}/vocabulario`}
+            href={`${siloHref}/vocabulario/`}
             data-astro-reload
             aria-label={t.header.tools.vocabularioAria}>📖 {t.header.tools.vocabulario}</a
           >
           <a
             class="tools-link"
-            href={`${siloHref}/practica-libre`}
+            href={`${siloHref}/practica-libre/`}
             data-astro-reload
             aria-label={t.header.tools.practicaLibreAria}>🎲 {t.header.tools.practicaLibre}</a
           >
           <a
             class="tools-link"
-            href={`${siloHref}/ahorcado`}
+            href={`${siloHref}/ahorcado/`}
             data-astro-reload
             aria-label={t.header.tools.ahorcadoAria}>🔤 {t.header.tools.ahorcado}</a
           >
-          <a class="tools-link" href="/logros" aria-label={t.header.tools.logrosAria}
+          <a class="tools-link" href="/logros/" aria-label={t.header.tools.logrosAria}
             >🏆 {t.header.tools.logros}</a
           >
           <a
             class="tools-link"
-            href={headerLang ? `${siloHref}/${headerLang}/mis-errores` : siloHref}
+            href={headerLang ? `${siloHref}/${headerLang}/mis-errores/` : `${siloHref}/`}
             data-header-errors
             hidden={!headerLang}
             aria-label={t.header.tools.misErroresAria}>❌ {t.header.tools.misErrores}</a
@@ -84,7 +84,7 @@ const siloHref = `/${userLang}`;
       </details>
       <SoundToggle userLang={userLang} />
       <ThemeToggle userLang={userLang} />
-      <a class="btn btn-primary cta" href={siloHref}>{t.header.ctaStart}</a>
+      <a class="btn btn-primary cta" href={`${siloHref}/`}>{t.header.ctaStart}</a>
     </div>
   </div>
 </header>
@@ -94,9 +94,13 @@ const siloHref = `/${userLang}`;
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--glass-shadow);
   }
 
   .bar {
@@ -187,8 +191,11 @@ const siloHref = `/${userLang}`;
     width: 44px;
     height: 44px;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
     cursor: pointer;
     font-size: 1.1rem;
     line-height: 1;
@@ -222,10 +229,14 @@ const siloHref = `/${userLang}`;
     gap: 0.15rem;
     min-width: 220px;
     padding: 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-card);
-    box-shadow: var(--shadow-card-hover);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--glass-shadow);
   }
 
   .tools-link {
@@ -280,7 +291,7 @@ const siloHref = `/${userLang}`;
     if (!errLink) return;
     const { userLang, targetLang } = parseSiloPath(location.pathname);
     if (userLang && targetLang) {
-      errLink.href = `/${userLang}/${targetLang}/mis-errores`;
+      errLink.href = `/${userLang}/${targetLang}/mis-errores/`;
       errLink.hidden = false;
     } else {
       errLink.hidden = true;

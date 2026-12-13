@@ -139,4 +139,4 @@ en esa frase. Es la pregunta que el español nunca te obligó a hacerte, y la qu
 `hin` y `her` dejen de ser adivinanza.
 
 Estos adverbios son la última pieza del sistema de preposiciones. El mapa completo está en
-la **[guía de preposiciones alemanas](/es/de/b1/guia-preposiciones-alemanas)**.
+la **[guía de preposiciones alemanas](/es/de/b1/guia-preposiciones-alemanas/)**.

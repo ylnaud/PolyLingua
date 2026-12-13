@@ -136,4 +136,4 @@ tendencia fuerte, pero no una regla:
 - neutras: das Auge, das Ende
 
 Ya casi está. Queda el género que no existe en español:
-**[das, el neutro](/es/de/a1/articulo-das-neutro)**.
+**[das, el neutro](/es/de/a1/articulo-das-neutro/)**.

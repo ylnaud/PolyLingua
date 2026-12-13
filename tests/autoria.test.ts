@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
+import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { AUTHOR } from '../src/data/author';
@@ -12,7 +13,6 @@ import { AUTHOR } from '../src/data/author';
 // tests comprueban que los cuatro siguen diciendo lo mismo, que es la parte
 // que se desincroniza sola.
 const DIST = join(process.cwd(), 'dist');
-const hayBuild = existsSync(DIST);
 
 /** Extrae los objetos JSON-LD de una página del build. */
 function jsonLd(rel: string): unknown[] {
@@ -28,7 +28,17 @@ const nodo = (nodos: unknown[], tipo: string) =>
   nodos.find((n) => (n as { '@type'?: string })['@type'] === tipo) as
     Record<string, unknown> | undefined;
 
-describe.skipIf(!hayBuild)('autoría', () => {
+describe('autoría', () => {
+  // Antes esto era `describe.skipIf(!existsSync(DIST))`, evaluado al cargar el
+  // módulo. En un clon frío, sin `dist/`, los cinco tests se saltaban EN
+  // SILENCIO y la suite salía verde igual: un candado que no cierra no avisa
+  // de que no está cerrando. Se construye el sitio si hace falta, como hacen
+  // el resto de los tests que leen el build.
+  beforeAll(() => {
+    if (existsSync(join(DIST, 'index.html'))) return;
+    execSync('npx astro build', { cwd: join(DIST, '..'), timeout: 300_000 });
+  }, 300_000);
+
   it('/acerca nombra a la persona y emite su nodo Person', () => {
     const html = readFileSync(join(DIST, 'acerca/index.html'), 'utf8');
     expect(html).toContain(AUTHOR.name);
@@ -38,7 +48,7 @@ describe.skipIf(!hayBuild)('autoría', () => {
     expect(persona!.name).toBe(AUTHOR.name);
     // El @id es lo que permite que el `author` de cada post apunte acá en vez
     // de repetir el nombre suelto. Si cambia, hay que cambiarlo en los dos.
-    expect(String(persona!['@id'])).toMatch(/\/acerca#autor$/);
+    expect(String(persona!['@id'])).toMatch(/\/acerca\/#autor$/);
   });
 
   it('/acerca declara cómo se produce el contenido', () => {
@@ -62,7 +72,9 @@ describe.skipIf(!hayBuild)('autoría', () => {
       const autor = post!.author as Record<string, unknown>;
       expect(autor['@type'], `${p}: el autor no es una persona`).toBe('Person');
       expect(autor.name, `${p}: nombre de autor distinto`).toBe(AUTHOR.name);
-      expect(String(autor['@id']), `${p}: el autor no apunta a /acerca`).toMatch(/\/acerca#autor$/);
+      expect(String(autor['@id']), `${p}: el autor no apunta a /acerca`).toMatch(
+        /\/acerca\/#autor$/,
+      );
 
       // El publisher sí es la marca: escribir y editar son cosas distintas
       // aunque hoy las haga la misma persona.
@@ -83,6 +95,6 @@ describe.skipIf(!hayBuild)('autoría', () => {
   it('existe la página de términos y se llega a ella desde /acerca', () => {
     expect(existsSync(join(DIST, 'terminos/index.html'))).toBe(true);
     const html = readFileSync(join(DIST, 'acerca/index.html'), 'utf8');
-    expect(html).toContain('href="/terminos"');
+    expect(html).toContain('href="/terminos/"');
   });
 });

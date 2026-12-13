@@ -31,9 +31,9 @@ const hasSpanishGlossTools = userLang === SPANISH_GLOSS_USER_LANG;
 
 const tabs = [
   { href: '/', icon: '🏠', label: t.bottomNav.tabs.inicio },
-  { href: siloHref, icon: '📚', label: t.bottomNav.tabs.idiomas },
-  { href: `${siloHref}/repasar`, icon: '🔁', label: t.bottomNav.tabs.repasar, reload: true },
-  { href: '/logros', icon: '🏆', label: t.bottomNav.tabs.logros },
+  { href: `${siloHref}/`, icon: '📚', label: t.bottomNav.tabs.idiomas },
+  { href: `${siloHref}/repasar/`, icon: '🔁', label: t.bottomNav.tabs.repasar, reload: true },
+  { href: '/logros/', icon: '🏆', label: t.bottomNav.tabs.logros },
 ];
 ---
 
@@ -73,17 +73,17 @@ const tabs = [
     <div class="sheet-group">
       <p class="sheet-group-label">{t.bottomNav.groups.practicar}</p>
       <div class="sheet-group-links">
-        <a href="/buscar" class="sheet-link"
+        <a href="/buscar/" class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🔎</span>{
             t.bottomNav.links.buscarLecciones
           }</a
         >
-        <a href={`${siloHref}/situaciones`} data-astro-reload class="sheet-link"
+        <a href={`${siloHref}/situaciones/`} data-astro-reload class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🗺️</span>{t.bottomNav.links.situaciones}</a
         >
         {
           hasSpanishGlossTools && (
-            <a href={`${siloHref}/dialogos`} data-astro-reload class="sheet-link">
+            <a href={`${siloHref}/dialogos/`} data-astro-reload class="sheet-link">
               <span class="sheet-icon" aria-hidden="true">
                 💬
               </span>
@@ -91,23 +91,23 @@ const tabs = [
             </a>
           )
         }
-        <a href={`${siloHref}/vocabulario`} data-astro-reload class="sheet-link"
+        <a href={`${siloHref}/vocabulario/`} data-astro-reload class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">📖</span>{t.bottomNav.links.vocabulario}</a
         >
-        <a href={`${siloHref}/practica-libre`} data-astro-reload class="sheet-link"
+        <a href={`${siloHref}/practica-libre/`} data-astro-reload class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🎲</span>{t.bottomNav.links.practicaLibre}</a
         >
-        <a href={`${siloHref}/ahorcado`} data-astro-reload class="sheet-link"
+        <a href={`${siloHref}/ahorcado/`} data-astro-reload class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🔤</span>{t.bottomNav.links.ahorcado}</a
         >
-        <a href={`${siloHref}/pronunciacion`} data-astro-reload class="sheet-link"
+        <a href={`${siloHref}/pronunciacion/`} data-astro-reload class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🗣️</span>{
             t.bottomNav.links.escucharRepetir
           }</a
         >
         {
           hasSpanishGlossTools && (
-            <a href={`${siloHref}/generador-frases`} data-astro-reload class="sheet-link">
+            <a href={`${siloHref}/generador-frases/`} data-astro-reload class="sheet-link">
               <span class="sheet-icon" aria-hidden="true">
                 🧩
               </span>
@@ -122,20 +122,20 @@ const tabs = [
       <p class="sheet-group-label">{t.bottomNav.groups.tuProgreso}</p>
       <div class="sheet-group-links">
         <a
-          href={navLang ? `${siloHref}/${navLang}/mis-errores` : siloHref}
+          href={navLang ? `${siloHref}/${navLang}/mis-errores/` : `${siloHref}/`}
           data-sheet-errors
           class="sheet-link"
           hidden={!navLang}
           ><span class="sheet-icon" aria-hidden="true">❌</span>{t.bottomNav.links.misErrores}</a
         >
         <a
-          href={navLang ? `${siloHref}/${navLang}/gramatica` : siloHref}
+          href={navLang ? `${siloHref}/${navLang}/gramatica/` : `${siloHref}/`}
           data-sheet-grammar
           class="sheet-link"
           hidden={!navLang}
           ><span class="sheet-icon" aria-hidden="true">📝</span>{t.bottomNav.links.gramatica}</a
         >
-        <a href="/logros#backup" class="sheet-link"
+        <a href="/logros/#backup" class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">💾</span>{
             t.bottomNav.links.copiaSeguridad
           }</a
@@ -148,7 +148,7 @@ const tabs = [
       <div class="sheet-group-links">
         {
           hasSpanishGlossTools && (
-            <a href={`${siloHref}/recursos`} data-astro-reload class="sheet-link">
+            <a href={`${siloHref}/recursos/`} data-astro-reload class="sheet-link">
               <span class="sheet-icon" aria-hidden="true">
                 📻
               </span>
@@ -156,10 +156,10 @@ const tabs = [
             </a>
           )
         }
-        <a href={`${siloHref}/diario`} data-astro-reload class="sheet-link"
+        <a href={`${siloHref}/diario/`} data-astro-reload class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">✍️</span>{t.bottomNav.links.diario}</a
         >
-        <a href="/blog" class="sheet-link"
+        <a href="/blog/" class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">📰</span>{t.bottomNav.links.blog}</a
         >
       </div>
@@ -191,7 +191,7 @@ const tabs = [
   </div>
 
   <div class="sheet-footer">
-    <a href={siloHref} class="sheet-link cta">{t.bottomNav.ctaStart}</a>
+    <a href={`${siloHref}/`} class="sheet-link cta">{t.bottomNav.ctaStart}</a>
   </div>
 </dialog>
 
@@ -385,11 +385,11 @@ const tabs = [
     const gramLink = dialog.querySelector('[data-sheet-grammar]') as HTMLAnchorElement | null;
     if (userLang && targetLang) {
       if (errLink) {
-        errLink.href = `/${userLang}/${targetLang}/mis-errores`;
+        errLink.href = `/${userLang}/${targetLang}/mis-errores/`;
         errLink.hidden = false;
       }
       if (gramLink) {
-        gramLink.href = `/${userLang}/${targetLang}/gramatica`;
+        gramLink.href = `/${userLang}/${targetLang}/gramatica/`;
         gramLink.hidden = false;
       }
     } else {

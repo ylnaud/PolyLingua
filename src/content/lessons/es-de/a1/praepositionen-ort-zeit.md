@@ -116,4 +116,4 @@ Son tan naturales que nadie dice la versión larga. Apréndetelas como palabras 
 - _In 8 Uhr_ — La hora va con **um**, no con "in".
 
 📘 Todas las preposiciones alemanas juntas, ordenadas por caso, en la
-**[guía completa de preposiciones](/es/de/b1/guia-preposiciones-alemanas)**.
+**[guía completa de preposiciones](/es/de/b1/guia-preposiciones-alemanas/)**.

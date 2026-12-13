@@ -41,7 +41,9 @@ const dict = getDictionary((userLang ?? ACTIVE_USER_LANGUAGES[0].id) as never);
             Prettier no puede partirlo en varias líneas y meter espacios
             sueltos dentro del enlace. */}
         {item.href ? (
-          <a href={item.href}>{item.flag ? `${item.flag} ${item.name}` : item.name}</a>
+          <a href={item.href.endsWith('/') ? item.href : `${item.href}/`}>
+            {item.flag ? `${item.flag} ${item.name}` : item.name}
+          </a>
         ) : (
           <span>{item.flag ? `${item.flag} ${item.name}` : item.name}</span>
         )}

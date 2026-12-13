@@ -208,6 +208,7 @@ export function buildItemFieldset(entry: SrsEntry, index: number): HTMLFieldSetE
           'data-side': 'left',
           'data-pair': String(pi),
           'data-value': pair.right,
+          'aria-pressed': 'false',
         },
         pair.left,
       );
@@ -240,6 +241,7 @@ export function buildItemFieldset(entry: SrsEntry, index: number): HTMLFieldSetE
             'data-side': 'right',
             'data-pair': String(pi),
             'data-value': pairs[pi].right,
+            'aria-pressed': 'false',
           },
           pairs[pi].right,
         ),
@@ -259,6 +261,7 @@ export function buildItemFieldset(entry: SrsEntry, index: number): HTMLFieldSetE
         'data-order-assembled': '',
         'data-answer': data.sentence,
         'aria-label': textos().fraseConstruyendo,
+        role: 'status',
       }),
     );
     const words = (data.sentence as string).split(' ');

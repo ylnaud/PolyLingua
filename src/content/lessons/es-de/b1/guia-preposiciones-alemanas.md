@@ -130,7 +130,7 @@ Rigen **Dativ** cuando responden "¿dónde?" (ubicación estática) y **Akkusati
 **Recordá:** Wo? (¿dónde? = estático) → Dativ. Wohin? (¿a dónde? = movimiento) → Akkusativ.
 
 📘 Explicadas paso a paso en
-**[Wechselpräpositionen](/es/de/a2/wechselpraepositionen)**.
+**[Wechselpräpositionen](/es/de/a2/wechselpraepositionen/)**.
 
 ## 2. Preposiciones de lugar con caso fijo
 
@@ -143,8 +143,8 @@ Rigen **Dativ** cuando responden "¿dónde?" (ubicación estática) y **Akkusati
 | durch       | a través de                      | Akkusativ | Wir gehen **durch den** Park.           |
 | gegenüber   | en frente de                     | Dativ     | Die Bank ist **gegenüber der** Kirche.  |
 
-📘 Practicalas en **[preposiciones de lugar y tiempo](/es/de/a1/praepositionen-ort-zeit)**
-y **[preposiciones fijas](/es/de/a2/praepositionen-fest)**.
+📘 Practicalas en **[preposiciones de lugar y tiempo](/es/de/a1/praepositionen-ort-zeit/)**
+y **[preposiciones fijas](/es/de/a2/praepositionen-fest/)**.
 
 ## 3. Preposiciones cultas (rigen Genitiv)
 
@@ -158,14 +158,14 @@ Típicas de registro formal y escrito:
 | unterhalb   | por debajo de            | Die Höhle liegt **unterhalb des** Berges.           |
 | unweit      | no lejos de, cerca de    | **Unweit von hier** gibt es einen Supermarkt.       |
 
-📘 Con sus casos y ejemplos en **[preposiciones con Genitiv](/es/de/b2/praepositionen-genitiv)**.
+📘 Con sus casos y ejemplos en **[preposiciones con Genitiv](/es/de/b2/praepositionen-genitiv/)**.
 
 ## 4. Adverbios de dirección (hin, her, da-)
 
 `hin` se aleja del que habla y `her` se acerca; `da-` + preposición quiere decir «eso»
 sin repetirlo (dahinter = detrás de eso). Es el único bloque de esta guía que no cabía en
 un párrafo, así que tiene página propia:
-**[hin y her en alemán](/es/de/b1/hin-her-adverbios)**.
+**[hin y her en alemán](/es/de/b1/hin-her-adverbios/)**.
 
 ## 5. Preposiciones de uso general (memorizalas con su caso)
 
@@ -180,7 +180,7 @@ un párrafo, así que tiene página propia:
 | bis         | hasta (tiempo/lugar)    | Akkusativ | Ich bleibe **bis** morgen.                |
 | trotz       | a pesar de              | Genitiv   | **Trotz des** Regens spielen wir Fußball. |
 
-📘 Las de caso fijo, una por una, en **[preposiciones fijas](/es/de/a2/praepositionen-fest)**.
+📘 Las de caso fijo, una por una, en **[preposiciones fijas](/es/de/a2/praepositionen-fest/)**.
 
 ## 6. Expresiones útiles con preposiciones
 
@@ -195,7 +195,7 @@ Combinaciones fijas muy comunes en alemán formal y de todos los días:
 | in Bezug auf    | en relación con   | **In Bezug auf** deine Frage: Ja, das stimmt.      |
 | anstatt         | en lugar de       | Ich bleibe zu Hause **anstatt** ins Kino zu gehen. |
 
-📘 Más expresiones hechas en **[idiomática con preposiciones](/es/de/c2/praepositionale-idiomatik)**.
+📘 Más expresiones hechas en **[idiomática con preposiciones](/es/de/c2/praepositionale-idiomatik/)**.
 
 ## 7. Preposiciones con dos usos: lugar Y tiempo
 
@@ -209,7 +209,7 @@ Las mismas preposiciones cambian de sentido (y a veces de caso) según el contex
 | vor         | Er steht **vor der** Tür.           | Ich muss **vor der** Arbeit gehen.   |
 | unter       | Die Katze liegt **unter dem** Bett. | Wir treffen uns **unter der** Woche. |
 
-📘 Desde cero en **[preposiciones de lugar y tiempo](/es/de/a1/praepositionen-ort-zeit)**.
+📘 Desde cero en **[preposiciones de lugar y tiempo](/es/de/a1/praepositionen-ort-zeit/)**.
 
 ## Consejos finales
 
@@ -222,10 +222,10 @@ Las mismas preposiciones cambian de sentido (y a veces de caso) según el contex
 
 Esta guía es el mapa; cada pieza se aprende en su propia lección:
 
-- **[Preposiciones de lugar y tiempo](/es/de/a1/praepositionen-ort-zeit)** — por dónde empezar.
-- **[Preposiciones fijas](/es/de/a2/praepositionen-fest)** — las que siempre van con el mismo caso.
-- **[Wechselpräpositionen](/es/de/a2/wechselpraepositionen)** — las nueve que cambian según haya movimiento.
-- **[Verbos con preposición](/es/de/b1/verben-mit-praepositionen)** — warten auf, denken an, sich freuen über.
-- **[hin y her](/es/de/b1/hin-her-adverbios)** — la dirección respecto a quien habla.
-- **[Preposiciones con Genitiv](/es/de/b2/praepositionen-genitiv)** — trotz, wegen, während.
-- **[Preposiciones académicas](/es/de/c1/praepositionen-akademisch)** — hinsichtlich, gemäß, infolge.
+- **[Preposiciones de lugar y tiempo](/es/de/a1/praepositionen-ort-zeit/)** — por dónde empezar.
+- **[Preposiciones fijas](/es/de/a2/praepositionen-fest/)** — las que siempre van con el mismo caso.
+- **[Wechselpräpositionen](/es/de/a2/wechselpraepositionen/)** — las nueve que cambian según haya movimiento.
+- **[Verbos con preposición](/es/de/b1/verben-mit-praepositionen/)** — warten auf, denken an, sich freuen über.
+- **[hin y her](/es/de/b1/hin-her-adverbios/)** — la dirección respecto a quien habla.
+- **[Preposiciones con Genitiv](/es/de/b2/praepositionen-genitiv/)** — trotz, wegen, während.
+- **[Preposiciones académicas](/es/de/c1/praepositionen-akademisch/)** — hinsichtlich, gemäß, infolge.

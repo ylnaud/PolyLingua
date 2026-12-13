@@ -129,8 +129,8 @@ const noindex = isNoindexRoute(path);
     <Breadcrumbs
       userLang={userLang}
       items={[
-        { name: dict.silo.idiomas, href: `/${userLang}` },
-        { name: langName, flag: languageMeta?.flag, href: `/${userLang}/${targetLang}` },
+        { name: dict.silo.idiomas, href: `/${userLang}/` },
+        { name: langName, flag: languageMeta?.flag, href: `/${userLang}/${targetLang}/` },
         { name },
       ]}
     />

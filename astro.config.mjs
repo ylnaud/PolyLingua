@@ -14,7 +14,7 @@ function isNoindexPage(pageUrl) {
   return isNoindexRoute(new URL(pageUrl).pathname);
 }
 
-// Los silos de un idioma de interfaz inactivo (hoy /de/*, /en/*) se generan y
+// Los silos de un idioma de interfaz inactivo (hoy /de/*) se generan y
 // se publican, pero NO se anuncian en el sitemap. Motivo: mientras el idioma
 // esté inactivo, LanguageSelector lo muestra como "Próximamente" y ninguna
 // página enlaza a ese silo — quedan huérfanas. Encima el <html lang> lo
@@ -55,6 +55,11 @@ function isLegacyRedirectPage(pageUrl) {
 
 export default defineConfig({
   site: SITE_URL,
+  // Forma canónica única: con barra final, como ya servían Cloudflare
+  // (html_handling auto-trailing-slash) y el sitemap. Sin esto, canonical,
+  // hreflang y enlaces internos apuntaban a la URL sin barra, que responde
+  // 307 hacia la versión con barra.
+  trailingSlash: 'always',
   integrations: [
     sitemap({
       filter: (page) =>
@@ -66,7 +71,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   redirects: {
-    '/niveles': '/es/de',
+    '/niveles': '/es/de/',
   },
   prefetch: {
     prefetchAll: true,

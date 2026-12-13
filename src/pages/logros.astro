@@ -145,7 +145,7 @@ const lessonCounts = Object.fromEntries(
       <div class="sprint-days" data-sprint-days aria-hidden="true"></div>
       <p class="sprint-status" data-sprint-status></p>
       <div class="sprint-actions">
-        <a class="btn btn-primary" data-sprint-go href={`/${defaultUserLang}/repasar`}
+        <a class="btn btn-primary" data-sprint-go href={`/${defaultUserLang}/repasar/`}
           >Ir a repasar este tema</a
         >
         <button type="button" class="btn btn-ghost" data-sprint-end>Terminar sprint</button>
@@ -325,7 +325,7 @@ const lessonCounts = Object.fromEntries(
 
       const card = document.createElement('a');
       card.className = 'lang-progress-card';
-      card.href = `/${defaultUserLang}/${lang.id}`;
+      card.href = `/${defaultUserLang}/${lang.id}/`;
 
       const head = document.createElement('span');
       head.className = 'lang-progress-head-row';
@@ -454,7 +454,7 @@ const lessonCounts = Object.fromEntries(
 
       const a = document.createElement('a');
       a.className = 'pending-link';
-      a.href = `/${defaultUserLang}/${row.lang}/repasar?tema=${encodeURIComponent(row.topic)}`;
+      a.href = `/${defaultUserLang}/${row.lang}/repasar/?tema=${encodeURIComponent(row.topic)}`;
       a.dataset.astroReload = 'true';
 
       const info = document.createElement('span');
@@ -531,7 +531,7 @@ const lessonCounts = Object.fromEntries(
       done >= SPRINT_LENGTH_DAYS
         ? `¡Sprint completado! Practicaste ${done} de ${SPRINT_LENGTH_DAYS} días.`
         : `Practicaste ${done} de ${SPRINT_LENGTH_DAYS} días.`;
-    goLink.href = `/${defaultUserLang}/${sprint.lang}/repasar?tema=${encodeURIComponent(sprint.topic)}`;
+    goLink.href = `/${defaultUserLang}/${sprint.lang}/repasar/?tema=${encodeURIComponent(sprint.topic)}`;
   }
 
   function initSprintCard() {
@@ -594,7 +594,8 @@ const lessonCounts = Object.fromEntries(
           !window.confirm('Esto va a reemplazar tu progreso actual con el importado. ¿Continuar?')
         )
           return;
-        importAll(parsed as Record<string, unknown>);
+        if (!importAll(parsed as Record<string, unknown>))
+          throw new Error('backup vacío o inválido');
         status.textContent = '✅ Progreso importado. Recargando…';
         window.setTimeout(() => window.location.reload(), 600);
       } catch {

@@ -70,10 +70,10 @@ la que `der` a veces aparece como `den` o `dem`.
 
 ## Las dos preguntas clave
 
-| Caso                                                | La pregunta que te hacés   | Ejemplo              |
-| --------------------------------------------------- | -------------------------- | -------------------- |
-| **[Akkusativ](/es/de/a2/akkusativ-caso-acusativo)** | ¿QUÉ doy, veo o compro?    | den Ball (la pelota) |
-| **[Dativ](/es/de/a2/dativ-caso-dativo)**            | ¿A QUIÉN se lo doy o digo? | dem Kind (al niño)   |
+| Caso                                                 | La pregunta que te hacés   | Ejemplo              |
+| ---------------------------------------------------- | -------------------------- | -------------------- |
+| **[Akkusativ](/es/de/a2/akkusativ-caso-acusativo/)** | ¿QUÉ doy, veo o compro?    | den Ball (la pelota) |
+| **[Dativ](/es/de/a2/dativ-caso-dativo/)**            | ¿A QUIÉN se lo doy o digo? | dem Kind (al niño)   |
 
 En una frase con las dos cosas, aparecen los dos a la vez:
 
@@ -84,9 +84,9 @@ Le doy      al niño                          la pelota.
 
 ## La diferencia práctica
 
-- En **[Akkusativ](/es/de/a2/akkusativ-caso-acusativo)** solo cambia el masculino:
+- En **[Akkusativ](/es/de/a2/akkusativ-caso-acusativo/)** solo cambia el masculino:
   `der` → `den`. Femenino, neutro y plural se quedan igual.
-- En **[Dativ](/es/de/a2/dativ-caso-dativo)** cambian los cuatro, y en plural el
+- En **[Dativ](/es/de/a2/dativ-caso-dativo/)** cambian los cuatro, y en plural el
   sustantivo suma una `-n`.
 
 Cada uno tiene su página con las tablas completas, los verbos que lo piden y las

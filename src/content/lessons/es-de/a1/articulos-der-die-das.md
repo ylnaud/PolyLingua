@@ -80,11 +80,11 @@ Piensa en cada género como un color:
 Cada uno tiene sus propias categorías y terminaciones, y son bastantes. Por eso los verás
 **uno por uno** en las tres páginas siguientes, con sus tablas y sus ejercicios:
 
-- **[der](/es/de/a1/articulo-der-masculino)** — personas masculinas, días, meses, y las
+- **[der](/es/de/a1/articulo-der-masculino/)** — personas masculinas, días, meses, y las
   terminaciones -ig, -ismus, -or…
-- **[die](/es/de/a1/articulo-die-femenino)** — personas femeninas y las terminaciones más
+- **[die](/es/de/a1/articulo-die-femenino/)** — personas femeninas y las terminaciones más
   fiables del idioma: -ung, -heit, -keit…
-- **[das](/es/de/a1/articulo-das-neutro)** — los diminutivos y las palabras
+- **[das](/es/de/a1/articulo-das-neutro/)** — los diminutivos y las palabras
   internacionales.
 
 ## La regla que nunca falla: el plural

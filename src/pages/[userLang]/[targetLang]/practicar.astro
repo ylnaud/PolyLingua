@@ -84,9 +84,9 @@ const pageStrings = {
     targetLang: targetLang!,
     restPath: '/practicar',
     breadcrumbs: [
-      { name: dict.silo.idiomas, href: `/${userLang}` },
-      { name: languageName, href: `/${userLang}/${targetLang}` },
-      { name: dict.tools.comun.practicar, href: `/${userLang}/${targetLang}/practicar` },
+      { name: dict.silo.idiomas, href: `/${userLang}/` },
+      { name: languageName, href: `/${userLang}/${targetLang}/` },
+      { name: dict.tools.comun.practicar, href: `/${userLang}/${targetLang}/practicar/` },
     ],
   }}
 >
@@ -106,7 +106,7 @@ const pageStrings = {
       <p class="empty-emoji">🌱</p>
       <h2>{t.vacioTitulo}</h2>
       <p>{t.vacioDesc}</p>
-      <a class="btn btn-primary" href={`/${userLang}/${targetLang}`}
+      <a class="btn btn-primary" href={`/${userLang}/${targetLang}/`}
         >{dict.tools.comun.verLecciones}</a
       >
     </div>

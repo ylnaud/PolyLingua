@@ -1,0 +1,60 @@
+# Redirecciones legacy reales (301) para Cloudflare Workers Static Assets.
+# Astro en SSG degrada Astro.redirect(...,301) a meta-refresh con 200; este
+# archivo se evalúa antes que los assets y devuelve el 301 de verdad.
+# Reglas estáticas primero, dinámicas después (límite Cloudflare).
+
+/ahorcado /es/ahorcado/ 301
+/ahorcado/ /es/ahorcado/ 301
+/dialogos /es/dialogos/ 301
+/dialogos/ /es/dialogos/ 301
+/diario /es/diario/ 301
+/diario/ /es/diario/ 301
+/generador-frases /es/generador-frases/ 301
+/generador-frases/ /es/generador-frases/ 301
+/practica-libre /es/practica-libre/ 301
+/practica-libre/ /es/practica-libre/ 301
+/pronunciacion /es/pronunciacion/ 301
+/pronunciacion/ /es/pronunciacion/ 301
+/recursos /es/recursos/ 301
+/recursos/ /es/recursos/ 301
+/repasar /es/repasar/ 301
+/repasar/ /es/repasar/ 301
+/situaciones /es/situaciones/ 301
+/situaciones/ /es/situaciones/ 301
+/vocabulario /es/vocabulario/ 301
+/vocabulario/ /es/vocabulario/ 301
+/niveles /es/de/ 301
+/niveles/ /es/de/ 301
+/idiomas /es/ 301
+/idiomas/ /es/ 301
+
+/idiomas/:lang/ahorcado /es/:lang/ahorcado/ 301
+/idiomas/:lang/ahorcado/ /es/:lang/ahorcado/ 301
+/idiomas/:lang/dialogos /es/:lang/dialogos/ 301
+/idiomas/:lang/dialogos/ /es/:lang/dialogos/ 301
+/idiomas/:lang/diario /es/:lang/diario/ 301
+/idiomas/:lang/diario/ /es/:lang/diario/ 301
+/idiomas/:lang/generador-frases /es/:lang/generador-frases/ 301
+/idiomas/:lang/generador-frases/ /es/:lang/generador-frases/ 301
+/idiomas/:lang/gramatica /es/:lang/gramatica/ 301
+/idiomas/:lang/gramatica/ /es/:lang/gramatica/ 301
+/idiomas/:lang/mis-errores /es/:lang/mis-errores/ 301
+/idiomas/:lang/mis-errores/ /es/:lang/mis-errores/ 301
+/idiomas/:lang/practica-libre /es/:lang/practica-libre/ 301
+/idiomas/:lang/practica-libre/ /es/:lang/practica-libre/ 301
+/idiomas/:lang/pronunciacion /es/:lang/pronunciacion/ 301
+/idiomas/:lang/pronunciacion/ /es/:lang/pronunciacion/ 301
+/idiomas/:lang/recursos /es/:lang/recursos/ 301
+/idiomas/:lang/recursos/ /es/:lang/recursos/ 301
+/idiomas/:lang/repasar /es/:lang/repasar/ 301
+/idiomas/:lang/repasar/ /es/:lang/repasar/ 301
+/idiomas/:lang/situaciones /es/:lang/situaciones/ 301
+/idiomas/:lang/situaciones/ /es/:lang/situaciones/ 301
+/idiomas/:lang/vocabulario /es/:lang/vocabulario/ 301
+/idiomas/:lang/vocabulario/ /es/:lang/vocabulario/ 301
+/idiomas/:lang/dialogos/:slug /es/:lang/dialogos/:slug/ 301
+/idiomas/:lang/dialogos/:slug/ /es/:lang/dialogos/:slug/ 301
+/niveles/:level /es/de/:level/ 301
+/niveles/:level/ /es/de/:level/ 301
+/niveles/:level/:slug /es/de/:level/:slug/ 301
+/niveles/:level/:slug/ /es/de/:level/:slug/ 301

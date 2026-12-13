@@ -48,11 +48,11 @@ const vocabPool = Array.from(
       <p class="empty-emoji">📭</p>
       <h2>{tt.vacioTitulo}</h2>
       <p>{fill(tt.vacioDesc, { lang: langName })}</p>
-      <a class="btn btn-primary" href={`/${userLang}/${lang}`}>{dict.tools.comun.verLecciones}</a>
+      <a class="btn btn-primary" href={`/${userLang}/${lang}/`}>{dict.tools.comun.verLecciones}</a>
     </div>
 
     <div class="card pron-game" data-pron-game data-lang={languageMeta?.bcp47} hidden>
-      <p class="pron-word" data-pron-word></p>
+      <p class="pron-word" data-pron-word lang={languageMeta?.bcp47} aria-live="polite"></p>
       <p class="pron-clue" data-pron-clue></p>
 
       <button type="button" class="btn btn-primary" data-pron-listen>{tt.escuchar}</button>

@@ -269,7 +269,7 @@ const t = getDictionary((userLang ?? ACTIVE_USER_LANGUAGES[0].id) as never).widg
       });
 
       pill.addEventListener('click', () => {
-        if (typeof dialog.showModal === 'function') dialog.showModal();
+        if (typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal();
       });
     }
 
@@ -288,8 +288,20 @@ const t = getDictionary((userLang ?? ACTIVE_USER_LANGUAGES[0].id) as never).widg
 
     refreshPill();
 
-    if (getGoalMinutes() === null && typeof dialog.showModal === 'function') {
-      window.setTimeout(() => dialog.showModal(), 400);
+    // Auto-apertura una sola vez por sesión: cerrarla con Escape (o sin
+    // elegir) no guarda meta, y sin esta guarda reaparecía en cada
+    // navegación. La píldora sigue abriéndola manualmente cuando se quiera.
+    let yaMostrado = false;
+    try {
+      yaMostrado = sessionStorage.getItem('polylingua-goal-prompt-shown') === 'true';
+    } catch {}
+    if (getGoalMinutes() === null && !yaMostrado && typeof dialog.showModal === 'function') {
+      try {
+        sessionStorage.setItem('polylingua-goal-prompt-shown', 'true');
+      } catch {}
+      window.setTimeout(() => {
+        if (dialog.isConnected && !dialog.open && getGoalMinutes() === null) dialog.showModal();
+      }, 400);
     }
   }
 

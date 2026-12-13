@@ -12,7 +12,7 @@ const t = getDictionary(userLang as never).cookies;
 
 <div class="cookie-notice" data-cookie-notice hidden role="status" aria-live="polite">
   <p>
-    <Fragment set:html={t.texto.replace('{enlace}', `<a href="/privacidad">${t.enlace}</a>`)} />
+    <Fragment set:html={t.texto.replace('{enlace}', `<a href="/privacidad/">${t.enlace}</a>`)} />
   </p>
   <button type="button" class="btn btn-primary" data-cookie-dismiss>{t.entendido}</button>
 </div>

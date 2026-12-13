@@ -57,11 +57,12 @@ function hrefFor(langId: UserLanguageId): string {
   const toolExists = !restIsSpanishOnly || langId === SPANISH_GLOSS_USER_LANG;
   const lessonExists =
     !lessonSlug || (!!targetLang && courseHasLesson(langId, targetLang, lessonLevel!, lessonSlug));
-  if (courseExists && toolExists && lessonExists) return `/${langId}/${targetLang}${restPath}`;
+  if (courseExists && toolExists && lessonExists)
+    return `/${langId}/${targetLang}${restPath.endsWith('/') ? restPath : `${restPath}/`}`;
   // Sin equivalente exacto: se cae al nivel si la ruta lo tenía, y si no al
   // catálogo. Mejor la página más cercana que existe que un 404.
-  if (courseExists && lessonLevel) return `/${langId}/${targetLang}/${lessonLevel}`;
-  return `/${langId}`;
+  if (courseExists && lessonLevel) return `/${langId}/${targetLang}/${lessonLevel}/`;
+  return `/${langId}/`;
 }
 
 // No hace falta prop: el idioma de interfaz ya sale de la propia URL, arriba.
@@ -79,12 +80,13 @@ const t = getDictionary(currentUserLang as never).widgets.selectorIdioma;
           <a
             class={lang.id === currentUserLang ? 'lang-option current' : 'lang-option'}
             href={hrefFor(lang.id)}
+            aria-current={lang.id === currentUserLang ? 'true' : undefined}
           >
-            <span aria-hidden="true">{lang.flag}</span> {lang.name}
+            <span aria-hidden="true">{lang.flag}</span> <span lang={lang.bcp47}>{lang.name}</span>
           </a>
         ) : (
           <span class="lang-option disabled" aria-disabled="true">
-            <span aria-hidden="true">{lang.flag}</span> {lang.name}
+            <span aria-hidden="true">{lang.flag}</span> <span lang={lang.bcp47}>{lang.name}</span>
             <em>{t.proximamente}</em>
           </span>
         ),
@@ -104,8 +106,11 @@ const t = getDictionary(currentUserLang as never).widgets.selectorIdioma;
     width: 44px;
     height: 44px;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
     cursor: pointer;
     font-size: 1.2rem;
     list-style: none;
@@ -133,10 +138,14 @@ const t = getDictionary(currentUserLang as never).widgets.selectorIdioma;
     gap: 0.15rem;
     min-width: 180px;
     padding: 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-card);
-    box-shadow: var(--shadow-card-hover);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--glass-shadow);
   }
 
   .lang-option {

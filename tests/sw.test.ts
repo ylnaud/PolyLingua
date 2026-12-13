@@ -44,11 +44,14 @@ describe('estrategia de páginas: red primero, sin colgarse', () => {
     timeoutMs?: number;
   }) {
     const guardadas: string[] = [];
+    const opcionesMatch: ({ ignoreSearch?: boolean } | undefined)[] = [];
     return {
       guardadas,
+      opcionesMatch,
       deps: {
         fetch: () => opciones.red(),
-        match: async (req: unknown) => {
+        match: async (req: unknown, opts?: { ignoreSearch?: boolean }) => {
+          opcionesMatch.push(opts);
           const clave = String(req);
           const cuerpo = opciones.enCache?.[clave];
           return cuerpo === undefined ? undefined : respuesta(cuerpo);
@@ -101,6 +104,15 @@ describe('estrategia de páginas: red primero, sin colgarse', () => {
       enCache: { '/es/de/a1': 'de la caché' },
     });
     expect(await (await redPrimeroSW('/es/de/a1', d)).text()).toBe('de la caché');
+  });
+
+  it('ignoreSearch solo en la raíz (PWA), no en páginas con query', async () => {
+    const raiz = deps({ red: async () => respuesta('ok') });
+    await redPrimeroSW('/?utm_source=pwa', raiz.deps);
+    expect(raiz.opcionesMatch[0]).toEqual({ ignoreSearch: true });
+    const tema = deps({ red: async () => respuesta('ok') });
+    await redPrimeroSW('/es/de/repasar/?tema=articulos', tema.deps);
+    expect(tema.opcionesMatch[0]).toEqual({ ignoreSearch: false });
   });
 
   it('sin red y sin caché de la página, sirve la página offline', async () => {

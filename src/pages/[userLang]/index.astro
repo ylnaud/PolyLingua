@@ -50,7 +50,7 @@ const structuredData = {
     item: {
       '@type': 'Course',
       name: `Curso de ${l.name}`,
-      url: `${siteURL}/${userLang}/${l.id}`,
+      url: `${siteURL}/${userLang}/${l.id}/`,
       inLanguage: l.id,
     },
   })),
@@ -65,7 +65,7 @@ const structuredData = {
   siloContext={{
     userLang,
     targetLang: '',
-    breadcrumbs: [{ name: t.idiomas, href: `/${userLang}` }],
+    breadcrumbs: [{ name: t.idiomas, href: `/${userLang}/` }],
   }}
 >
   <section class="container page-head">

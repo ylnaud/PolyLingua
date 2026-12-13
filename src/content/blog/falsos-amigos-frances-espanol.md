@@ -177,7 +177,7 @@ podés usarla.
 En francés, más que en ningún otro par, conviene **aprender la palabra dentro
 de la frase que la fija**: _J'attends le bus_ deja «attendre = esperar» pegado
 de una forma que una lista de dos columnas no consigue. Es lo que hacen las
-[lecciones de francés A1](/es/fr/a1) de PolyLingua — vocabulario en situación,
+[lecciones de francés A1](/es/fr/a1/) de PolyLingua — vocabulario en situación,
 no listas sueltas.
 
 Y anotá los tuyos. Los falsos amigos a medias son personales: dependen de qué
@@ -211,4 +211,4 @@ _supporter_. Nadie te corrige, porque te entienden igual, y por eso pueden
 quedarse años. La pregunta que hay que hacerse no es si la palabra significa lo
 mismo, sino si significa lo mismo **en este contexto**. Y del lado bueno están
 las terminaciones —-tion, -té, -eur—, que valen mil veces más que cualquier
-lista de cognados. Empezá en las [lecciones de francés](/es/fr) de PolyLingua.
+lista de cognados. Empezá en las [lecciones de francés](/es/fr/) de PolyLingua.

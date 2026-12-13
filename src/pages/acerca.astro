@@ -13,14 +13,14 @@ const structuredData = {
     {
       '@type': 'AboutPage',
       name: 'Acerca de PolyLingua',
-      url: `${siteURL}/acerca`,
-      mainEntity: { '@id': `${siteURL}/acerca#autor` },
+      url: `${siteURL}/acerca/`,
+      mainEntity: { '@id': `${siteURL}/acerca/#autor` },
     },
     {
       '@type': 'Person',
-      '@id': `${siteURL}/acerca#autor`,
+      '@id': `${siteURL}/acerca/#autor`,
       name: AUTHOR.name,
-      url: `${siteURL}/acerca`,
+      url: `${siteURL}/acerca/`,
       sameAs: [AUTHOR.github],
       knowsAbout: [
         'aprendizaje de idiomas',
@@ -90,10 +90,10 @@ const structuredData = {
     <h2>Por qué es gratis</h2>
     <p>
       No hay planes de pago ni cuentas de usuario: todo tu progreso se guarda en tu propio navegador
-      (puedes leer los detalles en la <a href="/privacidad">Política de privacidad</a>). El proyecto
-      se mantiene gratuito y, para poder seguir así a largo plazo, es posible que en el futuro se
-      muestren anuncios en la web. Hoy no hay ninguno, y tampoco hay enlaces de afiliado ni
-      contenido patrocinado.
+      (puedes leer los detalles en la <a href="/privacidad/">Política de privacidad</a>). El
+      proyecto se mantiene gratuito y, para poder seguir así a largo plazo, es posible que en el
+      futuro se muestren anuncios en la web. Hoy no hay ninguno, y tampoco hay enlaces de afiliado
+      ni contenido patrocinado.
     </p>
 
     <h2>Cómo avisar de un error</h2>
@@ -105,7 +105,7 @@ const structuredData = {
     </p>
 
     <p class="terminos-nota">
-      También puedes leer los <a href="/terminos">Términos de uso</a>.
+      También puedes leer los <a href="/terminos/">Términos de uso</a>.
     </p>
   </article>
 </BaseLayout>

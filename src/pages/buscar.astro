@@ -16,7 +16,7 @@ const searchManifest = allLessons.map((l) => {
     description: l.data.description,
     lang: l.data.language,
     level: l.data.level,
-    href: `/${userLang}/${l.data.language}/${l.data.level}/${slug}`,
+    href: `/${userLang}/${l.data.language}/${l.data.level}/${slug}/`,
   };
 });
 const siteURL = Astro.site!.origin;
@@ -27,7 +27,7 @@ const structuredData = {
   url: siteURL,
   potentialAction: {
     '@type': 'SearchAction',
-    target: `${siteURL}/buscar?q={search_term_string}`,
+    target: `${siteURL}/buscar/?q={search_term_string}`,
     'query-input': 'required name=search_term_string',
   },
 };
@@ -35,8 +35,9 @@ const structuredData = {
 
 <BaseLayout
   title="Buscar lecciones"
-  description="Busca entre más de 240 lecciones de alemán, inglés, francés, italiano y portugués por tema gramatical o palabra clave."
-  path="/buscar"
+  description="Busca entre 400 lecciones de alemán, inglés, francés, italiano y portugués por tema gramatical, título o palabra clave, gratis y sin registro."
+  path="/buscar/"
+  noindex
   structuredData={structuredData}
 >
   <section class="container search-head">
@@ -163,6 +164,10 @@ const structuredData = {
     }
 
     input.addEventListener('input', () => render(input.value));
+    // El SearchAction declarado en el JSON-LD promete /buscar/?q=...: hay que
+    // leerlo, o quien llega desde un buscador ve el buscador vacío.
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) input.value = q;
     render(input.value);
   }
 

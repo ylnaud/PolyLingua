@@ -70,7 +70,7 @@ const topicManifest = Object.fromEntries(topics.map((t) => [t.topic, t.lessonIds
           </div>
           <a
             class="btn btn-ghost grammar-cta"
-            href={`/${userLang}/${lang}/repasar?tema=${encodeURIComponent(entry.topic)}`}
+            href={`/${userLang}/${lang}/repasar/?tema=${encodeURIComponent(entry.topic)}`}
           >
             {dict.tools.comun.practicar}
           </a>

@@ -31,7 +31,7 @@ const dict = getDictionary(userLang as never);
 const t = dict.silo;
 const languageName = dict.languageNames[targetLang as keyof typeof dict.languageNames];
 const languageTagline = dict.languageTaglines[targetLang as keyof typeof dict.languageNames];
-const languageDescription =
+const languageDescriptionBase =
   dict.languageDescriptions[targetLang as keyof typeof dict.languageNames];
 const languageMeta = LANGUAGE_MAP[targetLang as keyof typeof LANGUAGE_MAP];
 const tsaEntry = tsaLangFor(userLang, targetLang as string);
@@ -62,25 +62,34 @@ for (const lvl of LEVELS) {
 
 const totalLessons = LEVELS.reduce((n, lvl) => n + levelLessonSlugs[lvl.id].length, 0);
 
+const courseTitle =
+  userLang === 'en'
+    ? `Learn ${languageName} free from A1 to C2`
+    : `Aprender ${languageName.toLowerCase()} gratis de A1 a C2`;
+const languageDescription =
+  languageDescriptionBase.length >= 130
+    ? languageDescriptionBase
+    : `${languageDescriptionBase} ${userLang === 'en' ? `${totalLessons} free lessons with interactive exercises.` : `${totalLessons} lecciones gratis con ejercicios interactivos.`}`;
+
 const firstLessonSlug = levelLessonSlugs['a1']?.[0];
 const defaultContinueHref = firstLessonSlug
-  ? `/${userLang}/${targetLang}/a1/${firstLessonSlug}`
-  : `/${userLang}/${targetLang}`;
+  ? `/${userLang}/${targetLang}/a1/${firstLessonSlug}/`
+  : `/${userLang}/${targetLang}/`;
 
 const siteURL = Astro.site!.origin;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Course',
-  name: `${languageName} — PolyLingua`,
+  name: courseTitle,
   description: languageDescription,
-  url: `${siteURL}/${userLang}/${targetLang}`,
+  url: `${siteURL}/${userLang}/${targetLang}/`,
   inLanguage: targetLang,
   provider: { '@type': 'Organization', name: 'PolyLingua', url: siteURL },
 };
 ---
 
 <BaseLayout
-  title={`${languageName} — PolyLingua`}
+  title={courseTitle}
   description={languageDescription}
   path={`/${userLang}/${targetLang}`}
   structuredData={structuredData}
@@ -90,8 +99,8 @@ const structuredData = {
     targetLang,
     restPath: '',
     breadcrumbs: [
-      { name: t.idiomas, href: `/${userLang}` },
-      { name: languageName, href: `/${userLang}/${targetLang}` },
+      { name: t.idiomas, href: `/${userLang}/` },
+      { name: languageName, href: `/${userLang}/${targetLang}/` },
     ],
   }}
 >
@@ -99,7 +108,7 @@ const structuredData = {
     <aside class="silo-aside" style={`--accent-c:${languageMeta.color}`}>
       <Breadcrumbs
         userLang={userLang}
-        items={[{ name: t.idiomas, href: `/${userLang}` }, { name: languageName }]}
+        items={[{ name: t.idiomas, href: `/${userLang}/` }, { name: languageName }]}
       />
 
       <h1 class="lang-title">
@@ -129,7 +138,7 @@ const structuredData = {
                 </span>
                 <span class="stat-label">{t.repaso}</span>
               </div>
-              <a class="stat stat-link" href={`/${userLang}/${targetLang}/mis-errores`}>
+              <a class="stat stat-link" href={`/${userLang}/${targetLang}/mis-errores/`}>
                 <span class="stat-num" data-stat-errors>
                   0
                 </span>
@@ -161,7 +170,7 @@ const structuredData = {
                 class="silo-link"
                 data-level-item
                 data-level-id={level.id}
-                href={`/${userLang}/${targetLang}/${level.id}`}
+                href={`/${userLang}/${targetLang}/${level.id}/`}
                 style={`--accent-c:${level.color}`}
               >
                 <span
@@ -201,7 +210,7 @@ const structuredData = {
         /* Solo para los cursos con habilidades definidas: la página de práctica
            adaptativa solo se genera para esos (ver practicar.astro). */
         tieneMotor && (
-          <a class="explore-item card" href={`/${userLang}/${targetLang}/practicar`}>
+          <a class="explore-item card" href={`/${userLang}/${targetLang}/practicar/`}>
             <span class="explore-icon" aria-hidden="true">
               🎯
             </span>
@@ -209,13 +218,13 @@ const structuredData = {
           </a>
         )
       }
-      <a class="explore-item card" href={`/${userLang}/${targetLang}/situaciones`}>
+      <a class="explore-item card" href={`/${userLang}/${targetLang}/situaciones/`}>
         <span class="explore-icon" aria-hidden="true">🗺️</span>
         <span>{t.explorar.situaciones}</span>
       </a>
       {
         hasSpanishGlossTools && (
-          <a class="explore-item card" href={`/${userLang}/${targetLang}/dialogos`}>
+          <a class="explore-item card" href={`/${userLang}/${targetLang}/dialogos/`}>
             <span class="explore-icon" aria-hidden="true">
               💬
             </span>
@@ -223,13 +232,13 @@ const structuredData = {
           </a>
         )
       }
-      <a class="explore-item card" href={`/${userLang}/${targetLang}/pronunciacion`}>
+      <a class="explore-item card" href={`/${userLang}/${targetLang}/pronunciacion/`}>
         <span class="explore-icon" aria-hidden="true">🗣️</span>
         <span>{t.explorar.pronunciacion}</span>
       </a>
       {
         hasSpanishGlossTools && (
-          <a class="explore-item card" href={`/${userLang}/${targetLang}/recursos`}>
+          <a class="explore-item card" href={`/${userLang}/${targetLang}/recursos/`}>
             <span class="explore-icon" aria-hidden="true">
               📻
             </span>
@@ -237,25 +246,25 @@ const structuredData = {
           </a>
         )
       }
-      <a class="explore-item card" href="/logros">
+      <a class="explore-item card" href="/logros/">
         <span class="explore-icon" aria-hidden="true">🎯</span>
         <span>{t.explorar.sprintSemanal}</span>
       </a>
-      <a class="explore-item card" href={`/${userLang}/${targetLang}/diario`}>
+      <a class="explore-item card" href={`/${userLang}/${targetLang}/diario/`}>
         <span class="explore-icon" aria-hidden="true">✍️</span>
         <span>{t.explorar.diario}</span>
       </a>
-      <a class="explore-item card" href={`/${userLang}/${targetLang}/mis-errores`}>
+      <a class="explore-item card" href={`/${userLang}/${targetLang}/mis-errores/`}>
         <span class="explore-icon" aria-hidden="true">🔴</span>
         <span>{t.explorar.misErrores}</span>
       </a>
-      <a class="explore-item card" href={`/${userLang}/${targetLang}/gramatica`}>
+      <a class="explore-item card" href={`/${userLang}/${targetLang}/gramatica/`}>
         <span class="explore-icon" aria-hidden="true">📖</span>
         <span>{t.explorar.gramatica}</span>
       </a>
       {
         hasSpanishGlossTools && MATRIX_DATA[targetLang as keyof typeof MATRIX_DATA] && (
-          <a class="explore-item card" href={`/${userLang}/${targetLang}/generador-frases`}>
+          <a class="explore-item card" href={`/${userLang}/${targetLang}/generador-frases/`}>
             <span class="explore-icon" aria-hidden="true">
               🧩
             </span>
@@ -479,12 +488,12 @@ const structuredData = {
     }
     if (cta && slugs.length) {
       if (pending) {
-        cta.href = '/' + userLang + '/' + targetLang + '/' + currentLevel + '/' + pending;
+        cta.href = '/' + userLang + '/' + targetLang + '/' + currentLevel + '/' + pending + '/';
         // A quien no empezó nunca no se le dice "Continuar".
         cta.textContent = doneTotal === 0 ? txtEmpezar : txtContinuar;
       } else {
         // Todas hechas y el nivel sin aprobar: lo que falta es el examen.
-        cta.href = '/' + userLang + '/' + targetLang + '/' + currentLevel + '/examen';
+        cta.href = '/' + userLang + '/' + targetLang + '/' + currentLevel + '/examen/';
         cta.textContent = txtIrAlExamen;
       }
     }

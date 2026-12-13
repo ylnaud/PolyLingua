@@ -32,7 +32,7 @@ const dict = getDictionary(userLang as never);
         return (
           <a
             class={glow ? 'lang-item card card-glow' : 'lang-item card'}
-            href={`/${userLang}/${id}/${tool}`}
+            href={`/${userLang}/${id}/${tool}/`}
             style={glow ? `--accent-c: ${meta?.color}` : undefined}
           >
             <span class="flag" aria-hidden="true">

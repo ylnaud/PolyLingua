@@ -129,8 +129,6 @@ const skillNames = dict.skillNames;
    * - **Por habilidad y por sesión**: fallar dos temas distintos abre dos
    *   bucles independientes, y ninguno se arrastra a la lección siguiente.
    */
-  import { SKILL_MAP } from '../data/skills';
-  import { repairTemplateFor, toRepairExercise } from '../lib/engine/exerciseGenerator';
   import { skillsForItem, declareItemSkills } from '../lib/itemSkills';
   import { fill } from '../lib/pageStrings';
 
@@ -151,19 +149,40 @@ const skillNames = dict.skillNames;
 
   const bucles = new Map<string, Bucle>();
 
+  // El catálogo de habilidades (~64 KB) y el generador (~295 KB) solo hacen
+  // falta cuando alguien responde un ítem reforzable. Cargados de forma
+  // estática viajaban en TODAS las páginas (home, privacidad, 404…).
+  let motorPromise: Promise<{
+    SKILL_MAP: typeof import('../data/skills').SKILL_MAP;
+    repairTemplateFor: typeof import('../lib/engine/exerciseGenerator').repairTemplateFor;
+    toRepairExercise: typeof import('../lib/engine/exerciseGenerator').toRepairExercise;
+  }> | null = null;
+  function cargarMotor() {
+    motorPromise ??= Promise.all([
+      import('../data/skills'),
+      import('../lib/engine/exerciseGenerator'),
+    ]).then(([skills, gen]) => ({
+      SKILL_MAP: skills.SKILL_MAP,
+      repairTemplateFor: gen.repairTemplateFor,
+      toRepairExercise: gen.toRepairExercise,
+    }));
+    return motorPromise;
+  }
+  type Motor = Awaited<ReturnType<typeof cargarMotor>>;
+
   /** El idioma de interfaz de la página, que es el de la glosa que hace falta. */
   function langDePagina(): string {
     return document.querySelector<HTMLElement>('[data-drill-lang]')?.dataset.drillLang ?? 'es';
   }
 
   /** Nombre de la habilidad en el idioma de la página, con caída al catálogo. */
-  function nombreDe(skillId: string): string {
+  function nombreDe(skillId: string, motor: Motor): string {
     const raw = document.querySelector<HTMLElement>('[data-skill-names]')?.dataset.skillNames;
     try {
       const mapa = raw ? (JSON.parse(raw) as Record<string, string>) : {};
       if (mapa[skillId]) return mapa[skillId];
     } catch {}
-    return SKILL_MAP[skillId]?.name ?? skillId;
+    return motor.SKILL_MAP[skillId]?.name ?? skillId;
   }
 
   /**
@@ -177,10 +196,10 @@ const skillNames = dict.skillNames;
    * bandera aparte que diga «este idioma sí, este no». Cuando se escriba la
    * glosa inglesa de una habilidad, su bucle se enciende solo.
    */
-  function habilidadReforzable(itemId: string): string | null {
+  function habilidadReforzable(itemId: string, motor: Motor): string | null {
     const lang = langDePagina();
     const conPlantilla = skillsForItem(itemId).filter(
-      (id) => SKILL_MAP[id] && repairTemplateFor(id, lang),
+      (id) => motor.SKILL_MAP[id] && motor.repairTemplateFor(id, lang),
     );
     return conPlantilla[0] ?? null;
   }
@@ -205,9 +224,14 @@ const skillNames = dict.skillNames;
   }
 
   /** Inserta UNA variación nueva del patrón. Devuelve si pudo. */
-  function insertarRefuerzo(root: HTMLElement, skillId: string, bucle: Bucle): boolean {
-    const skill = SKILL_MAP[skillId];
-    const plantilla = repairTemplateFor(skillId, langDePagina());
+  function insertarRefuerzo(
+    root: HTMLElement,
+    skillId: string,
+    bucle: Bucle,
+    motor: Motor,
+  ): boolean {
+    const skill = motor.SKILL_MAP[skillId];
+    const plantilla = motor.repairTemplateFor(skillId, langDePagina());
     if (!skill || !plantilla) return false;
 
     const libres = plantilla.variations.map((_, i) => i).filter((i) => !bucle.usados.includes(i));
@@ -215,7 +239,12 @@ const skillNames = dict.skillNames;
 
     const indice = libres[Math.floor(Math.random() * libres.length)];
     bucle.usados.push(indice);
-    const ejercicio = toRepairExercise(skill, plantilla, plantilla.variations[indice], indice);
+    const ejercicio = motor.toRepairExercise(
+      skill,
+      plantilla,
+      plantilla.variations[indice],
+      indice,
+    );
     const id = `drill::${skillId}::${indice}::${bucle.insertados}`;
 
     // Se declara la habilidad del ítem para que EngineTracker cuente el
@@ -235,12 +264,14 @@ const skillNames = dict.skillNames;
     return true;
   }
 
-  function onAnswered(detail: any) {
+  async function onAnswered(detail: any) {
     const root: HTMLElement | undefined = detail?.root;
     const itemId: string = detail?.itemId ?? '';
-    if (!root) return;
+    if (!root || skillsForItem(itemId).length === 0) return;
+    const motor = await cargarMotor().catch(() => null);
+    if (!motor) return;
 
-    const skillId = habilidadReforzable(itemId);
+    const skillId = habilidadReforzable(itemId, motor);
     if (!skillId) return;
 
     const item = root.querySelector<HTMLElement>(`[data-item-id="${CSS.escape(itemId)}"]`);
@@ -255,7 +286,7 @@ const skillNames = dict.skillNames;
         if (item) {
           tip(
             item,
-            fill(textos().dominado, { tema: nombreDe(skillId).toLowerCase() }),
+            fill(textos().dominado, { tema: nombreDe(skillId, motor).toLowerCase() }),
             '✅',
             'is-done',
           );
@@ -281,7 +312,7 @@ const skillNames = dict.skillNames;
       return;
     }
 
-    if (!insertarRefuerzo(root, skillId, bucle)) {
+    if (!insertarRefuerzo(root, skillId, bucle, motor)) {
       // Sin variaciones libres no hay con qué insistir: se cierra en silencio.
       bucle.activo = false;
       bucle.insertados = MAX_INSERTADOS;
@@ -290,7 +321,7 @@ const skillNames = dict.skillNames;
     bucle.activo = true;
 
     if (item) {
-      const plantilla = repairTemplateFor(skillId, langDePagina());
+      const plantilla = motor.repairTemplateFor(skillId, langDePagina());
       tip(
         item,
         estabaAbierto ? textos().otraVez : (plantilla?.explanation ?? ''),
@@ -308,7 +339,7 @@ const skillNames = dict.skillNames;
     if (!started) {
       started = true;
       document.addEventListener('practice-item-answered', ((e: CustomEvent) => {
-        onAnswered(e.detail);
+        void onAnswered(e.detail);
       }) as EventListener);
     }
     // Los bucles son por sesión de práctica: al cambiar de página se olvidan.

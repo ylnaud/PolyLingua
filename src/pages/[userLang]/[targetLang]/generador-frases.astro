@@ -271,7 +271,7 @@ const matrixPanels: MatrixPanelData[] = matrixConfig.matrices.map((matrix) => {
               decks: md.decks,
               actionOptions: md.actionOptions,
               objectOptions: md.objectOptions,
-            })}
+            }).replace(/</g, '\\u003c')}
           />
         </div>
       ))

@@ -127,5 +127,5 @@ leben (vivir)   →  das Leben   (la vida)
 ```
 
 Con esto ya viste los tres géneros. Volvé a
-**[la página de artículos](/es/de/a1/articulos-der-die-das)** si querés repasar la regla
+**[la página de artículos](/es/de/a1/articulos-der-die-das/)** si querés repasar la regla
 del plural, o seguí con la siguiente lección del nivel.

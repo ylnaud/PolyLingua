@@ -25,13 +25,13 @@ export async function getStaticPaths() {
         prevLesson: prev
           ? {
               title: prev.data.title,
-              href: `/${userLang}/${targetLang}/${level}/${prev.id.split('/').pop()}`,
+              href: `/${userLang}/${targetLang}/${level}/${prev.id.split('/').pop()}/`,
             }
           : null,
         nextLesson: next
           ? {
               title: next.data.title,
-              href: `/${userLang}/${targetLang}/${level}/${next.id.split('/').pop()}`,
+              href: `/${userLang}/${targetLang}/${level}/${next.id.split('/').pop()}/`,
             }
           : null,
       },

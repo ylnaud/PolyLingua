@@ -11,7 +11,7 @@
  * de existir.
  */
 
-export const OFFLINE_URL = '/offline';
+export const OFFLINE_URL = '/offline/';
 
 const LANGS = ['de', 'en', 'fr', 'it', 'pt'] as const;
 const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const;
@@ -100,9 +100,20 @@ export async function redPrimeroSW(
     })
     .catch(() => null);
 
-  // `ignoreSearch` es imprescindible: la PWA instalada arranca en
+  // `ignoreSearch` solo en la raíz: la PWA instalada arranca en
   // `/?utm_source=pwa`, que sin esto NO matchea la portada cacheada como `/`.
-  const cacheada = await deps.match(request, { ignoreSearch: true });
+  // En el resto serviría la copia de otra query (p. ej. /repasar/?tema=X).
+  const ruta =
+    typeof request === 'string'
+      ? request.split('?')[0]
+      : (() => {
+          try {
+            return new URL((request as { url: string }).url).pathname;
+          } catch {
+            return '';
+          }
+        })();
+  const cacheada = await deps.match(request, { ignoreSearch: ruta === '/' });
 
   if (cacheada) {
     // Hay copia: se compite contra el reloj. Gana la red si llega a tiempo.
@@ -118,11 +129,11 @@ export async function redPrimeroSW(
 export const PRECACHE_URLS: readonly string[] = [
   '/',
   OFFLINE_URL,
-  '/es',
-  '/logros',
+  '/es/',
+  '/logros/',
   // Las herramientas viven dentro del silo desde que se tradujo la interfaz:
   // '/repasar' a secas hoy es solo una redirección 301 a esta URL.
-  '/es/repasar',
-  ...LANGS.map((l) => `/es/${l}`),
-  ...LANGS.flatMap((l) => LEVELS.map((lv) => `/es/${l}/${lv}`)),
+  '/es/repasar/',
+  ...LANGS.map((l) => `/es/${l}/`),
+  ...LANGS.flatMap((l) => LEVELS.map((lv) => `/es/${l}/${lv}/`)),
 ];

@@ -48,7 +48,7 @@ describe('autoría', () => {
     expect(persona!.name).toBe(AUTHOR.name);
     // El @id es lo que permite que el `author` de cada post apunte acá en vez
     // de repetir el nombre suelto. Si cambia, hay que cambiarlo en los dos.
-    expect(String(persona!['@id'])).toMatch(/\/acerca#autor$/);
+    expect(String(persona!['@id'])).toMatch(/\/acerca\/#autor$/);
   });
 
   it('/acerca declara cómo se produce el contenido', () => {
@@ -72,7 +72,9 @@ describe('autoría', () => {
       const autor = post!.author as Record<string, unknown>;
       expect(autor['@type'], `${p}: el autor no es una persona`).toBe('Person');
       expect(autor.name, `${p}: nombre de autor distinto`).toBe(AUTHOR.name);
-      expect(String(autor['@id']), `${p}: el autor no apunta a /acerca`).toMatch(/\/acerca#autor$/);
+      expect(String(autor['@id']), `${p}: el autor no apunta a /acerca`).toMatch(
+        /\/acerca\/#autor$/,
+      );
 
       // El publisher sí es la marca: escribir y editar son cosas distintas
       // aunque hoy las haga la misma persona.
@@ -93,6 +95,6 @@ describe('autoría', () => {
   it('existe la página de términos y se llega a ella desde /acerca', () => {
     expect(existsSync(join(DIST, 'terminos/index.html'))).toBe(true);
     const html = readFileSync(join(DIST, 'acerca/index.html'), 'utf8');
-    expect(html).toContain('href="/terminos"');
+    expect(html).toContain('href="/terminos/"');
   });
 });

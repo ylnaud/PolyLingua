@@ -6,5 +6,5 @@ import { ACTIVE_USER_LANGUAGES } from '../data/userLanguages';
 // estar en un idioma. Ahora hay uno por silo (/es/practica-libre, /de/practica-libre...) y esto
 // redirige (301) al del idioma de interfaz principal. La navegación ya apunta
 // al silo del usuario, así que esta URL queda solo para links viejos.
-return Astro.redirect(`/${ACTIVE_USER_LANGUAGES[0].id}/practica-libre`, 301);
+return Astro.redirect(`/${ACTIVE_USER_LANGUAGES[0].id}/practica-libre/`, 301);
 ---

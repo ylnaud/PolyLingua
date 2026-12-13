@@ -45,7 +45,7 @@ const enlaces = relatedFor(route);
       <ul class="related-list">
         {enlaces.map((e) => (
           <li>
-            <a href={e.hasta}>{e.anchor}</a>
+            <a href={e.hasta.endsWith('/') ? e.hasta : `${e.hasta}/`}>{e.anchor}</a>
           </li>
         ))}
       </ul>

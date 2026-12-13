@@ -79,7 +79,7 @@ const languageMeta = LANGUAGE_MAP[language];
 
 const siteURL = Astro.site!.origin;
 
-const courseURL = `${siteURL}/${userLang}/${language}/${level}`;
+const courseURL = `${siteURL}/${userLang}/${language}/${level}/`;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -109,8 +109,8 @@ const restPath = `/${level}/${path.split('/').pop()}`;
     targetLang: language,
     restPath,
     breadcrumbs: [
-      { name: dict.silo.idiomas, href: `/${userLang}` },
-      { name: languageName, href: `/${userLang}/${language}` },
+      { name: dict.silo.idiomas, href: `/${userLang}/` },
+      { name: languageName, href: `/${userLang}/${language}/` },
       { name: levelName, href: courseURL.replace(siteURL, '') },
       { name: title, href: path },
     ],
@@ -129,9 +129,9 @@ const restPath = `/${level}/${path.split('/').pop()}`;
     <Breadcrumbs
       userLang={userLang}
       items={[
-        { name: dict.silo.idiomas, href: `/${userLang}` },
-        { name: languageName, flag: languageMeta.flag, href: `/${userLang}/${language}` },
-        { name: levelName, href: `/${userLang}/${language}/${level}` },
+        { name: dict.silo.idiomas, href: `/${userLang}/` },
+        { name: languageName, flag: languageMeta.flag, href: `/${userLang}/${language}/` },
+        { name: levelName, href: `/${userLang}/${language}/${level}/` },
       ]}
     />
 
@@ -234,7 +234,7 @@ const restPath = `/${level}/${path.split('/').pop()}`;
             ← {prevLesson.title}
           </a>
         ) : (
-          <a class="btn btn-ghost" href={`/${userLang}/${language}/${level}`}>
+          <a class="btn btn-ghost" href={`/${userLang}/${language}/${level}/`}>
             ← {languageName} {levelName}
           </a>
         )

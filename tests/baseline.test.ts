@@ -47,8 +47,8 @@ describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
     expect(countHtmlFiles(DIST)).toBe(1043);
   });
 
-  it('el sitemap tiene exactamente 544 URLs', () => {
-    expect(sitemapUrls()).toHaveLength(544);
+  it('el sitemap tiene exactamente 543 URLs (/buscar/ es noindex)', () => {
+    expect(sitemapUrls()).toHaveLength(543);
   });
 
   it('el sitemap por silo: es 436, en 92', () => {

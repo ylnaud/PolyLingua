@@ -18,5 +18,5 @@ export async function getStaticPaths() {
 }
 
 const { lang } = Astro.params;
-return Astro.redirect(`/${ACTIVE_USER_LANGUAGES[0].id}/${lang}/situaciones`, 301);
+return Astro.redirect(`/${ACTIVE_USER_LANGUAGES[0].id}/${lang}/situaciones/`, 301);
 ---

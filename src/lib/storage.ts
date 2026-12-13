@@ -55,12 +55,27 @@ export function exportAll(): Record<string, string> {
 // cualquier entrada que no tenga el prefijo de la app o cuyo valor no sea
 // texto — así un archivo de backup editado a mano o corrupto no puede
 // inyectar keys arbitrarias en localStorage.
-export function importAll(data: Record<string, unknown>): void {
-  for (const [key, value] of Object.entries(data)) {
-    if (!key.startsWith(APP_PREFIX)) continue;
-    if (typeof value !== 'string') continue;
-    write(key, value);
+export function importAll(data: Record<string, unknown>): boolean {
+  const entries = Object.entries(data).filter(
+    ([key, value]) =>
+      key.startsWith(APP_PREFIX) &&
+      key.length <= 200 &&
+      typeof value === 'string' &&
+      value.length <= 1_000_000,
+  ) as [string, string][];
+  const totalBytes = entries.reduce((n, [k, v]) => n + k.length + v.length, 0);
+  // Sin ninguna clave válida (p. ej. `{}`) no es un backup: no se toca nada.
+  if (entries.length === 0 || entries.length > 2000 || totalBytes > 5_000_000) return false;
+  try {
+    // Reemplazo real, como promete la UI: fuera el progreso anterior.
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith(APP_PREFIX)) localStorage.removeItem(key);
+    }
+  } catch {
+    return false;
   }
+  for (const [key, value] of entries) write(key, value);
+  return true;
 }
 
 const SPRINT_KEY = 'polylingua-sprint';

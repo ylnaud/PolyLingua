@@ -117,4 +117,4 @@ movimiento HACIA algún lugar, o dónde algo YA ESTÁ?" Esa sola pregunta resuel
 de las situaciones con estas preposiciones.
 
 📘 Todas las preposiciones alemanas juntas, ordenadas por caso, en la
-**[guía completa de preposiciones](/es/de/b1/guia-preposiciones-alemanas)**.
+**[guía completa de preposiciones](/es/de/b1/guia-preposiciones-alemanas/)**.

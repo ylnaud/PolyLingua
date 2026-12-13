@@ -21,15 +21,15 @@ const structuredData = {
   name: 'Blog de PolyLingua',
   description:
     'Trucos de gramática, comparativas con otras apps y consejos para aprender idiomas gratis.',
-  url: `${siteURL}/blog`,
+  url: `${siteURL}/blog/`,
   mainEntity: {
     '@type': 'Blog',
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting',
       headline: p.data.title,
-      url: `${siteURL}/blog/${p.id}`,
+      url: `${siteURL}/blog/${p.id}/`,
       datePublished: p.data.publishDate.toISOString(),
-      author: { '@type': 'Person', '@id': `${siteURL}/acerca#autor`, name: p.data.author },
+      author: { '@type': 'Person', '@id': `${siteURL}/acerca/#autor`, name: p.data.author },
     })),
   },
 };
@@ -46,7 +46,7 @@ const structuredData = {
     <h1>Artículos para aprender idiomas de verdad</h1>
     <p>
       Trucos de gramática, comparativas honestas con otras apps, y todo lo que aprendí construyendo
-      un curso gratuito de 5 idiomas. Los escribe <a href="/acerca">{AUTHOR.name}</a>.
+      un curso gratuito de 5 idiomas. Los escribe <a href="/acerca/">{AUTHOR.name}</a>.
     </p>
   </section>
 
@@ -54,7 +54,7 @@ const structuredData = {
     {posts.length === 0 && <p class="empty">Muy pronto vamos a publicar el primer artículo.</p>}
     {
       posts.map((post) => (
-        <a class="post-card card card-glow" href={`/blog/${post.id}`}>
+        <a class="post-card card card-glow" href={`/blog/${post.id}/`}>
           <time datetime={post.data.publishDate.toISOString()}>
             {dateFormatter.format(post.data.publishDate)}
           </time>

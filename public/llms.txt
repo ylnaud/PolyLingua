@@ -6,17 +6,18 @@ PolyLingua es un curso de idiomas abierto y gratuito, sin cuentas de usuario ni 
 
 ## Idiomas
 
-- [Alemán](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/de)
-- [Inglés](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/en)
-- [Francés](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/fr)
-- [Italiano](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/it)
-- [Portugués](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/pt)
+- [Alemán](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/de/)
+- [Inglés](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/en/)
+- [Francés](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/fr/)
+- [Italiano](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/it/)
+- [Portugués](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/pt/)
+- [German for English speakers](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/en/de/)
 
 ## Recursos
 
 - [Mapa del sitio](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/sitemap-index.xml)
-- [Blog](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/blog)
+- [Blog](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/blog/)
 - [Por qué PolyLingua](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/#por-que)
 - [Preguntas frecuentes](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/#faq)
-- [Política de privacidad](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/privacidad)
-- [Código fuente](https://github.com/ylnaud/polylingua)
+- [Política de privacidad](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/privacidad/)
+- [Código fuente](https://github.com/ylnaud/PolyLingua)

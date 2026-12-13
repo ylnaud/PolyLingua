@@ -289,6 +289,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
                           data-side="left"
                           data-pair={pi}
                           data-value={pair.right}
+                          aria-pressed="false"
                         >
                           {pair.left}
                         </button>
@@ -313,6 +314,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
                         data-side="right"
                         data-pair={pi}
                         data-value={item.data.pairs[pi].right}
+                        aria-pressed="false"
                       >
                         {item.data.pairs[pi].right}
                       </button>
@@ -331,6 +333,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
                   data-order-assembled
                   data-answer={item.data.sentence}
                   aria-label={t.fraseConstruyendo}
+                  role="status"
                 />
                 <div class="order-bank" data-order-bank>
                   {item.data.sentence.split(' ').map((_, wi) => (
@@ -377,7 +380,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
         ))}
       </div>
 
-      <div class="practice-done" data-practice-done hidden>
+      <div class="practice-done" data-practice-done tabindex="-1" hidden>
         <p class="score-emoji" data-score-emoji>
           🎉
         </p>
@@ -862,7 +865,10 @@ function splitSentence(sentence: string): { before: string; after: string } {
     practiceKeyboardStarted = true;
 
     document.addEventListener('keydown', (e) => {
-      if (!/^[1-9]$/.test(e.key)) return;
+      if (!/^[1-9]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"], dialog[open]'))
+        return;
       const item = document.querySelector<HTMLElement>(
         '[data-practice] [data-practice-item]:not([hidden])',
       );
@@ -1015,7 +1021,10 @@ function splitSentence(sentence: string): { before: string; after: string } {
 
       function finish() {
         items.forEach((it) => (it.hidden = true));
-        if (doneEl) doneEl.hidden = false;
+        if (doneEl) {
+          doneEl.hidden = false;
+          doneEl.focus();
+        }
         if (progressEl) progressEl.hidden = true;
         if (progressBar) progressBar.hidden = true;
         if (progressBarFill) progressBarFill.style.width = '100%';
@@ -1229,32 +1238,40 @@ function splitSentence(sentence: string): { before: string; after: string } {
               if (btn.disabled || btn === selected) return;
               if (!selected || selected.dataset.side === btn.dataset.side) {
                 selected?.classList.remove('selected');
+                selected?.setAttribute('aria-pressed', 'false');
                 selected = btn;
                 btn.classList.add('selected');
+                btn.setAttribute('aria-pressed', 'true');
                 return;
               }
-              const isMatch = selected.dataset.value === btn.dataset.value;
+              const primero = selected;
+              const isMatch = primero.dataset.pair === btn.dataset.pair;
               if (isMatch) {
-                selected.disabled = true;
+                primero.disabled = true;
                 btn.disabled = true;
-                selected.classList.remove('selected');
-                selected.classList.add('correct');
+                primero.classList.remove('selected');
+                primero.setAttribute('aria-pressed', 'false');
+                btn.setAttribute('aria-pressed', 'false');
+                primero.classList.add('correct');
                 btn.classList.add('correct');
                 selected = null;
                 remaining -= 1;
                 if (remaining <= 0 && !item.dataset.answered) {
                   item.dataset.answered = 'true';
                   reveal(mistakes === 0, `${mistakes} error(es)`, '0 errores');
+                } else {
+                  matchItems.find((b) => !b.disabled)?.focus();
                 }
               } else {
                 mistakes += 1;
                 playIncorrect();
                 btn.classList.add('incorrect');
-                selected.classList.add('incorrect');
+                primero.classList.add('incorrect');
                 window.setTimeout(() => {
                   btn.classList.remove('incorrect');
-                  selected?.classList.remove('incorrect', 'selected');
-                  selected = null;
+                  primero.classList.remove('incorrect', 'selected');
+                  primero.setAttribute('aria-pressed', 'false');
+                  if (selected === primero) selected = null;
                 }, 500);
               }
             });
@@ -1283,6 +1300,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
                 if (pos !== -1) placedOrder.splice(pos, 1);
                 chip.dataset.placed = 'false';
                 renderAssembled();
+                chip.focus();
               });
               assembled.appendChild(span);
             });
@@ -1295,6 +1313,9 @@ function splitSentence(sentence: string): { before: string; after: string } {
               chip.dataset.placed = 'true';
               placedOrder.push(Number(chip.dataset.wordIndex));
               renderAssembled();
+              const siguiente = chips.find((c) => c.dataset.placed !== 'true');
+              if (siguiente) siguiente.focus();
+              else checkBtn?.focus();
             });
           });
 

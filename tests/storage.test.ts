@@ -111,6 +111,15 @@ describe('exportAll / importAll', () => {
     expect(read('other-key')).toBeNull();
   });
 
+  it('importAll reemplaza el progreso anterior y rechaza backups vacíos', () => {
+    write('polylingua-viejo', '1');
+    expect(importAll({})).toBe(false);
+    expect(read('polylingua-viejo')).toBe('1');
+    expect(importAll({ 'polylingua-nuevo': '2' })).toBe(true);
+    expect(read('polylingua-viejo')).toBeNull();
+    expect(read('polylingua-nuevo')).toBe('2');
+  });
+
   it('round-trips export → import', () => {
     write('polylingua-a', '1');
     write('polylingua-b', '2');

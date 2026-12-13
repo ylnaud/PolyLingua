@@ -94,8 +94,13 @@ function alternateExists(langId: string): boolean {
 
 const alternates = ACTIVE_USER_LANGUAGES.filter((lang) => alternateExists(lang.id)).map((lang) => ({
   hreflang: lang.bcp47,
-  href: targetLang ? `${siteURL}/${lang.id}/${targetLang}${restPath}` : `${siteURL}/${lang.id}`,
+  href: targetLang ? `${siteURL}/${lang.id}/${targetLang}${restPath}/` : `${siteURL}/${lang.id}/`,
 }));
+
+// x-default es la versión para quien no encaja en ningún idioma declarado:
+// la española si existe, si no la primera disponible. Nunca la home, que no
+// es la versión equivalente de una lección concreta.
+const xDefault = alternates.find((alt) => alt.hreflang.startsWith('es')) ?? alternates[0];
 
 const graph: Record<string, unknown>[] = [
   {
@@ -104,7 +109,7 @@ const graph: Record<string, unknown>[] = [
       '@type': 'ListItem',
       position: i + 1,
       name: b.name,
-      item: `${siteURL}${b.href}`,
+      item: `${siteURL}${b.href.endsWith('/') ? b.href : `${b.href}/`}`,
     })),
   },
 ];
@@ -117,7 +122,7 @@ if (learningResource) {
     url: `${siteURL}${Astro.url.pathname}`,
     educationalLevel: learningResource.level.toUpperCase(),
     learningResourceType: 'Lesson',
-    inLanguage: targetLang,
+    inLanguage: userLang,
     teaches: learningResource.situation
       ? `${learningResource.situation} — ${learningResource.grammarTopic}`
       : learningResource.grammarTopic,
@@ -131,7 +136,7 @@ if (collection) {
   graph.push({
     '@type': 'CollectionPage',
     name: collection.name,
-    url: `${siteURL}${Astro.url.pathname.replace(/\/$/, '')}`,
+    url: `${siteURL}${Astro.url.pathname}`,
     inLanguage: userLang,
     ...(collection.about ? { about: { '@type': 'Language', name: collection.about } } : {}),
     mainEntity: {
@@ -142,7 +147,7 @@ if (collection) {
         '@type': 'ListItem',
         position: i + 1,
         name: item.name,
-        url: `${siteURL}${item.href}`,
+        url: `${siteURL}${item.href.endsWith('/') ? item.href : `${item.href}/`}`,
       })),
     },
   });
@@ -152,7 +157,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
-<link rel="alternate" hreflang="x-default" href={siteURL} />
+{xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
 
 <script
   type="application/ld+json"

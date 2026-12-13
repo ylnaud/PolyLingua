@@ -42,13 +42,13 @@ export async function getStaticPaths() {
         prevDialogue: prev
           ? {
               title: prev.data.title,
-              href: `/${userLang}/${lang}/dialogos/${prev.id.split('/').pop()}`,
+              href: `/${userLang}/${lang}/dialogos/${prev.id.split('/').pop()}/`,
             }
           : null,
         nextDialogue: next
           ? {
               title: next.data.title,
-              href: `/${userLang}/${lang}/dialogos/${next.id.split('/').pop()}`,
+              href: `/${userLang}/${lang}/dialogos/${next.id.split('/').pop()}/`,
             }
           : null,
       },
@@ -85,7 +85,7 @@ const structuredData = {
   educationalLevel: d.level.toUpperCase(),
   learningResourceType: 'dialogue',
   provider: { '@type': 'Organization', name: 'PolyLingua', url: siteURL },
-  url: `${siteURL}/${userLang}/${lang}/dialogos/${slug}`,
+  url: `${siteURL}/${userLang}/${lang}/dialogos/${slug}/`,
   timeRequired: `PT${d.minutes}M`,
 };
 
@@ -100,10 +100,10 @@ const siloContext = {
   targetLang: lang!,
   restPath: `/dialogos/${slug}`,
   breadcrumbs: [
-    { name: dict.silo.idiomas, href: `/${userLang}` },
-    { name: langMeta.name, href: `/${userLang}/${lang}` },
-    { name: dict.silo.explorar.dialogos, href: `/${userLang}/${lang}/dialogos` },
-    { name: d.title, href: `/${userLang}/${lang}/dialogos/${slug}` },
+    { name: dict.silo.idiomas, href: `/${userLang}/` },
+    { name: langMeta.name, href: `/${userLang}/${lang}/` },
+    { name: dict.silo.explorar.dialogos, href: `/${userLang}/${lang}/dialogos/` },
+    { name: d.title, href: `/${userLang}/${lang}/dialogos/${slug}/` },
   ],
 };
 ---
@@ -121,9 +121,9 @@ const siloContext = {
     <Breadcrumbs
       userLang={userLang}
       items={[
-        { name: dict.silo.idiomas, href: `/${userLang}` },
-        { name: langMeta.name, flag: langMeta.flag, href: `/${userLang}/${lang}` },
-        { name: dict.silo.explorar.dialogos, href: `/${userLang}/${lang}/dialogos` },
+        { name: dict.silo.idiomas, href: `/${userLang}/` },
+        { name: langMeta.name, flag: langMeta.flag, href: `/${userLang}/${lang}/` },
+        { name: dict.silo.explorar.dialogos, href: `/${userLang}/${lang}/dialogos/` },
         { name: d.title },
       ]}
     />

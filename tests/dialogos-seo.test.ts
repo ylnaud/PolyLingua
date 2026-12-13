@@ -197,7 +197,7 @@ describe('datos estructurados de diálogos y hubs', () => {
     const alt = [...html.matchAll(/hreflang="es-ES" href="([^"]*)"/g)].map(
       (m) => new URL(m[1]!).pathname,
     );
-    expect(alt).toEqual(['/es/de/dialogos/im-supermarkt']);
+    expect(alt).toEqual(['/es/de/dialogos/im-supermarkt/']);
   });
 });
 

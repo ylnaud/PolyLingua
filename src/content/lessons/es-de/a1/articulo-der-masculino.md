@@ -138,5 +138,5 @@ der Name    der Käse    der Hase    der Kunde    der Junge
 Son pocas y salen todo el tiempo: aprendelas como bloque ahora y dejás de dudar con
 ellas para siempre.
 
-Cuando lo tengas, seguí con **[die, el femenino](/es/de/a1/articulo-die-femenino)** —
+Cuando lo tengas, seguí con **[die, el femenino](/es/de/a1/articulo-die-femenino/)** —
 donde están las terminaciones más fiables de todo el alemán.

@@ -39,16 +39,16 @@ const siloContext = {
   targetLang: lang!,
   restPath: '/dialogos',
   breadcrumbs: [
-    { name: dict.silo.idiomas, href: `/${userLang}` },
-    { name: languageMeta?.name ?? lang!, href: `/${userLang}/${lang}` },
-    { name: dict.silo.explorar.dialogos, href: `/${userLang}/${lang}/dialogos` },
+    { name: dict.silo.idiomas, href: `/${userLang}/` },
+    { name: languageMeta?.name ?? lang!, href: `/${userLang}/${lang}/` },
+    { name: dict.silo.explorar.dialogos, href: `/${userLang}/${lang}/dialogos/` },
   ],
   collection: {
     name: `Diálogos en ${languageMeta?.name}`,
     about: languageMeta?.name,
     items: enOrdenDeLaPagina.map((d) => ({
       name: d.data.title,
-      href: `/${userLang}/${lang}/dialogos/${d.id.split('/').pop()}`,
+      href: `/${userLang}/${lang}/dialogos/${d.id.split('/').pop()}/`,
     })),
   },
 };
@@ -74,7 +74,7 @@ const siloContext = {
           <p class="empty-emoji">🚧</p>
           <h2>Todavía no hay diálogos en {languageMeta?.name}</h2>
           <p>Estamos armando este modo idioma por idioma — volvé pronto.</p>
-          <a class="btn btn-primary" href={`/${userLang}/${lang}`}>
+          <a class="btn btn-primary" href={`/${userLang}/${lang}/`}>
             Ver lecciones
           </a>
         </div>
@@ -89,7 +89,7 @@ const siloContext = {
                 return (
                   <a
                     class="dlg-item card"
-                    href={`/${userLang}/${lang}/dialogos/${slug}`}
+                    href={`/${userLang}/${lang}/dialogos/${slug}/`}
                     data-dlg-card
                     data-dlg-key={`polylingua-dialogo-cycle-${lang}-${slug}`}
                   >

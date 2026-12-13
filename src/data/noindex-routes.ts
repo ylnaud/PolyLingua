@@ -21,6 +21,7 @@ export const NOINDEX_LAST_SEGMENTS = [
   'mis-errores',
   'offline',
   'generador-frases',
+  'buscar',
 ];
 
 /**
@@ -54,7 +55,7 @@ export function isNoindexRoute(pathname: string): boolean {
   // (el solape del español entre los cinco idiomas es del 26,7 %), pero sí
   // demasiado flojas para competir. Pasan a ser una herramienta más, como
   // repasar o vocabulario: intactas para quien usa el sitio, invisibles para
-  // Google. Sitemap: de 557 URLs a 452.
+  // Google. El sitemap excluye además /buscar/ (búsqueda interna).
   //
   // Si algún día se les escribe contenido de verdad, revertirlo es quitar
   // este bloque.

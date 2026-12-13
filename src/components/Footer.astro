@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
         {
           targetLangs.map((id) => (
             <li>
-              <a href={`/${userLang}/${id}`}>
+              <a href={`/${userLang}/${id}/`}>
                 {LANGUAGE_MAP[id].flag} {dict.languageNames[id]}
               </a>
             </li>
@@ -49,13 +49,13 @@ const year = new Date().getFullYear();
       <h2>{t.proyecto}</h2>
       <ul>
         <li>
-          <a href="https://github.com/ylnaud/polylingua" rel="noopener">{t.codigoGitHub}</a>
+          <a href="https://github.com/ylnaud/PolyLingua" rel="noopener">{t.codigoGitHub}</a>
         </li>
-        <li><a href="/blog">{t.blog}</a></li>
+        <li><a href="/blog/">{t.blog}</a></li>
         <li><a href="/#faq">{t.faq}</a></li>
-        <li><a href="/acerca">{t.acercaDe}</a></li>
-        <li><a href="/terminos">{t.terminos}</a></li>
-        <li><a href="/privacidad">{t.privacidad}</a></li>
+        <li><a href="/acerca/">{t.acercaDe}</a></li>
+        <li><a href="/terminos/">{t.terminos}</a></li>
+        <li><a href="/privacidad/">{t.privacidad}</a></li>
       </ul>
     </div>
   </div>

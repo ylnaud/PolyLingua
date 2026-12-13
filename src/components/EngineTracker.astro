@@ -14,12 +14,6 @@
   // Toda la lógica de qué significa un acierto vive en src/lib/engine/, que no
   // sabe nada de DOM. Acá solo se traduce "el usuario terminó una práctica" a
   // llamadas al motor.
-  import { applyAttempt } from '../lib/engine/mastery';
-  import { recordError, recordFix } from '../lib/engine/errors';
-  import { nextReviewAt, stepFromStreak } from '../lib/engine/repetition';
-  import { getState, saveState } from '../lib/engine/learnerStore';
-  import { newProgress } from '../lib/engine/learnerStore';
-  import { SKILL_MAP } from '../data/skills';
   // Compartido con DrillTutor: los dos tienen que atribuir un ítem a la misma
   // habilidad, o el bucle reforzaría algo distinto de lo que se registra.
   import { skillsForItem } from '../lib/itemSkills';
@@ -32,7 +26,22 @@
     correctAnswer?: string;
   }
 
-  function applyResults(results: ResultItem[]) {
+  async function applyResults(results: ResultItem[]) {
+    // El motor y el catálogo solo hacen falta al terminar una práctica;
+    // estáticos, viajaban en todas las páginas.
+    const [mastery, errors, repetition, store, skills] = await Promise.all([
+      import('../lib/engine/mastery'),
+      import('../lib/engine/errors'),
+      import('../lib/engine/repetition'),
+      import('../lib/engine/learnerStore'),
+      import('../data/skills'),
+    ]).catch(() => [null, null, null, null, null] as const);
+    if (!mastery || !errors || !repetition || !store || !skills) return;
+    const { applyAttempt } = mastery;
+    const { recordError, recordFix } = errors;
+    const { nextReviewAt, stepFromStreak } = repetition;
+    const { getState, saveState, newProgress } = store;
+    const { SKILL_MAP } = skills;
     let state = getState();
     let cambiado = false;
     const now = Date.now();
@@ -106,7 +115,7 @@
     started = true;
     document.addEventListener('practice-complete', ((e: CustomEvent) => {
       const results = Array.isArray(e.detail?.results) ? e.detail.results : [];
-      if (results.length > 0) applyResults(results);
+      if (results.length > 0) void applyResults(results);
     }) as EventListener);
   }
 

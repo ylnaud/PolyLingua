@@ -131,13 +131,13 @@ seit (desde)   von (de)   zu (hacia)
 
 Con ellas nunca hay duda: _mit **dem** Bus_, _bei **der** Arbeit_, _nach **dem** Kurs_.
 Están junto a las de Akkusativ en
-**[preposiciones fijas](/es/de/a2/praepositionen-fest)**.
+**[preposiciones fijas](/es/de/a2/praepositionen-fest/)**.
 
 ## Los pronombres
 
 `mir, dir, ihm, ihr, ihm, uns, euch, ihnen` — la forma «a quién» de los pronombres. Los
 vas a usar constantemente con los verbos de arriba.
 
-Ahora mirá los dos juntos en **[Dativ vs. Akkusativ](/es/de/a2/dativ-akkusativ)**, que es
+Ahora mirá los dos juntos en **[Dativ vs. Akkusativ](/es/de/a2/dativ-akkusativ/)**, que es
 donde se decide cuál toca en cada frase, o repasá
-**[el Akkusativ](/es/de/a2/akkusativ-caso-acusativo)**.
+**[el Akkusativ](/es/de/a2/akkusativ-caso-acusativo/)**.

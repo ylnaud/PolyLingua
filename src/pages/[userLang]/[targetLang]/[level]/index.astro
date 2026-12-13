@@ -79,28 +79,36 @@ const pathOrder = unitGroups.flatMap((g) => g.items);
 // indexables compartían solo 6 descripciones. Para Google son casi
 // duplicados, y ninguna decía de qué idioma era. Se le antepone el curso y el
 // nivel, que es la información que las distingue.
-const levelDescription = `${languageName} ${levelName}. ${dict.levelDescriptions[level as keyof typeof dict.levelDescriptions]}`;
+const levelDescription = `${languageName} ${levelName}. ${dict.levelDescriptions[level as keyof typeof dict.levelDescriptions]} ${
+  userLang === 'en'
+    ? `${lessons.length} free lessons with interactive exercises and a level exam.`
+    : `${lessons.length} lecciones gratis con ejercicios interactivos y examen de nivel.`
+}`;
+const levelTitle =
+  userLang === 'en'
+    ? `Learn ${languageName} ${levelName} free`
+    : `Aprender ${languageName.toLowerCase()} ${levelName} gratis`;
 
 const siteURL = Astro.site!.origin;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Course',
-  name: `${languageName} ${levelName} — PolyLingua`,
+  name: levelTitle,
   description: levelDescription,
-  url: `${siteURL}/${userLang}/${targetLang}/${level}`,
+  url: `${siteURL}/${userLang}/${targetLang}/${level}/`,
   inLanguage: targetLang,
   provider: { '@type': 'Organization', name: 'PolyLingua', url: siteURL },
   hasCourseInstance: lessons.map((l) => ({
     '@type': 'CourseInstance',
     name: l.data.title,
-    url: `${siteURL}/${userLang}/${targetLang}/${level}/${l.id.split('/').pop()}`,
+    url: `${siteURL}/${userLang}/${targetLang}/${level}/${l.id.split('/').pop()}/`,
     courseMode: 'online',
   })),
 };
 ---
 
 <BaseLayout
-  title={`${languageName} ${levelName}`}
+  title={levelTitle}
   description={levelDescription}
   path={`/${userLang}/${targetLang}/${level}`}
   structuredData={structuredData}
@@ -110,9 +118,9 @@ const structuredData = {
     targetLang,
     restPath: `/${level}`,
     breadcrumbs: [
-      { name: dict.silo.idiomas, href: `/${userLang}` },
-      { name: languageName, href: `/${userLang}/${targetLang}` },
-      { name: levelName, href: `/${userLang}/${targetLang}/${level}` },
+      { name: dict.silo.idiomas, href: `/${userLang}/` },
+      { name: languageName, href: `/${userLang}/${targetLang}/` },
+      { name: levelName, href: `/${userLang}/${targetLang}/${level}/` },
     ],
   }}
 >
@@ -121,8 +129,8 @@ const structuredData = {
       <Breadcrumbs
         userLang={userLang}
         items={[
-          { name: dict.silo.idiomas, href: `/${userLang}` },
-          { name: languageName, flag: languageMeta.flag, href: `/${userLang}/${targetLang}` },
+          { name: dict.silo.idiomas, href: `/${userLang}/` },
+          { name: languageName, flag: languageMeta.flag, href: `/${userLang}/${targetLang}/` },
           { name: levelName },
         ]}
       />
@@ -146,7 +154,7 @@ const structuredData = {
             <a
               class="btn btn-primary silo-cta"
               data-continue-cta
-              href={`/${userLang}/${targetLang}/${level}`}
+              href={`/${userLang}/${targetLang}/${level}/`}
               hidden
             >
               {dict.silo.continuar}
@@ -193,7 +201,7 @@ const structuredData = {
                       class="silo-link"
                       data-lesson-item
                       data-slug={slug}
-                      href={`/${userLang}/${targetLang}/${level}/${slug}`}
+                      href={`/${userLang}/${targetLang}/${level}/${slug}/`}
                     >
                       <span class="silo-node" data-lesson-num aria-hidden="true">
                         {pathOrder.indexOf(lesson) + 1}
@@ -220,7 +228,7 @@ const structuredData = {
           <a
             class="exam-milestone"
             data-exam-item
-            href={`/${userLang}/${targetLang}/${level}/examen`}
+            href={`/${userLang}/${targetLang}/${level}/examen/`}
             style={`--accent-c:${levelMeta.color}`}
           >
             <span class="silo-node exam-node" data-lesson-num aria-hidden="true">
@@ -345,7 +353,7 @@ const structuredData = {
     const cta = document.querySelector('[data-continue-cta]');
     if (cta && slugs.length) {
       const target = firstPending === -1 ? slugs[slugs.length - 1] : slugs[firstPending];
-      cta.href = '/' + userLang + '/' + targetLang + '/' + level + '/' + target;
+      cta.href = '/' + userLang + '/' + targetLang + '/' + level + '/' + target + '/';
       cta.textContent = done === 0 ? empezarLabel : continuarLabel;
       cta.hidden = false;
     }

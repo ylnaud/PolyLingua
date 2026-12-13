@@ -54,7 +54,7 @@ const themes = [...new Set(situationLessons.map((l) => l.data.situation as strin
           <p class="empty-emoji">🚧</p>
           <h2>{fill(tt.vacioTitulo, { lang: langName })}</h2>
           <p>{tt.vacioDesc}</p>
-          <a class="btn btn-primary" href={`/${userLang}/${lang}`}>
+          <a class="btn btn-primary" href={`/${userLang}/${lang}/`}>
             {dict.tools.comun.verLecciones}
           </a>
         </div>
@@ -67,7 +67,7 @@ const themes = [...new Set(situationLessons.map((l) => l.data.situation as strin
                 const [, level, slug] = lesson.id.split('/');
                 const levelMeta = LEVEL_MAP[level as keyof typeof LEVEL_MAP];
                 return (
-                  <a class="sit-item card" href={`/${userLang}/${lang}/${level}/${slug}`}>
+                  <a class="sit-item card" href={`/${userLang}/${lang}/${level}/${slug}/`}>
                     <span class="sit-level" style={`color:${levelMeta?.color}`}>
                       {levelMeta?.emoji} {level.toUpperCase()}
                     </span>

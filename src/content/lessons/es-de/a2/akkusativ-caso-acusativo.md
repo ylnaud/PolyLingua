@@ -128,13 +128,13 @@ für (para)   ohne (sin)   gegen (contra)   um (alrededor de)   durch (a través
 
 Con ellas el masculino cambia sin excepción: _für **den** Vater_, _ohne **den** Hund_.
 Las tenés todas, con las de Dativ al lado, en
-**[preposiciones fijas](/es/de/a2/praepositionen-fest)**.
+**[preposiciones fijas](/es/de/a2/praepositionen-fest/)**.
 
 ## Los pronombres
 
 Cuando la palabra ya se mencionó, se reemplaza por un pronombre que también va en
 Akkusativ: _Kennst du Peter? — Ja, ich kenne **ihn**_. Tienen su propia lección en
-**[pronombres en Akkusativ](/es/de/a2/akkusativpronomen)**.
+**[pronombres en Akkusativ](/es/de/a2/akkusativpronomen/)**.
 
-Ahora el otro lado del par: **[el Dativ](/es/de/a2/dativ-caso-dativo)**, el caso de a
-quién le llega la cosa. O volvé a **[la comparación de los dos](/es/de/a2/dativ-akkusativ)**.
+Ahora el otro lado del par: **[el Dativ](/es/de/a2/dativ-caso-dativo/)**, el caso de a
+quién le llega la cosa. O volvé a **[la comparación de los dos](/es/de/a2/dativ-akkusativ/)**.

@@ -112,4 +112,4 @@ informes y noticias, y su dominio correcto distingue claramente un texto cuidado
 descuidado.
 
 📘 Todas las preposiciones alemanas juntas, ordenadas por caso, en la
-**[guía completa de preposiciones](/es/de/b1/guia-preposiciones-alemanas)**.
+**[guía completa de preposiciones](/es/de/b1/guia-preposiciones-alemanas/)**.

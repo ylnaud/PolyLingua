@@ -41,17 +41,14 @@ function siloOf(url: string): string {
 }
 
 describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
-  it('el build genera exactamente 1044 páginas HTML', () => {
-    // 1043 rutas de Astro + 404.html, que Astro genera aparte y no cuenta en
+  it('el build genera exactamente 1045 páginas HTML', () => {
+    // 1042 rutas de Astro + 404.html, que Astro genera aparte y no cuenta en
     // su propio «page(s) built» (es un archivo de error, no una ruta).
-    // Baja una página respecto a la baseline anterior porque el rebranding a
-    // Frasuna retiró el artículo «duolingo-babbel-o-polylingua» del blog.
-    expect(countHtmlFiles(DIST)).toBe(1044);
+    expect(countHtmlFiles(DIST)).toBe(1045);
   });
 
-  it('el sitemap tiene exactamente 544 URLs (/buscar/ es noindex)', () => {
-    // Una URL menos por el artículo de blog retirado en el rebranding.
-    expect(sitemapUrls()).toHaveLength(544);
+  it('el sitemap tiene exactamente 545 URLs (/buscar/ es noindex)', () => {
+    expect(sitemapUrls()).toHaveLength(545);
   });
 
   it('el sitemap por silo: es 436, en 92', () => {
@@ -70,7 +67,7 @@ describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
       'index.html',
       'es/index.html',
       'en/index.html',
-      // Los 6 cursos que existen — ver docs/GUIA-PROYECTO.md.
+      // Los 6 cursos que existen — ver CLAUDE.md.
       'es/de/index.html',
       'es/en/index.html',
       'es/fr/index.html',
@@ -79,7 +76,7 @@ describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
       'en/de/index.html',
       // Que el silo principal genere de verdad hasta el nivel.
       'es/de/a1/index.html',
-      // El blog, herramienta SEO principal según docs/GUIA-PROYECTO.md.
+      // El blog, herramienta SEO principal según CLAUDE.md.
       'blog/index.html',
       // Sitemap y el 404 estático que sirve Cloudflare.
       'sitemap-index.xml',

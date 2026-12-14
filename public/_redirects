@@ -3,6 +3,13 @@
 # archivo se evalúa antes que los assets y devuelve el 301 de verdad.
 # Reglas estáticas primero, dinámicas después (límite Cloudflare).
 
+# Iconos antiguos sin versión -> iconos Frasuna versionados. 302 (no 301)
+# para no fijar esta redirección si en el futuro hay una v3.
+/icon-192.png /frasuna-icon-192-v2.png 302
+/icon-512.png /frasuna-icon-512-v2.png 302
+/apple-touch-icon.png /frasuna-apple-touch-icon-v2.png 302
+/favicon.svg /frasuna-favicon-v2.svg 302
+
 /ahorcado /es/ahorcado/ 301
 /ahorcado/ /es/ahorcado/ 301
 /dialogos /es/dialogos/ 301

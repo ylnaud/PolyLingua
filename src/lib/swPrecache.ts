@@ -137,3 +137,16 @@ export const PRECACHE_URLS: readonly string[] = [
   ...LANGS.map((l) => `/es/${l}/`),
   ...LANGS.flatMap((l) => LEVELS.map((lv) => `/es/${l}/${lv}/`)),
 ];
+
+/**
+ * Assets de instalación precacheados junto a las páginas. Las URLs de iconos
+ * llevan versión: un cambio de marca publica URLs nuevas en vez de depender
+ * de que el móvil deseche una copia cacheada de la URL antigua.
+ */
+export const PRECACHE_ASSET_URLS: readonly string[] = [
+  '/frasuna-manifest-v2.webmanifest',
+  '/frasuna-favicon-v2.svg',
+  '/frasuna-icon-192-v2.png',
+  '/frasuna-icon-512-v2.png',
+  '/frasuna-apple-touch-icon-v2.png',
+];

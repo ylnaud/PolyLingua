@@ -17,8 +17,8 @@ cero JavaScript) y tener **SEO** de primera desde el día uno.
   (`Course`/`LearningResource`), sitemap automático y `robots.txt`
 - **Diseño propio, responsive y accesible** (skip link, `aria-live` en
   los quizzes, contraste cuidado)
-- 100% gratis mientras construimos audiencia — pensado para poder añadir
-  funciones premium más adelante sin romper lo gratuito
+- A1 y A2 gratis completos, muestra de B1 y Premium en beta para el resto
+  de B1, B2, C1 y C2; durante la beta no se cobra
 
 ## 🧱 Stack técnico
 
@@ -91,9 +91,9 @@ Con eso basta: la página de nivel y la lección se generan solas.
 
 ## 📚 Documentación del proyecto
 
-`docs/guias/` contiene la documentación operativa del proyecto (arquitectura,
-contenido, frontend, SEO y despliegue) con las reglas reales del proyecto. `docs/GUIA-PROYECTO.md` es el resumen de entrada y `docs/` guarda las notas largas:
-`LEARNING_ENGINE.md` y `MIGRACION-DOMINIO.md`.
+`docs/GUIA-PROYECTO.md` es el resumen de entrada del proyecto. Las notas
+largas viven en `docs/LEARNING_ENGINE.md`, `docs/PREMIUM.md` y
+`docs/MIGRACION-DOMINIO.md`.
 
 ## 🗺️ Roadmap
 
@@ -105,8 +105,9 @@ contenido, frontend, SEO y despliegue) con las reglas reales del proyecto. `docs
 - [x] Despliegue a producción — Cloudflare Workers, publica solo en cada push
       a `main`
 - [ ] Dominio propio (hoy se sirve desde el subdominio `*.workers.dev`)
-- [ ] Capa de monetización opcional (premium) sin cerrar el contenido
-      gratuito existente
+- [x] Premium en beta: A1/A2 gratis, muestra de B1 y resto Premium sin
+      cobros todavía
+- [ ] Cuentas de usuario y activación real de pagos Premium
 
 ## 📄 Licencia
 

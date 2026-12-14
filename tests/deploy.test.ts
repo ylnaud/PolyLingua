@@ -38,6 +38,7 @@ describe('wrangler.jsonc — exactamente lo que documenta polylingua-deploy', ()
   });
 
   it('name y compatibility_date están presentes y no vacíos', () => {
+    // Nombre técnico del Worker en Cloudflare: se conserva para no cambiar la URL.
     expect(wrangler.name).toBe('polylingua');
     expect(typeof wrangler.compatibility_date).toBe('string');
     expect(wrangler.compatibility_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);

@@ -25,7 +25,7 @@ al bucle de refuerzo A1 en-de (el resto del contenido dinámico —
 
 ## Archivos afectados
 
-- `.claude/skills/run-polylingua/driver.mjs` — un flujo nuevo (`smoke-en` /
+- `docs/guias/run-frasuna/driver.mjs` — un flujo nuevo (`smoke-en` /
   `runSmokeEn`) reusando `launch`, `seedLocalStorage`, `answerItem` que ya
   existían, más un helper nuevo (`answerItemWrong`) para forzar una
   respuesta incorrecta a propósito.
@@ -55,7 +55,7 @@ npm run build
 pkill -f "astro preview" 2>/dev/null   # como comando propio, no encadenado
 nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
 sleep 3
-node .claude/skills/run-polylingua/driver.mjs smoke-en --port 4321 --out /tmp/smoke-en.png
+node docs/guias/run-frasuna/driver.mjs smoke-en --port 4321 --out /tmp/smoke-en.png
 npx astro preview stop
 ```
 

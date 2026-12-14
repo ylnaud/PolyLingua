@@ -9,7 +9,7 @@ import { isNoindexRoute } from '../src/data/noindex-routes';
  *
  * El schema Zod de `src/content.config.ts` pide `description: z.string()` y
  * nada más, así que las 100 estuvieron entre 74 y 115 caracteres —ninguna
- * llegaba a las 130-160 que exige CLAUDE.md— sin que nada lo detectara. Una
+ * llegaba a las 130-160 que exige docs/GUIA-PROYECTO.md— sin que nada lo detectara. Una
  * auditoría del build lo encontró; este test es lo que impide que vuelva.
  *
  * El rango no se mete en el schema porque un fallo de Zod rompe el build

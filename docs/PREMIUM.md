@@ -1,4 +1,4 @@
-# PolyLingua: monetización híbrida — estado y activación
+# Frasuna: monetización híbrida — estado y activación
 
 ## Estado actual
 
@@ -123,9 +123,9 @@ No basta con poner claves `sk_live_...`. Antes hay que completar, en orden:
    poner `PREMIUM_CHECKOUT_ENABLED=true` y verificar una compra real pequeña
    con reembolso.
 
-## Canta Alemán by PolyLingua
+## Canta Alemán by Frasuna
 
-La portada menciona **Canta Alemán by PolyLingua**, pero no envía a los
+La portada menciona **Canta Alemán by Frasuna**, pero no envía a los
 alumnos al repositorio de GitHub mientras su URL pública de Cloudflare no esté
 verificada. Cuando el despliegue responda correctamente, enlazar la URL
 pública definitiva desde `src/pages/index.astro`.

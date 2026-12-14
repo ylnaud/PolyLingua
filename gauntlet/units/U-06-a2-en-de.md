@@ -20,7 +20,7 @@ memoria, no por un flujo real de usuario.
 
 ## Archivos afectados
 
-- `.claude/skills/run-polylingua/driver.mjs` — se extrajo la lógica común
+- `docs/guias/run-frasuna/driver.mjs` — se extrajo la lógica común
   de `runSmokeEn` (U-05) a un helper genérico `runSmokeEnLesson({ port,
 out, url })` parametrizado por URL, sin cambiar el comportamiento del
   comando `smoke-en` ya documentado en la ficha de U-05. Se agregó
@@ -48,7 +48,7 @@ npm run build
 pkill -f "astro preview" 2>/dev/null   # como comando propio, no encadenado
 nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
 sleep 3
-node .claude/skills/run-polylingua/driver.mjs smoke-en-a2 --port 4321 --out /tmp/smoke-en-a2.png
+node docs/guias/run-frasuna/driver.mjs smoke-en-a2 --port 4321 --out /tmp/smoke-en-a2.png
 npx astro preview stop
 ```
 
@@ -185,7 +185,7 @@ terminar (`pgrep` filtrado y `ss -ltn`).
 
 NINGUNO en el código ni en el comportamiento probado.
 
-Observación menor, no bloqueante: `.claude/agents/planner.md` sigue sin
+Observación menor, no bloqueante: `docs/guias/planificador.md` sigue sin
 rastrear, ajeno a esta unidad, fuera de `src/`, no afecta build/tests/
 smoke.
 

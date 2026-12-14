@@ -62,7 +62,7 @@ export interface Dictionary {
       practicar: string;
       tuProgreso: string;
       recursos: string;
-      sobrePolyLingua: string;
+      sobreFrasuna: string;
       preferencias: string;
     };
     links: {
@@ -80,7 +80,7 @@ export interface Dictionary {
       recursos: string;
       diario: string;
       blog: string;
-      porQuePolyLingua: string;
+      porQueFrasuna: string;
       faq: string;
     };
     ctaStart: string;
@@ -548,7 +548,7 @@ export interface Dictionary {
 
 export const es: Dictionary = {
   header: {
-    logoAria: 'PolyLingua — inicio',
+    logoAria: 'Frasuna — inicio',
     navAria: 'Navegación principal',
     nav: {
       idiomas: 'Idiomas',
@@ -588,7 +588,7 @@ export const es: Dictionary = {
       practicar: 'Practicar',
       tuProgreso: 'Tu progreso',
       recursos: 'Recursos',
-      sobrePolyLingua: 'Sobre PolyLingua',
+      sobreFrasuna: 'Sobre Frasuna',
       preferencias: 'Preferencias',
     },
     links: {
@@ -606,7 +606,7 @@ export const es: Dictionary = {
       recursos: 'Recursos',
       diario: 'Diario',
       blog: 'Blog',
-      porQuePolyLingua: 'Por qué PolyLingua',
+      porQueFrasuna: 'Por qué Frasuna',
       faq: 'FAQ',
     },
     ctaStart: 'Empezar gratis',
@@ -627,7 +627,7 @@ export const es: Dictionary = {
   breadcrumbAria: 'Ruta de navegación',
   cookies: {
     texto:
-      'PolyLingua guarda tu progreso solo en tu navegador — no usamos cookies de rastreo. Más detalles en la {enlace}.',
+      'Frasuna guarda tu progreso solo en tu navegador — no usamos cookies de rastreo. Más detalles en la {enlace}.',
     enlace: 'Política de privacidad',
     entendido: 'Entendido',
   },
@@ -733,7 +733,7 @@ export const es: Dictionary = {
   },
   lesson: {
     anterior: '← Anterior',
-    cursoNombre: 'Curso de {lang} Interactivo — PolyLingua',
+    cursoNombre: 'Curso de {lang} Interactivo — Frasuna',
     cursoDescripcion:
       'Aprende {lang} de A1 a C2 gratis con gramática divertida y ejercicios interactivos.',
     trucoTitulo: '💡 Truco para no aburrirte',
@@ -838,7 +838,7 @@ export const es: Dictionary = {
       ahorcado: {
         metaTitulo: 'Ahorcado',
         metaDescripcion:
-          'Juega al ahorcado con el vocabulario que ya aprendiste en PolyLingua, en el idioma que estés estudiando.',
+          'Juega al ahorcado con el vocabulario que ya aprendiste en Frasuna, en el idioma que estés estudiando.',
         h1: '¿En qué idioma quieres jugar?',
         desc: 'Elige un idioma para jugar al ahorcado con tu vocabulario.',
       },
@@ -983,7 +983,7 @@ export const es: Dictionary = {
       palabras: '{n} palabras',
       guardado: '✅ Guardado',
       pista:
-        '💡 Si querés revisar tu texto, podés pegarlo en {enlace} para chequear la gramática — no es parte de PolyLingua, es una herramienta externa opcional.',
+        '💡 Si querés revisar tu texto, podés pegarlo en {enlace} para chequear la gramática — no es parte de Frasuna, es una herramienta externa opcional.',
       anterioresTitulo: '📅 Entradas anteriores',
     },
     pronunciacion: {
@@ -1016,7 +1016,7 @@ export const es: Dictionary = {
     ahorcado: {
       metaTitulo: 'Ahorcado de {lang}',
       metaDescripcion:
-        'Juega al ahorcado con el vocabulario de {lang} que ya aprendiste en PolyLingua — adivina la palabra letra por letra.',
+        'Juega al ahorcado con el vocabulario de {lang} que ya aprendiste en Frasuna — adivina la palabra letra por letra.',
       h1: 'Ahorcado de {lang}',
       desc: 'Adivina la palabra letra por letra antes de quedarte sin intentos.',
       vacioTitulo: 'Todavía no hay vocabulario',
@@ -1067,7 +1067,7 @@ export const es: Dictionary = {
     },
     sonido: { silenciar: 'Silenciar sonidos', activar: 'Activar sonidos' },
     instalar: {
-      aria: 'Instalar PolyLingua como aplicación',
+      aria: 'Instalar Frasuna como aplicación',
       etiqueta: '📲 Instalar app',
       comoInstalar: '❓ Cómo instalar',
       iosPasos: 'Tocá Compartir (□↑) y elegí "Agregar a pantalla de inicio".',
@@ -1101,7 +1101,7 @@ export const es: Dictionary = {
 // `{detalle}` lo aporta.
 export const en: Dictionary = {
   header: {
-    logoAria: 'PolyLingua — home',
+    logoAria: 'Frasuna — home',
     navAria: 'Main navigation',
     nav: {
       idiomas: 'Languages',
@@ -1141,7 +1141,7 @@ export const en: Dictionary = {
       practicar: 'Practise',
       tuProgreso: 'Your progress',
       recursos: 'Resources',
-      sobrePolyLingua: 'About PolyLingua',
+      sobreFrasuna: 'About Frasuna',
       preferencias: 'Preferences',
     },
     links: {
@@ -1159,7 +1159,7 @@ export const en: Dictionary = {
       recursos: 'Resources',
       diario: 'Journal',
       blog: 'Blog',
-      porQuePolyLingua: 'Why PolyLingua',
+      porQueFrasuna: 'Why Frasuna',
       faq: 'FAQ',
     },
     ctaStart: 'Start for free',
@@ -1180,7 +1180,7 @@ export const en: Dictionary = {
   breadcrumbAria: 'Breadcrumb',
   cookies: {
     texto:
-      'PolyLingua saves your progress in your browser only — we use no tracking cookies. More detail in the {enlace}.',
+      'Frasuna saves your progress in your browser only — we use no tracking cookies. More detail in the {enlace}.',
     enlace: 'privacy policy',
     entendido: 'Got it',
   },
@@ -1439,7 +1439,7 @@ export const en: Dictionary = {
   },
   lesson: {
     anterior: '← Previous',
-    cursoNombre: 'Interactive {lang} Course — PolyLingua',
+    cursoNombre: 'Interactive {lang} Course — Frasuna',
     cursoDescripcion:
       'Learn {lang} from A1 to C2 for free, with grammar that is actually fun and interactive exercises.',
     trucoTitulo: '💡 A trick so you do not get bored',
@@ -1544,7 +1544,7 @@ export const en: Dictionary = {
       ahorcado: {
         metaTitulo: 'Hangman',
         metaDescripcion:
-          'Play hangman with the vocabulary you have already learned on PolyLingua, in whichever language you are studying.',
+          'Play hangman with the vocabulary you have already learned on Frasuna, in whichever language you are studying.',
         h1: 'Which language do you want to play in?',
         desc: 'Pick a language to play hangman with your own vocabulary.',
       },
@@ -1690,7 +1690,7 @@ export const en: Dictionary = {
       palabras: '{n} words',
       guardado: '✅ Saved',
       pista:
-        '💡 If you want to check your text, you can paste it into {enlace} to look over the grammar — it is not part of PolyLingua, just an optional outside tool.',
+        '💡 If you want to check your text, you can paste it into {enlace} to look over the grammar — it is not part of Frasuna, just an optional outside tool.',
       anterioresTitulo: '📅 Earlier entries',
     },
     pronunciacion: {
@@ -1723,7 +1723,7 @@ export const en: Dictionary = {
     ahorcado: {
       metaTitulo: '{lang} hangman',
       metaDescripcion:
-        'Play hangman with the {lang} vocabulary you have already learned on PolyLingua — guess the word letter by letter.',
+        'Play hangman with the {lang} vocabulary you have already learned on Frasuna — guess the word letter by letter.',
       h1: '{lang} hangman',
       desc: 'Guess the word letter by letter before you run out of tries.',
       vacioTitulo: 'No vocabulary yet',
@@ -1774,7 +1774,7 @@ export const en: Dictionary = {
     },
     sonido: { silenciar: 'Mute sounds', activar: 'Unmute sounds' },
     instalar: {
-      aria: 'Install PolyLingua as an app',
+      aria: 'Install Frasuna as an app',
       etiqueta: '📲 Install app',
       comoInstalar: '❓ How to install',
       iosPasos: 'Tap Share (□↑) and choose "Add to Home Screen".',

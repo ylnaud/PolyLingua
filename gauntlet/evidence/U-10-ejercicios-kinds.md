@@ -58,7 +58,7 @@ $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
 $ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4321/es/de/a1/presente-verbos/
 200
 
-$ node .claude/skills/run-polylingua/driver.mjs smoke-kinds --port 4321 --out /tmp/smoke-kinds.png
+$ node docs/guias/run-frasuna/driver.mjs smoke-kinds --port 4321 --out /tmp/smoke-kinds.png
 OK — Acertaste 8 / 10
 Kinds vistos: choice, fill-blank, match, order, write
 ```
@@ -67,16 +67,16 @@ Re-confirmación de que `smoke`, `smoke-en`, `smoke-en-a2` y `smoke-en-b1`
 no cambiaron, corridos por separado en el mismo servidor:
 
 ```
-$ node .claude/skills/run-polylingua/driver.mjs smoke --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke --port 4321
 OK — Acertaste 7 / 10
 
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en --port 4321
 OK — You got 14 / 20
 
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-a2 --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-a2 --port 4321
 OK — You got 14 / 20
 
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-b1 --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-b1 --port 4321
 OK — You got 12 / 17
 ```
 
@@ -93,7 +93,7 @@ $ npm run build
 [build] 1042 page(s) built in 9.84s
 
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs smoke-kinds --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-kinds --port 4321
 FALLÓ: La lección no pasó por estos kind: write
 ```
 
@@ -113,7 +113,7 @@ $ npm run build
 [build] 1042 page(s) built in 10.30s
 
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs smoke-kinds --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-kinds --port 4321
 OK — Acertaste 8 / 10
 Kinds vistos: choice, fill-blank, match, order, write
 ```

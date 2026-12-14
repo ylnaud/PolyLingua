@@ -5,6 +5,8 @@ import { LANGUAGES } from '../data/languages';
 import { LEVELS } from '../data/levels';
 import { ACTIVE_USER_LANGUAGES } from '../data/userLanguages';
 import { parseLessonId } from '../lib/lessonPath';
+import Gamification from '../components/Gamification.astro';
+import { ACHIEVEMENTS } from '../lib/gamification';
 
 interface Badge {
   id: string;
@@ -81,7 +83,7 @@ const courseBadges: Badge[] = LANGUAGES.map((language) => ({
   hint: `Aprueba los 6 niveles de ${language.name}.`,
 }));
 
-const allBadges = [...coreBadges, ...courseBadges];
+const allBadges = [...coreBadges, ...ACHIEVEMENTS.map((a) => ({ id: a.id, emoji: a.emoji, name: a.name, hint: a.hint })), ...courseBadges];
 const levelIds = LEVELS.map((l) => l.id);
 const languageIds = LANGUAGES.map((l) => l.id);
 
@@ -110,13 +112,14 @@ const lessonCounts = Object.fromEntries(
 
 <BaseLayout
   title="Mis logros"
-  description="Tus insignias de progreso en PolyLingua: rachas, niveles superados, cursos completos y más."
+  description="Tus insignias de progreso en Frasuna: rachas, niveles superados, cursos completos y más."
   path="/logros"
   noindex
 >
   <section class="container achievements-head">
     <h1>🏆 Mis logros</h1>
     <p class="desc" data-progress-summary>Cargando tu progreso…</p>
+    <Gamification panel />
   </section>
 
   <section class="container lang-progress-head">
@@ -252,6 +255,27 @@ const lessonCounts = Object.fromEntries(
       'levels-5': levelsPassed >= 5,
       'levels-15': levelsPassed >= 15,
     };
+
+    // Logros de XP/ejercicios guardados por el sistema de gamificación.
+    try {
+      const g = JSON.parse(read('polylingua-gamification') ?? '{}');
+      (g.unlocked ?? []).forEach((id) => {
+        earned[id] = true;
+      });
+      if ((g.exercises ?? 0) >= 10) earned['exercises-10'] = true;
+      if ((g.exercises ?? 0) >= 50) earned['exercises-50'] = true;
+      if ((g.exercises ?? 0) >= 100) earned['exercises-100'] = true;
+      if ((g.xp ?? 0) >= 500) earned['xp-500'] = true;
+    } catch {}
+    earned['lessons-10'] = countKeysStartingWith('polylingua-lesson-done-') >= 10;
+    earned['a1-complete'] = Object.keys(localStorage).some(
+      (k) => k.startsWith('polylingua-level-passed-') && k.includes('-a1'),
+    );
+    ['exercises-10','exercises-50','exercises-100','xp-500','daily-goal','weekly-5','a1-complete','lessons-10'].forEach(
+      (id) => {
+        if (!(id in earned)) earned[id] = false;
+      },
+    );
 
     languageIds.forEach((lang) => {
       earned[`course-${lang}`] = levelIds.every(
@@ -599,7 +623,7 @@ const lessonCounts = Object.fromEntries(
         status.textContent = '✅ Progreso importado. Recargando…';
         window.setTimeout(() => window.location.reload(), 600);
       } catch {
-        status.textContent = '❌ El archivo no es un backup válido de PolyLingua.';
+        status.textContent = '❌ El archivo no es un backup válido de Frasuna.';
       }
     });
   }

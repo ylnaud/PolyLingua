@@ -8,6 +8,7 @@ import AdSlot from '../components/AdSlot.astro';
 import { LEVEL_MAP } from '../data/levels';
 import { LANGUAGE_MAP, type LanguageId } from '../data/languages';
 import { getDictionary } from '../i18n';
+import { isPremiumLesson, BETA_PREVIEW_KEY } from '../lib/entitlement';
 
 interface QuizQuestion {
   question: string;
@@ -44,6 +45,7 @@ interface Props {
   situation?: string;
   skills?: string[];
   lessonId?: string;
+  order?: number;
   path: string;
   prevLesson?: { title: string; href: string } | null;
   nextLesson?: { title: string; href: string } | null;
@@ -66,12 +68,30 @@ const {
   situation,
   skills = [],
   lessonId = '',
+  order = 1,
   path,
   prevLesson = null,
   nextLesson = null,
   ogImage,
 } = Astro.props;
 const levelMeta = LEVEL_MAP[level];
+const premiumLesson = isPremiumLesson(level, order);
+const lockTxt =
+  userLang === 'en'
+    ? {
+        title: 'This lesson is Premium',
+        body: 'A1 and A2 are fully free and B1 has a free sample. The rest of B1 and levels B2, C1 and C2 are part of Frasuna Premium (€4.99/month or €39.99/year).',
+        beta: 'We are in beta and not charging yet: unlock the free preview in this browser to try it in full.',
+        unlock: 'Unlock free beta preview',
+        view: 'See Frasuna Premium',
+      }
+    : {
+        title: 'Esta lección es Premium',
+        body: 'A1 y A2 son gratis completos y B1 tiene una muestra gratuita. El resto de B1 y los niveles B2, C1 y C2 forman parte de Frasuna Premium (4,99 €/mes o 39,99 €/año).',
+        beta: 'Estamos en beta y todavía no cobramos: puedes desbloquear la vista previa gratis en este navegador para probarla entera.',
+        unlock: 'Desbloquear vista beta gratis',
+        view: 'Ver Frasuna Premium',
+      };
 const dict = getDictionary(userLang as never);
 const t = dict.lesson;
 const languageName = dict.languageNames[language];
@@ -91,7 +111,7 @@ const structuredData = {
       name: t.cursoNombre.replace('{lang}', languageName),
       description: t.cursoDescripcion.replace('{lang}', languageName),
       url: courseURL,
-      publisher: { '@type': 'Organization', name: 'PolyLingua', url: siteURL },
+      publisher: { '@type': 'Organization', name: 'Frasuna', url: siteURL },
     },
   ],
 };
@@ -149,14 +169,73 @@ const restPath = `/${level}/${path.split('/').pop()}`;
       </div>
     </header>
 
+    <ol class="lesson-steps" aria-label={userLang === 'en' ? 'Lesson steps' : 'Pasos de la lección'}>
+      <li><strong>1</strong> {userLang === 'en' ? 'Read the idea' : 'Lee la idea'}</li>
+      <li><strong>2</strong> {userLang === 'en' ? 'Listen and repeat' : 'Escucha y repite'}</li>
+      <li><strong>3</strong> {userLang === 'en' ? 'Practice' : 'Practica'}</li>
+    </ol>
+
     <div class="fun-fact card texture-noise">
       <span class="eyebrow">{t.trucoTitulo}</span>
       <p>{funFact}</p>
     </div>
 
-    <div class="content">
+
+    {
+      premiumLesson && (
+        <section class="premium-lock card" data-premium-lock aria-label="Contenido Premium">
+          <span class="eyebrow">🔒 Frasuna Premium · Beta</span>
+          <h2>{lockTxt.title}</h2>
+          <p>{lockTxt.body}</p>
+          <p>{lockTxt.beta}</p>
+          <div class="premium-lock-actions">
+            <button class="btn btn-primary" type="button" data-beta-unlock>
+              {lockTxt.unlock}
+            </button>
+            <a class="btn btn-ghost" href="/premium/">
+              {lockTxt.view}
+            </a>
+          </div>
+        </section>
+      )
+    }
+
+    <div data-premium-gated hidden={premiumLesson}>
+    <div class="content content-clamped" data-lesson-content>
       <slot />
     </div>
+    <button
+      class="btn btn-ghost content-toggle"
+      type="button"
+      data-content-toggle
+      aria-expanded="false"
+    >
+      {userLang === 'en' ? 'Read full explanation' : 'Ver explicación completa'}
+    </button>
+    <script is:inline define:vars={{ userLang }}>
+      (() => {
+        const btn = document.querySelector('[data-content-toggle]');
+        const content = document.querySelector('[data-lesson-content]');
+        if (!btn || !content) return;
+        if (content.scrollHeight <= 520) {
+          content.classList.remove('content-clamped');
+          btn.hidden = true;
+          return;
+        }
+        btn.addEventListener('click', () => {
+          const open = content.classList.toggle('content-clamped') === false;
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent =
+            userLang === 'en'
+              ? open
+                ? 'Hide explanation'
+                : 'Read full explanation'
+              : open
+                ? 'Ocultar explicación'
+                : 'Ver explicación completa';
+        });
+      })();
+    </script>
 
     {
       phrases.length > 0 && (
@@ -212,6 +291,31 @@ const restPath = `/${level}/${path.split('/').pop()}`;
       sessionType="lesson"
       lang={languageMeta.bcp47}
     />
+    </div>
+
+    {
+      premiumLesson && (
+        <script is:inline define:vars={{ betaKey: BETA_PREVIEW_KEY }}>
+          (() => {
+            const gated = document.querySelector('[data-premium-gated]');
+            const lock = document.querySelector('[data-premium-lock]');
+            const show = () => {
+              if (gated) gated.hidden = false;
+              if (lock) lock.hidden = true;
+            };
+            try {
+              if (localStorage.getItem(betaKey) === '1') show();
+            } catch {}
+            document.querySelector('[data-beta-unlock]')?.addEventListener('click', () => {
+              try {
+                localStorage.setItem(betaKey, '1');
+              } catch {}
+              show();
+            });
+          })();
+        </script>
+      )
+    }
 
     {
       /* Qué habilidades del motor adaptativo entrena esta lección. Lo lee
@@ -278,6 +382,55 @@ const restPath = `/${level}/${path.split('/').pop()}`;
     font-weight: 600;
   }
 
+  .premium-lock {
+    margin: 1.75rem 0;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .premium-lock-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .lesson-steps {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+  }
+  .lesson-steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .lesson-steps strong {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent, #fff);
+  }
+  .content-clamped {
+    max-height: 520px;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, black 82%, transparent);
+  }
+  .content-toggle {
+    margin: 0.75rem 0 0.25rem;
+    min-height: 48px;
+    width: 100%;
+  }
   .fun-fact {
     margin: 1.75rem 0;
     padding: 1.1rem 1.25rem;

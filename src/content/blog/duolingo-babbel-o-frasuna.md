@@ -1,6 +1,6 @@
 ---
-title: 'Duolingo, Babbel o PolyLingua: cuál te conviene si no quieres pagar ni registrarte'
-description: 'Comparamos sin filtro las tres opciones para aprender idiomas gratis: qué gana cada una, dónde flaquea, y cuándo tiene sentido elegir la gratuita de verdad.'
+title: 'Duolingo, Babbel o Frasuna: cuál te conviene para empezar sin registrarte'
+description: 'Comparamos sin filtro Duolingo, Babbel y Frasuna: qué gana cada una, dónde flaquea y qué puedes aprender gratis antes de pagar.'
 publishDate: 2026-08-12
 tags: ['comparativas', 'aprender gratis']
 ---
@@ -33,12 +33,13 @@ prioridad es no pagar nada, Babbel queda descartado casi de entrada.
 **Cuándo te conviene:** si tenés presupuesto para una suscripción y preferís
 un curso más tradicional, con estructura de manual.
 
-## PolyLingua: gratis sin truco, pero más chico
+## Frasuna: empezar gratis y sin cuenta, pero más chico
 
-Acá no vamos a fingir que competimos en todo. PolyLingua es 100% gratis, sin
-vidas, sin límite de lecciones y **sin necesidad de crear una cuenta** — tu
-progreso se guarda en tu propio navegador. Cubre los 6 niveles del MCER (A1 a
-C2) en 5 idiomas, con la gramática explicada de forma directa (con trucos y
+Acá no vamos a fingir que competimos en todo. En Frasuna puedes empezar sin
+vidas y **sin necesidad de crear una cuenta**: A1 y A2 están completos gratis
+y también hay una muestra de B1. El resto de B1, B2, C1 y C2 forma parte de
+Premium; durante la beta todavía no se cobra. Tu progreso se guarda en tu
+propio navegador. Cubre los 6 niveles del MCER (A1 a C2) en 5 idiomas, con la gramática explicada de forma directa (con trucos y
 porcentajes de certeza, no solo "practicá y ya vas a entender"), exámenes de
 nivel para no avanzar sin dominar lo anterior, y repaso espaciado de lo que
 fallás. Es una PWA ultraligera que funciona offline.
@@ -50,8 +51,9 @@ más nuevo, el contenido cultural/conversacional es menos extenso que el de
 apps con años de desarrollo y equipos grandes detrás.
 
 **Cuándo te conviene:** si querés entender la gramática de verdad (no solo
-intuirla), odiás los límites artificiales de "vidas" o muros de pago, y
-preferís no dar tu email para probar algo.
+intuirla), odiás el límite artificial de "vidas" y preferís no dar tu email
+para probar algo. Si avanzas más allá de A2, tendrás que decidir si Premium
+te compensa.
 
 ## ¿Para qué te sirve cada una, en concreto?
 
@@ -62,13 +64,13 @@ estés tratando de lograr. Algunos escenarios típicos:
 (pedir comida, preguntar direcciones, presentarte). Acá Duolingo tiene
 una ventaja real: sus lecciones cortas y gamificadas están pensadas para
 sesiones de 5 minutos, y el contenido conversacional/turístico es más
-amplio que el de PolyLingua o Babbel. Si tolerás las vidas limitadas, es
+amplio que el de Frasuna o Babbel. Si tolerás las vidas limitadas, es
 una opción rápida.
 
 **Necesitás preparar un examen oficial** (Goethe-Zertifikat, DELF,
 CELPE-Bras, etc.). Ninguna de las tres reemplaza un curso preparatorio
 específico, pero para la base gramatical que esos exámenes exigen,
-PolyLingua tiene una ventaja concreta: los [exámenes de nivel por MCER](/es/)
+Frasuna tiene una ventaja concreta: los [exámenes de nivel por MCER](/es/)
 (A1 a C2) obligan a dominar la gramática de un nivel antes de avanzar al
 siguiente, en vez de dejarte "flotar" entre niveles como pasa en
 Duolingo. Babbel, con su progresión más tradicional, también sirve bien
@@ -77,23 +79,22 @@ para esto si podés pagar la suscripción.
 **Trabajás en un entorno donde necesitás alemán o inglés formal**
 (reuniones, correos, documentación técnica). Babbel es la que más invierte
 en diálogos de registro profesional y contexto cultural realista — ahí
-paga la suscripción. PolyLingua cubre [gramática avanzada (C1-C2)](/es/de/c1/), incluida
+paga la suscripción. Frasuna cubre [gramática avanzada (C1-C2)](/es/de/c1/), incluida
 retórica y registro formal, pero con menos práctica conversacional
 guiada que Babbel.
 
 **Querés aprender varios idiomas a la vez sin gastar en cada uno por
-separado.** Acá PolyLingua tiene una ventaja estructural: los [5 idiomas](/es/)
-(alemán, inglés, francés, italiano, portugués) están en la misma cuenta
-(o más bien, en el mismo navegador, ya que no hay cuentas) sin costo
-adicional por idioma. Duolingo también permite varios idiomas gratis,
-pero cada uno arrastra sus propios límites de vidas. Babbel cobra por
-separado según el paquete de idiomas que elijas.
+separado.** Acá Frasuna tiene una ventaja estructural: los [5 idiomas](/es/)
+(alemán, inglés, francés, italiano, portugués) están en el mismo sitio y la
+parte gratuita no se cobra por idioma. Duolingo también permite varios
+idiomas gratis, pero cada uno arrastra sus propios límites de vidas. Babbel
+cobra por separado según el paquete de idiomas que elijas.
 
 ## La comparación en una tabla
 
-|                                   | Duolingo                  | Babbel | PolyLingua                                       |
+|                                   | Duolingo                  | Babbel | Frasuna                                       |
 | --------------------------------- | ------------------------- | ------ | ------------------------------------------------ |
-| Gratis sin límites                | No (vidas limitadas)      | No     | Sí                                               |
+| Empieza gratis                    | Sí (con vidas limitadas)  | Solo prueba | Sí: A1, A2 y muestra de B1                  |
 | Requiere cuenta                   | Sí                        | Sí     | No                                               |
 | Explica la gramática directamente | Poco                      | Sí     | Sí                                               |
 | Funciona offline                  | Parcial (con app de pago) | No     | Sí                                               |
@@ -104,8 +105,7 @@ separado según el paquete de idiomas que elijas.
 
 No existe una app "mejor" en abstracto — depende de qué estés dispuesto a
 tolerar. Si el dinero y el registro no son un problema para vos, Duolingo o
-Babbel tienen features que PolyLingua todavía no tiene. Si lo que buscás es
-literalmente **no pagar nada, no registrarte, y entender la gramática en vez
-de adivinarla**, ahí es donde tiene sentido [probar PolyLingua](/es/) — y si no te
-convence, no perdiste nada: no hay cuenta que cancelar ni tarjeta que
-recordar quitar.
+Babbel tienen features que Frasuna todavía no tiene. Si lo que buscás es **empezar sin registrarte y entender la gramática en vez
+de adivinarla**, ahí es donde tiene sentido [probar Frasuna](/es/). A1 y A2
+son gratis; si luego quieres seguir hasta C2, Premium será la decisión a
+tomar, sin haber tenido que crear una cuenta para comprobar si te gusta.

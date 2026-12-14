@@ -27,7 +27,7 @@ const BUILD_ID = new Date()
   .slice(0, 14);
 
 const source = `// Generado por src/pages/sw.js.ts — no editar a mano.
-const CACHE_NAME = ${JSON.stringify(`polylingua-${BUILD_ID}`)};
+const CACHE_NAME = ${JSON.stringify(`frasuna-${BUILD_ID}`)};
 const OFFLINE_URL = ${JSON.stringify(OFFLINE_URL)};
 const PRECACHE_URLS = ${JSON.stringify(PRECACHE_URLS)};
 

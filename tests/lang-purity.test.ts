@@ -135,7 +135,7 @@ describe('U-01 · sensibilidad del detector (fixtures, sin build)', () => {
   });
 
   it('detecta español en la meta description', () => {
-    // CLAUDE.md la exige en cada página; es texto que ve quien busca en Google.
+    // docs/GUIA-PROYECTO.md la exige en cada página; es texto que ve quien busca en Google.
     const r = escanear(
       '<html><head><meta name="description" content="Aprender alemán desde cero"></head><body></body></html>',
     );

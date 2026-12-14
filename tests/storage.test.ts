@@ -87,7 +87,7 @@ describe('read / write', () => {
 });
 
 describe('exportAll / importAll', () => {
-  it('exports only keys with polylingua- prefix', () => {
+  it('exports only keys with polylingua- prefix (legacy)', () => {
     mockStorage.setItem('polylingua-streak', '5');
     mockStorage.setItem('polylingua-theme', 'dark');
     mockStorage.setItem('other-app-key', 'ignored');
@@ -99,7 +99,7 @@ describe('exportAll / importAll', () => {
     expect(data['other-app-key']).toBeUndefined();
   });
 
-  it('importAll only writes polylingua- keys with string values', () => {
+  it('importAll only writes polylingua- keys (legacy) with string values', () => {
     importAll({
       'polylingua-streak': '10',
       'polylingua-bad': 42,

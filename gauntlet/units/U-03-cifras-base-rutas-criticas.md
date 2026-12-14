@@ -147,7 +147,7 @@ alcance declarado.
 **`git status`/`git diff --stat`**: coincide exactamente con lo
 declarado (`tests/baseline.test.ts` nuevo, `tests/build.test.ts`
 modificado sin pérdida real de cobertura, ficha e INDEX). Nada en `src/`
-tocado. `.claude/agents/planner.md` confirmado ajeno.
+tocado. `docs/guias/planificador.md` confirmado ajeno.
 
 ## DEFECTOS ENCONTRADOS
 

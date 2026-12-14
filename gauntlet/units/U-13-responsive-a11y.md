@@ -23,7 +23,7 @@ coherencia de silo, no estructura de accesibilidad — nada verificaba
 ## Archivos afectados
 
 - `tests/a11y-static.test.ts` (nuevo) — los dos candados estáticos.
-- `.claude/skills/run-polylingua/driver.mjs` — `runCheckOverflow`
+- `docs/guias/run-frasuna/driver.mjs` — `runCheckOverflow`
   (nuevo) y comando CLI `check-overflow`, sobre 5 páginas reales de los
   dos silos activos × 3 anchos.
 
@@ -46,7 +46,7 @@ Ningún archivo de `src/` quedó tocado de forma permanente.
 npx vitest run tests/a11y-static.test.ts
 npm run build
 nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-node .claude/skills/run-polylingua/driver.mjs check-overflow --port 4321
+node docs/guias/run-frasuna/driver.mjs check-overflow --port 4321
 npx astro preview stop
 ```
 

@@ -1,12 +1,12 @@
 /**
- * Andamiaje de suscripciones PolyLingua Premium con Stripe Checkout.
+ * Andamiaje de suscripciones Frasuna Premium con Stripe Checkout.
  *
  * Seguridad por defecto:
  * - Sin secretos en el código: todo llega por variables/secretos del Worker.
  * - El checkout solo se habilita si PREMIUM_CHECKOUT_ENABLED === "true".
  * - En esta fase SOLO acepta claves Stripe de prueba (`sk_test_...`): una
  *   clave live deja el checkout apagado aunque el flag esté en true.
- * - PolyLingua todavía no tiene cuentas de usuario, así que este módulo NO
+ * - Frasuna todavía no tiene cuentas de usuario, así que este módulo NO
  *   concede Premium a nadie. Antes de cobrar en real hay que enlazar la
  *   sesión de Stripe con una cuenta (ver docs/PREMIUM.md).
  * - Nunca se reciben ni se guardan datos de tarjeta: el pago ocurre en la

@@ -1,8 +1,8 @@
-# PolyLingua
+# Frasuna
 
 > Aprende idiomas gratis online: alemán, inglés, francés, italiano y portugués, de A1 a C2 (Marco Común Europeo de Referencia), con lecciones de gramática gamificada, quizzes interactivos, repetición espaciada y diálogos reales. Sitio estático, sin registro, 100% gratis.
 
-PolyLingua es un curso de idiomas abierto y gratuito, sin cuentas de usuario ni servidor propio que procese datos. Todo el contenido de lecciones (gramática, vocabulario, quizzes, ejercicios) es texto estático generado en tiempo de build, apto para indexar, citar y resumir.
+Frasuna es un curso de idiomas abierto y gratuito, sin cuentas de usuario ni servidor propio que procese datos. Todo el contenido de lecciones (gramática, vocabulario, quizzes, ejercicios) es texto estático generado en tiempo de build, apto para indexar, citar y resumir.
 
 ## Idiomas
 
@@ -17,7 +17,7 @@ PolyLingua es un curso de idiomas abierto y gratuito, sin cuentas de usuario ni 
 
 - [Mapa del sitio](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/sitemap-index.xml)
 - [Blog](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/blog/)
-- [PolyLingua Premium](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/premium/)
+- [Frasuna Premium](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/premium/)
 - [Preguntas frecuentes](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/#faq)
 - [Política de privacidad](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/privacidad/)
 - [Código fuente](https://github.com/ylnaud/PolyLingua)

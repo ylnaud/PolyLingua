@@ -1,0 +1,266 @@
+---
+interface Props {
+  panel?: boolean;
+  userLang?: string;
+}
+const { panel = false, userLang = "es" } = Astro.props;
+---
+
+{
+  panel && (
+    <section class="card gamification-panel" data-gamification-panel aria-label="Tu progreso">
+      <div class="gp-head">
+        <span class="eyebrow">⭐ Tu progreso</span>
+        <a href="/logros/">Mis logros →</a>
+      </div>
+      <p class="gp-level">
+        Nivel <strong data-gp-level>1</strong> · <span data-gp-xp>0 XP</span> · 🔥{' '}
+        <span data-gp-streak>0 días</span>
+      </p>
+      <div class="gp-bar" role="progressbar" aria-label="Progreso al siguiente nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-gp-bar>
+        <span data-gp-fill />
+      </div>
+      <p class="gp-mission" data-gp-mission>
+        Misión de hoy: gana 30 XP practicando una lección.
+      </p>
+      <p class="gp-next" data-gp-next />
+    </section>
+  )
+}
+
+<div class="gamification-toast" data-gamification-toast role="status" aria-live="polite" hidden>
+  <span data-gt-emoji aria-hidden="true">⭐</span>
+  <span data-gt-text />
+  <button type="button" data-gt-close aria-label={userLang === "en" ? "Close notice" : "Cerrar aviso"}>✕</button>
+</div>
+
+<script>
+  import {
+    GAMIFICATION_KEY,
+    DAILY_XP_GOAL,
+    WEEKLY_SESSION_GOAL,
+    ACHIEVEMENTS,
+    emptyGamification,
+    levelForXp,
+    xpForSession,
+    type GamificationState,
+  } from '../lib/gamification';
+
+  const read = (k: string) => {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  };
+  const write = (k: string, v: string) => {
+    try {
+      localStorage.setItem(k, v);
+    } catch {}
+  };
+  const todayStr = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const weekKey = () => {
+    const d = new Date();
+    const monday = new Date(d);
+    monday.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return monday.toISOString().slice(0, 10);
+  };
+
+  function load(): GamificationState {
+    try {
+      const raw = read(GAMIFICATION_KEY);
+      if (raw) return { ...emptyGamification(), ...JSON.parse(raw) };
+    } catch {}
+    const state = emptyGamification();
+    // Semilla desde el progreso existente: nadie empieza de cero si ya practicó.
+    try {
+      const lessons = Object.keys(localStorage).filter((k) =>
+        k.startsWith('polylingua-lesson-done-'),
+      ).length;
+      const streak = Number(read('polylingua-streak-count') ?? '0') || 0;
+      state.xp = lessons * 20 + streak * 5;
+      state.exercises = lessons * 5;
+    } catch {}
+    state.seeded = true;
+    save(state);
+    return state;
+  }
+  function save(s: GamificationState) {
+    write(GAMIFICATION_KEY, JSON.stringify(s));
+  }
+  function context() {
+    let lessons = 0;
+    let a1Passed = false;
+    try {
+      const keys = Object.keys(localStorage);
+      lessons = keys.filter((k) => k.startsWith('polylingua-lesson-done-')).length;
+      a1Passed = keys.some((k) => k.startsWith('polylingua-level-passed-') && k.includes('-a1'));
+    } catch {}
+    return { lessons, streak: Number(read('polylingua-streak-count') ?? '0') || 0, a1Passed };
+  }
+
+  let toastTimer: number | undefined;
+  function toast(emoji: string, text: string) {
+    const el = document.querySelector<HTMLElement>('[data-gamification-toast]');
+    if (!el) return;
+    const e = el.querySelector('[data-gt-emoji]');
+    const t = el.querySelector('[data-gt-text]');
+    if (e) e.textContent = emoji;
+    if (t) t.textContent = text;
+    el.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => (el.hidden = true), 6000);
+  }
+  document
+    .querySelector('[data-gt-close]')
+    ?.addEventListener('click', () => {
+      const el = document.querySelector<HTMLElement>('[data-gamification-toast]');
+      if (el) el.hidden = true;
+    });
+
+  function render(state: GamificationState) {
+    const { level, intoLevel, needed } = levelForXp(state.xp);
+    const pct = Math.min(100, Math.round((intoLevel / needed) * 100));
+    document.querySelectorAll('[data-gamification-panel]').forEach((panel) => {
+      const set = (sel: string, txt: string) => {
+        const el = panel.querySelector(sel);
+        if (el) el.textContent = txt;
+      };
+      set('[data-gp-level]', String(level));
+      set('[data-gp-xp]', `${state.xp} XP`);
+      const streak = context().streak;
+      set('[data-gp-streak]', `${streak} día${streak === 1 ? '' : 's'} de racha`);
+      const bar = panel.querySelector('[data-gp-bar]');
+      bar?.setAttribute('aria-valuenow', String(pct));
+      const fill = panel.querySelector<HTMLElement>('[data-gp-fill]');
+      if (fill) fill.style.width = `${pct}%`;
+      const dailyLeft = Math.max(0, DAILY_XP_GOAL - state.dailyXp);
+      set(
+        '[data-gp-mission]',
+        dailyLeft === 0
+          ? '🎉 Meta diaria cumplida. ¡Buen trabajo!'
+          : `Misión de hoy: gana ${dailyLeft} XP más (meta ${DAILY_XP_GOAL} XP). Semana: ${state.weeklySessions}/${WEEKLY_SESSION_GOAL} sesiones.`,
+      );
+      const next = ACHIEVEMENTS.find((a) => !state.unlocked.includes(a.id));
+      set('[data-gp-next]', next ? `Siguiente logro: ${next.emoji} ${next.name} — ${next.hint}` : '🏆 ¡Todos los logros de XP conseguidos!');
+    });
+  }
+
+  let state = load();
+  if (state.dailyDate !== todayStr()) {
+    state.dailyDate = todayStr();
+    state.dailyXp = 0;
+    state.dailySessions = 0;
+  }
+  if (state.weekKey !== weekKey()) {
+    state.weekKey = weekKey();
+    state.weeklySessions = 0;
+  }
+  save(state);
+  render(state);
+  document.addEventListener('astro:page-load', () => render(load()));
+
+  document.addEventListener('practice-complete', ((e: CustomEvent) => {
+    const { score = 0, total = 0 } = e.detail ?? {};
+    state = load();
+    const today = todayStr();
+    if (state.dailyDate !== today) {
+      state.dailyDate = today;
+      state.dailyXp = 0;
+      state.dailySessions = 0;
+    }
+    if (state.weekKey !== weekKey()) {
+      state.weekKey = weekKey();
+      state.weeklySessions = 0;
+    }
+    const gained = xpForSession(score, total);
+    const beforeLevel = levelForXp(state.xp).level;
+    state.xp += gained;
+    state.exercises += total;
+    state.sessions += 1;
+    state.dailyXp += gained;
+    state.dailySessions += 1;
+    state.weeklySessions += 1;
+    const ctx = context();
+    const newly = ACHIEVEMENTS.filter(
+      (a) => !state.unlocked.includes(a.id) && a.test(state, ctx),
+    );
+    state.unlocked.push(...newly.map((a) => a.id));
+    save(state);
+    render(state);
+    const afterLevel = levelForXp(state.xp).level;
+    if (newly.length > 0) {
+      toast(newly[0].emoji, `¡Logro desbloqueado: ${newly[0].name}! +${gained} XP`);
+    } else if (afterLevel > beforeLevel) {
+      toast('⭐', `¡Nivel ${afterLevel}! Ganaste ${gained} XP.`);
+    } else if (gained > 0) {
+      toast('⭐', `+${gained} XP · Meta diaria: ${Math.min(state.dailyXp, DAILY_XP_GOAL)}/${DAILY_XP_GOAL}`);
+    }
+  }) as EventListener);
+</script>
+
+<style>
+  .gamification-panel {
+    padding: 1.1rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .gp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .gp-level {
+    margin: 0.5rem 0;
+    font-size: 1.05rem;
+  }
+  .gp-bar {
+    height: 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    overflow: hidden;
+  }
+  .gp-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+  .gp-mission,
+  .gp-next {
+    margin: 0.6rem 0 0;
+    color: var(--text-muted);
+  }
+  .gamification-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 5.5rem;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    max-width: min(92vw, 480px);
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    background: var(--bg-elevated, #1c1f27);
+    color: var(--text, #eef0f4);
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+    font-weight: 700;
+  }
+  .gamification-toast[hidden] {
+    display: none;
+  }
+  .gamification-toast button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+</style>

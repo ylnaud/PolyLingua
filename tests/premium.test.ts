@@ -9,7 +9,7 @@ import { adSenseConfig, adsTxtLine, validAdSenseClientId } from '../src/lib/adse
 import { initialRetryState, nextRetryState } from '../src/lib/sessionRetry';
 
 const req = (path: string, init?: RequestInit) =>
-  new Request(`https://polylingua.example${path}`, init);
+  new Request(`https://frasuna.example${path}`, init);
 
 describe('Premium Stripe en modo seguro', () => {
   it('sin configuración no habilita planes ni expone secretos', () => {
@@ -52,7 +52,7 @@ describe('Premium Stripe en modo seguro', () => {
       expect(body).toContain('mode=subscription');
       expect(body).toContain('price_annual');
       expect(body).toContain(
-        encodeURIComponent('https://polylingua.example/premium/?checkout=success'),
+        encodeURIComponent('https://frasuna.example/premium/?checkout=success'),
       );
       return new Response(JSON.stringify({ url: 'https://checkout.stripe.com/test' }), {
         status: 200,

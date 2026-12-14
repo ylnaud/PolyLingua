@@ -274,7 +274,7 @@ Coincide con lo que declara la ficha («35 pasando»).
 
 8. **Límite declarado y no oculto**: confirmé que `/en/de/practicar` sí lleva `data-skill-catalog="...&quot;name&quot;:&quot;Los Umlaute...` y que `dist/en/index.html` sí tiene `"name":"Curso de Alemán"` en su JSON-LD — exactamente lo que la ficha admite como límite conocido (atributos de máquina, fuera del alcance de U-01, trabajo de U-10).
 
-9. **Git**: `git status --porcelain` sin cambios pendientes salvo un archivo no relacionado (`.claude/agents/planner.md`, fuera del alcance de esta unidad). `git show 1df6c8f --stat` confirma que la reparación de ronda 3 (segundo detector, 8 canarios, fix de `StartLevelPicker`) está en un único commit ya existente, consistente con lo narrado en la ficha y en `gauntlet/evidence/U-01-inversion.md` (que también leí completo: las cuatro inversiones documentadas con salida cruda, incluidas las dos rondas previas).
+9. **Git**: `git status --porcelain` sin cambios pendientes salvo un archivo no relacionado (`docs/guias/planificador.md`, fuera del alcance de esta unidad). `git show 1df6c8f --stat` confirma que la reparación de ronda 3 (segundo detector, 8 canarios, fix de `StartLevelPicker`) está en un único commit ya existente, consistente con lo narrado en la ficha y en `gauntlet/evidence/U-01-inversion.md` (que también leí completo: las cuatro inversiones documentadas con salida cruda, incluidas las dos rondas previas).
 
 ## DEFECTOS ENCONTRADOS
 
@@ -290,7 +290,7 @@ U-01 puede considerarse formalmente cerrada. El criterio de aceptación se cumpl
 
 ---
 
-Nota sobre la primera ronda: `.claude/agents/gauntlet-critic.md` se creó en esta
+Nota sobre la primera ronda: `docs/guias/revisor.md` se creó en esta
 misma sesión, y la lista de agentes se carga al arrancar, así que el harness
 todavía no lo reconocía. La revisión se lanzó con un agente genérico llevándole
 ese mismo contrato. Es decir: en esta ronda la prohibición de `Edit`/`Write` fue

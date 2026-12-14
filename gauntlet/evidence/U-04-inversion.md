@@ -144,6 +144,6 @@ Start at 21:31:30
 Duration 258ms (transform 15ms, setup 0ms, import 29ms, tests 13ms, environment 0ms)
 
 === git diff --check y git status tras ambas reparaciones ===
-?? .claude/agents/planner.md
+?? docs/guias/planificador.md
 ?? gauntlet/evidence/U-04-inversion.md
 ?? tests/a1-es-de-regression.test.ts

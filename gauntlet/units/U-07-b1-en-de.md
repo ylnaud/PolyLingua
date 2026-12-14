@@ -20,7 +20,7 @@ código y por los tests de `vitest` sobre el mapa en memoria.
 
 ## Archivos afectados
 
-- `.claude/skills/run-polylingua/driver.mjs` — se agregó `runSmokeEnB1`
+- `docs/guias/run-frasuna/driver.mjs` — se agregó `runSmokeEnB1`
   (wrapper de una línea sobre el helper genérico `runSmokeEnLesson`,
   reusado sin cambios desde U-06) y el comando CLI `smoke-en-b1`. Sin
   cambios de comportamiento en `smoke`, `smoke-en` ni `smoke-en-a2`.
@@ -60,7 +60,7 @@ npm run build
 pkill -f "astro preview" 2>/dev/null   # como comando propio, no encadenado
 nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
 sleep 3
-node .claude/skills/run-polylingua/driver.mjs smoke-en-b1 --port 4321 --out /tmp/smoke-en-b1.png
+node docs/guias/run-frasuna/driver.mjs smoke-en-b1 --port 4321 --out /tmp/smoke-en-b1.png
 npx astro preview stop
 ```
 
@@ -202,7 +202,7 @@ declara como dependientes.
 abierto al terminar.
 
 **`git status --short` final**: `src/` completamente limpio.
-`.claude/agents/planner.md` sigue sin trackear, ajeno al alcance de
+`docs/guias/planificador.md` sigue sin trackear, ajeno al alcance de
 U-07.
 
 ## DEFECTOS ENCONTRADOS

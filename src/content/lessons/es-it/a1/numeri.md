@@ -6,7 +6,7 @@ description: 'Los números cardinales del 0 al 100 en italiano, con pronunciaci�
 order: 3
 unit: 1
 grammarTopic: 'Números cardinales (0-100)'
-funFact: "El italiano es, de los cinco idiomas de PolyLingua, el que tiene los números más parecidos al español: 'quaranta' (40) suena casi como 'cuarenta', 'cento' (100) como 'ciento'. Es el vocabulario numérico más fácil de memorizar de todo el curso."
+funFact: "El italiano es, de los cinco idiomas de Frasuna, el que tiene los números más parecidos al español: 'quaranta' (40) suena casi como 'cuarenta', 'cento' (100) como 'ciento'. Es el vocabulario numérico más fácil de memorizar de todo el curso."
 skills:
   - it.a1.number.cardinal
 minutes: 6
@@ -77,7 +77,7 @@ vocabulary:
     translation: 'veintiuno'
 ---
 
-Los números italianos son, de los cinco idiomas de PolyLingua, los más fáciles de
+Los números italianos son, de los cinco idiomas de Frasuna, los más fáciles de
 aprender para un hispanohablante — la similitud con el español es notable.
 
 ## Del 0 al 20

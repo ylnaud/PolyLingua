@@ -5,38 +5,39 @@ const siteURL = Astro.site!.origin;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'PolyLingua Premium',
+  name: 'Frasuna Premium',
   url: `${siteURL}/premium/`,
   inLanguage: 'es',
   description:
-    'Plan gratuito y PolyLingua Premium en preparación, con suscripción mensual o anual para apoyar el proyecto y desbloquear funciones extra.',
+    'Gratis: A1 y A2 completos y muestra de B1. Frasuna Premium: B1 completo, B2, C1 y C2 por 4,99 €/mes o 39,99 €/año. En beta, sin cobros todavía.',
 };
 ---
 
 <BaseLayout
-  title="PolyLingua Premium: planes gratuito y Premium"
-  description="PolyLingua Premium llegará pronto: compara el plan gratuito con el Premium de 4,99 € al mes y descubre qué funciones extra están en preparación."
+  title="Frasuna Premium: planes gratuito y Premium"
+  description="A1 y A2 gratis completos. Frasuna Premium desbloquea B1 completo, B2, C1 y C2 por 4,99 €/mes. Beta: vista previa desbloqueable, sin cobros."
   path="/premium"
   structuredData={structuredData}
 >
   <section class="container premium-head">
-    <span class="eyebrow">Suscripción en preparación</span>
-    <h1>PolyLingua Premium</h1>
+    <span class="eyebrow">Beta · todavía sin cobros</span>
+    <h1>Frasuna Premium</h1>
     <p>
-      El curso base seguirá siendo gratuito. Premium servirá para apoyar el proyecto y desbloquear
-      funciones extra cuando estén listas. Todavía estamos probando los pagos, así que hoy no se
-      cobra nada.
+      Empieza gratis con A1 y A2 completos y una muestra de B1. Premium desbloquea todo B1, B2,
+      C1 y C2. Estamos en beta probando los pagos: hoy no se cobra nada y las lecciones Premium
+      se pueden desbloquear como vista previa gratuita.
     </p>
     <p class="checkout-message" data-checkout-message hidden></p>
   </section>
 
-  <section class="container plans" aria-label="Planes de PolyLingua">
+  <section class="container plans" aria-label="Planes de Frasuna">
     <article class="card plan">
       <h2>Gratuito</h2>
       <p class="price">0 €</p>
       <p class="plan-note">Para aprender a tu ritmo, sin registro.</p>
       <ul>
-        <li>Lecciones de A1 a C2 en cinco idiomas</li>
+        <li>A1 y A2 completos en cinco idiomas</li>
+        <li>Muestra gratuita de B1: las 3 primeras lecciones de cada curso</li>
         <li>Ejercicios interactivos y exámenes de nivel</li>
         <li>Repaso de errores y progreso guardado en tu navegador</li>
         <li>Sin tarjeta y sin cuenta</li>
@@ -46,12 +47,14 @@ const structuredData = {
     </article>
 
     <article class="card plan plan-premium">
-      <span class="badge">Próximamente</span>
+      <span class="badge">Beta</span>
       <h2>Premium</h2>
       <p class="price">4,99 € <span>/ mes</span></p>
       <p class="plan-note">O 39,99 € al año, equivalente a 3,33 € al mes.</p>
       <ul>
         <li>Todo lo del plan gratuito</li>
+        <li>B1 completo y niveles B2, C1 y C2 sin candado</li>
+        <li>Todos los ejercicios avanzados y repetición inteligente completa</li>
         <li>Repaso reforzado de los errores que más repites</li>
         <li>Práctica con canciones y textos propios</li>
         <li>Progreso sincronizado cuando existan cuentas de usuario</li>
@@ -75,7 +78,7 @@ const structuredData = {
     <h2>Antes de cobrar, lo dejaremos claro</h2>
     <p>
       Cuando Premium se active, el pago se hará en la página segura de Stripe y podrás cancelar la
-      suscripción. PolyLingua nunca recibirá ni guardará los datos de tu tarjeta. Las funciones que
+      suscripción. Frasuna nunca recibirá ni guardará los datos de tu tarjeta. Las funciones que
       dependan de cuentas de usuario solo se anunciarán como disponibles cuando realmente lo estén.
     </p>
   </section>

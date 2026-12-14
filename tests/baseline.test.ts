@@ -42,8 +42,9 @@ function siloOf(url: string): string {
 
 describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
   it('el build genera exactamente 1045 páginas HTML', () => {
-    // 1042 rutas de Astro + 404.html, que Astro genera aparte y no cuenta en
-    // su propio «page(s) built» (es un archivo de error, no una ruta).
+    // 1044 rutas de Astro + 404.html, que Astro genera aparte y no cuenta en
+    // su propio «page(s) built» (es un archivo de error, no una ruta). La
+    // comparativa del blog se conserva renombrada a Frasuna.
     expect(countHtmlFiles(DIST)).toBe(1045);
   });
 
@@ -67,7 +68,7 @@ describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
       'index.html',
       'es/index.html',
       'en/index.html',
-      // Los 6 cursos que existen — ver CLAUDE.md.
+      // Los 6 cursos que existen — ver docs/GUIA-PROYECTO.md.
       'es/de/index.html',
       'es/en/index.html',
       'es/fr/index.html',
@@ -76,7 +77,7 @@ describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
       'en/de/index.html',
       // Que el silo principal genere de verdad hasta el nivel.
       'es/de/a1/index.html',
-      // El blog, herramienta SEO principal según CLAUDE.md.
+      // El blog, herramienta SEO principal según docs/GUIA-PROYECTO.md.
       'blog/index.html',
       // Sitemap y el 404 estático que sirve Cloudflare.
       'sitemap-index.xml',

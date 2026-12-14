@@ -82,7 +82,7 @@ const RE_ATRIBUTOS = new RegExp(
 );
 
 /**
- * El `content` de <meta name="description">, que CLAUDE.md exige por página.
+ * El `content` de <meta name="description">, que docs/GUIA-PROYECTO.md exige por página.
  * Los atributos pueden venir en cualquier orden, así que se localiza la etiqueta
  * y se leen sus atributos por separado en vez de exigir `name` antes de
  * `content`.

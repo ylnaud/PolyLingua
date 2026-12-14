@@ -326,12 +326,12 @@ Algunos verbos "suenan" como que deberían ser irregulares pero no lo son:
 
 3. **Practicá con ejercicios interactivos.** Las lecciones de
    [Simple Present](/es/en/a1/simple-present/) y
-   [Past Simple](/es/en/a2/past-simple/) en PolyLingua incluyen
+   [Past Simple](/es/en/a2/past-simple/) en Frasuna incluyen
    ejercicios de completar, emparejar y escribir que te obligan a usar las
    formas correctas en contexto.
 
 4. **Repaso espaciado.** No repases todo cada día — repasá lo que te cuesta.
-   El [sistema de repaso de PolyLingua](/es/) marca automáticamente las
+   El [sistema de repaso de Frasuna](/es/) marca automáticamente las
    palabras que fallás para que las practiques más.
 
 ## Preguntas frecuentes
@@ -366,4 +366,4 @@ finito de palabras muy comunes que siguen patrones reconocibles. Agrupá por
 patrón (AAA, ABB, ABC), empezá por los 20 más frecuentes, practicá con
 frases reales, y en unas semanas vas a usarlos sin pensar. Podés empezar
 ahora mismo con las [lecciones de inglés A1](/es/en/a1/) y
-[A2](/es/en/a2/) en PolyLingua.
+[A2](/es/en/a2/) en Frasuna.

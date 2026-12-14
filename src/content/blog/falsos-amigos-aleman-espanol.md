@@ -140,7 +140,7 @@ vocabulario gratis — te da el artículo también, que en alemán es media bata
 Geschenk"_ (recibo un regalo) sí te obliga a ver que _bekommen_ no tiene nada
 que ver con «convertirse en». Con el alemán, más que con ningún otro, la frase
 entera es lo que desactiva el reflejo del inglés — es lo que hacen las
-[lecciones de alemán A1](/es/de/a1/) de PolyLingua.
+[lecciones de alemán A1](/es/de/a1/) de Frasuna.
 
 Y anotá los tuyos. Acá la lista personal depende de algo muy concreto: de
 cuánto inglés sabés. Cuanto mejor sea tu inglés, más larga va a ser.
@@ -171,4 +171,4 @@ inglés, no del español. Si sabés inglés, ese es el flanco que hay que vigila
 y _Gift_ y _bekommen_ son los dos que conviene tener resueltos antes de
 necesitarlos. La buena noticia es que del otro lado están las terminaciones
 internacionales, que te regalan vocabulario y artículo a la vez. Podés
-practicarlo en contexto en las [lecciones de alemán](/es/de/) de PolyLingua.
+practicarlo en contexto en las [lecciones de alemán](/es/de/) de Frasuna.

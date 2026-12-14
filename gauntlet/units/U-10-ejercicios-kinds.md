@@ -39,7 +39,7 @@ había sido ejercitado por un navegador real en este proyecto.
   `src/content/lessons/es-pt/a1/saudacoes.md` — arreglo del defecto real.
 - `tests/data-integrity.test.ts` — candado nuevo (`describe('ejercicios
 fill-blank')`).
-- `.claude/skills/run-polylingua/driver.mjs` — `runSmokeKinds` (nuevo) y
+- `docs/guias/run-frasuna/driver.mjs` — `runSmokeKinds` (nuevo) y
   comando CLI `smoke-kinds`, sobre `es-de/a1/presente-verbos` (única
   lección del repo con los 5 `kind` en un solo archivo).
 
@@ -58,7 +58,7 @@ fill-blank')`).
 npx vitest run tests/data-integrity.test.ts
 npm run build
 nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-node .claude/skills/run-polylingua/driver.mjs smoke-kinds --port 4321 --out /tmp/smoke-kinds.png
+node docs/guias/run-frasuna/driver.mjs smoke-kinds --port 4321 --out /tmp/smoke-kinds.png
 npx astro preview stop
 ```
 

@@ -80,7 +80,7 @@ vocabulary:
     translation: 'galleta (británico)'
 ---
 
-El inglés que aprendiste en PolyLingua funciona en cualquier país angloparlante, pero
+El inglés que aprendiste en Frasuna funciona en cualquier país angloparlante, pero
 reconocer las diferencias entre las dos variantes principales te evita sorpresas.
 
 ## Diferencias de vocabulario

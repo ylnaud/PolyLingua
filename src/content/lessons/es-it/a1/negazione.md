@@ -6,7 +6,7 @@ description: "La negación italiana con 'non' antes del verbo: la estructura neg
 order: 6
 unit: 2
 grammarTopic: 'Negación (non)'
-funFact: "El italiano tiene la negación más simple de los cinco idiomas de PolyLingua: solo 'non' antes del verbo, sin ninguna segunda palabra necesaria (a diferencia del francés 'ne...pas'). Es una de las estructuras que menos dolores de cabeza te va a dar en todo el curso."
+funFact: "El italiano tiene la negación más simple de los cinco idiomas de Frasuna: solo 'non' antes del verbo, sin ninguna segunda palabra necesaria (a diferencia del francés 'ne...pas'). Es una de las estructuras que menos dolores de cabeza te va a dar en todo el curso."
 skills:
   - it.a1.negation.non
 minutes: 5

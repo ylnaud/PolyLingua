@@ -81,7 +81,7 @@ vocabulary:
     translation: 'la casa'
 ---
 
-El portugués es, de los cinco idiomas de PolyLingua, el que más vocabulario y estructura
+El portugués es, de los cinco idiomas de Frasuna, el que más vocabulario y estructura
 comparte con el español — lo cual es una ventaja enorme, pero también un riesgo: te vas a
 confiar de más.
 

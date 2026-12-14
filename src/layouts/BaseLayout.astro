@@ -10,6 +10,7 @@ import DrillTutor from '../components/DrillTutor.astro';
 import BackupReminder from '../components/BackupReminder.astro';
 import Footer from '../components/Footer.astro';
 import ProgressTracker from '../components/ProgressTracker.astro';
+import Gamification from '../components/Gamification.astro';
 import SoundEffects from '../components/SoundEffects.astro';
 import ScrollTopButton from '../components/ScrollTopButton.astro';
 import BottomNav from '../components/BottomNav.astro';
@@ -49,7 +50,7 @@ const {
   userLang,
 } = Astro.props;
 
-const siteName = 'PolyLingua';
+const siteName = 'Frasuna';
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 const canonicalPath =
   path === '/' || path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) ? path : `${path}/`;
@@ -128,7 +129,7 @@ const tShell = getDictionary(pageLang as never).widgets;
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="PolyLingua" />
+    <meta name="apple-mobile-web-app-title" content="Frasuna" />
 
     <script is:inline data-astro-rerun>
       (function () {
@@ -180,6 +181,7 @@ const tShell = getDictionary(pageLang as never).widgets;
     </main>
     <Footer userLang={pageLang} />
     <ProgressTracker />
+    <Gamification userLang={pageLang} />
     <EngineTracker />
     <DrillTutor userLang={pageLang} />
     <SoundEffects />

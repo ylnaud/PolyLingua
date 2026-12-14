@@ -3,7 +3,7 @@
 ```bash
 npm run build
 npx astro preview --port 4321 &
-node .claude/skills/run-polylingua/driver.mjs smoke-en --port 4321 --out /tmp/polylingua-smoke-en.png
+node docs/guias/run-frasuna/driver.mjs smoke-en --port 4321 --out /tmp/polylingua-smoke-en.png
 ```
 
 === SALIDA REAL ===
@@ -22,7 +22,7 @@ de `REPAIR_GLOSSES.en` (las dos habilidades de esta lección), se reconstruyó,
 y se corrió `smoke-en` esperando que fallara:
 
 ```
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en --port 4321
 FALLÓ: El bucle de refuerzo no insertó ningún aviso (.drill-tip) tras la respuesta incorrecta.
 exit code: 1
 ```

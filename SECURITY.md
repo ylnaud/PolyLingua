@@ -1,6 +1,6 @@
 # Política de seguridad
 
-PolyLingua es un sitio estático (Astro SSG, sin backend ni servidor propio,
+Frasuna es un sitio estático (Astro SSG, sin backend ni servidor propio,
 sin cuentas de usuario ni base de datos). El progreso del usuario vive
 solo en `localStorage`, en su propio navegador — no se envía a ningún
 servidor. El alcance de una vulnerabilidad realista acá es principalmente

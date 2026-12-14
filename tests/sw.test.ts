@@ -180,7 +180,7 @@ describe('sw.js generado en el build', () => {
   // una versión nueva del Service Worker y sirve la caché vieja para siempre.
   it('lleva un CACHE_NAME versionado, no un literal fijo', () => {
     const sw = readFileSync(SW_PATH, 'utf-8');
-    expect(sw).toMatch(/const CACHE_NAME = ["']polylingua-\d{14}["'];/);
+    expect(sw).toMatch(/const CACHE_NAME = ["']frasuna-\d{14}["'];/);
   });
 
   it('sirve los documentos de la red primero', () => {

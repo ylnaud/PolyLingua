@@ -18,7 +18,7 @@ Total de enlaces internos barridos: **43617**, cero rotos.
 Al correr la suite completa por primera vez, `tests/dominio.test.ts`
 (candado de la mudanza de dominio, `docs/MIGRACION-DOMINIO.md`) falló:
 mi primer borrador escribía la URL de producción a mano
-(`SITE_ORIGIN = 'https://polylingua...'`) en vez de importarla de
+(`SITE_ORIGIN = 'https://frasuna...'`) en vez de importarla de
 `src/data/site.ts` (la única fuente permitida). Corregido importando
 `SITE_URL` de ahí — el mismo candado que existe para U-14 (build y
 despliegue) hizo su trabajo sobre esta unidad también, sin que hiciera

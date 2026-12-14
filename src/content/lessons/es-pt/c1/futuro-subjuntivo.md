@@ -84,7 +84,7 @@ vocabulary:
 ---
 
 Llegaste a la lección que hace del portugués un idioma verdaderamente único entre los
-cinco de PolyLingua: un tiempo verbal que el español, francés e italiano prácticamente
+cinco de Frasuna: un tiempo verbal que el español, francés e italiano prácticamente
 no tienen en uso cotidiano.
 
 ## ¿Qué es exactamente?

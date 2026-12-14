@@ -15,7 +15,7 @@ $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
 $ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4321/en/de/b1/relative-clauses/
 200
 
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-b1 --port 4321 --out /tmp/smoke-en-b1.png
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-b1 --port 4321 --out /tmp/smoke-en-b1.png
 OK — You got 12 / 17
 Ítems respondidos (incluido el de refuerzo insertado): 17
 Texto del bucle de refuerzo: "The relative pronoun takes its GENDER from the noun it refers to, but its CASE from its function inside the clause: der Mann, der hier arbeitet (subject) versus der Mann, den ich sehe (object)."
@@ -30,14 +30,14 @@ Re-confirmación de que `smoke`, `smoke-en` y `smoke-en-a2` no cambiaron,
 corridos por separado en el mismo servidor:
 
 ```
-$ node .claude/skills/run-polylingua/driver.mjs smoke --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke --port 4321
 OK — Acertaste 7 / 10
 
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en --port 4321
 OK — You got 14 / 20
 Texto del bucle de refuerzo: "Regular present: drop the -en from the infinitive..."
 
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-a2 --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-a2 --port 4321
 OK — You got 14 / 20
 Texto del bucle de refuerzo: "Modal verbs are irregular in the singular..."
 ```
@@ -60,7 +60,7 @@ $ npm run build
 [build] 1042 page(s) built in 11.65s
 
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-b1 --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-b1 --port 4321
 FALLÓ: El bucle de refuerzo no insertó ningún aviso (.drill-tip) tras la respuesta incorrecta.
 ```
 
@@ -82,7 +82,7 @@ $ npm run build
 [build] 1042 page(s) built in 11.31s
 
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-b1 --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-b1 --port 4321
 OK — You got 12 / 17
 Ítems respondidos (incluido el de refuerzo insertado): 17
 Texto del bucle de refuerzo: "The relative pronoun takes its GENDER from the noun it refers to, but its CASE from its function inside the clause: der Mann, der hier arbeitet (subject) versus der Mann, den ich sehe (object)."

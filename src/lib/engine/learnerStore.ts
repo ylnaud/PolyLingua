@@ -12,7 +12,7 @@
  * vocabulario, lecciones completadas, diario...). Migrarlas habría obligado a
  * reescribir todas las funciones existentes a la vez, con el riesgo de borrar
  * el progreso real de quien ya usa la app. La copia de seguridad de /logros
- * exporta todo lo que empieza por `polylingua-`, así que este estado entra
+ * exporta todo lo que empieza por `polylingua-` (prefijo histórico), así que este estado entra
  * sola en el backup sin tocar nada.
  */
 

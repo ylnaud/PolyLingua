@@ -16,6 +16,7 @@ import ScrollTopButton from '../components/ScrollTopButton.astro';
 import BottomNav from '../components/BottomNav.astro';
 import BaseSEO from '../components/BaseSEO.astro';
 import '../styles/global.css';
+import { validAdSenseClientId } from '../lib/adsense';
 
 import type { SiloContext } from '../lib/siloPath';
 
@@ -59,6 +60,7 @@ const canonicalURL = new URL(canonicalPath, Astro.site);
 // Estaba hardcodeado a "es", así que una lección del silo alemán salía
 // etiquetada como española: contenido en alemán con señal de idioma
 // contradictoria para buscadores y lectores de pantalla.
+const adSenseClientId = validAdSenseClientId(import.meta.env.PUBLIC_ADSENSE_CLIENT_ID);
 const pageLang = siloContext?.userLang ?? userLang ?? ACTIVE_USER_LANGUAGES[0].id;
 const htmlLang = USER_LANGUAGE_MAP[pageLang as keyof typeof USER_LANGUAGE_MAP]?.bcp47 ?? 'es-ES';
 
@@ -160,6 +162,7 @@ const tShell = getDictionary(pageLang as never).widgets;
     {siloContext && <BaseSEO {...siloContext} />}
 
     <ClientRouter />
+      {adSenseClientId && <meta name="google-adsense-account" content={adSenseClientId} />}
   </head>
   <body>
     <a href="#main" class="skip-link">{tShell.saltarContenido}</a>

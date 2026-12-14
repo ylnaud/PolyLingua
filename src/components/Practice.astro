@@ -843,6 +843,11 @@ function splitSentence(sentence: string): { before: string; after: string } {
   import { shuffle } from '../lib/shuffle';
   import { read } from '../lib/storage';
   import { buildItemFieldset } from '../lib/practiceItemMarkup';
+  import {
+    initialRetryState,
+    nextRetryState,
+    type SessionRetryState,
+  } from '../lib/sessionRetry';
 
   function isShadowingEnabled(): boolean {
     return read('polylingua-shadowing-mode') === 'true';
@@ -940,6 +945,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
         userAnswer?: string;
         correctAnswer?: string;
       }[] = [];
+      const retryStates = new Map<string, SessionRetryState>();
 
       function updateStreak(correct: boolean) {
         if (correct) {
@@ -1120,6 +1126,40 @@ function splitSentence(sentence: string): { before: string; after: string } {
             userAnswer,
             correctAnswer,
           });
+          // Rellenar huecos: si se falla, el mismo ejercicio vuelve unos
+          // ítems después y hay que acertarlo dos veces seguidas para
+          // asentarlo en esta sesión. Complementa al DrillTutor (que inserta
+          // variaciones del patrón cuando hay plantilla) y cubre también los
+          // ejercicios sin plantilla. Nunca en exámenes.
+          if (kind === 'fill-blank' && root.dataset.sessionType !== 'exam' && data) {
+            const baseId = (item.dataset.itemId ?? '').replace(/::retry\d+$/, '');
+            const previous = retryStates.get(baseId) ?? initialRetryState();
+            const next = nextRetryState(previous, correct);
+            retryStates.set(baseId, next.state);
+            if (next.repeat) {
+              if (feedback) {
+                const esEspanol = document.documentElement.lang.startsWith('es');
+                feedback.textContent += esEspanol
+                  ? ' Lo repetimos en un momento.'
+                  : ' We will repeat it in a moment.';
+              }
+              root.dispatchEvent(
+                new CustomEvent('practice-insert-items', {
+                  detail: {
+                    delayItems: 2,
+                    items: [
+                      {
+                        id: `${baseId}::retry${next.state.repeatsScheduled}`,
+                        kind: 'fill-blank',
+                        data,
+                      },
+                    ],
+                  },
+                }),
+              );
+            }
+          }
+
           // Responder deshabilita el botón/input enfocado, lo que por spec
           // manda el foco a <body> — lo movemos al botón recién revelado
           // (confirmar shadowing, o directo "Siguiente") para no perder la
@@ -1378,14 +1418,18 @@ function splitSentence(sentence: string): { before: string; after: string } {
           return fieldset;
         });
 
-        // Justo después del ítem actual: el refuerzo llega mientras el patrón
-        // está fresco, no al final de la lección.
-        let ref: Element = ancla;
+        // Por defecto justo después del ítem actual: el refuerzo llega
+        // mientras el patrón está fresco. Quien repite el mismo ejercicio
+        // puede pedir delayItems para que vuelva unos ítems después y no
+        // sea solo copiar la respuesta que se acaba de ver.
+        const delay = Math.max(0, Math.floor(Number(e.detail?.delayItems ?? 0)) || 0);
+        const insertAt = Math.min(current + 1 + delay, items.length);
+        let ref: Element = items[insertAt - 1] ?? ancla;
         for (const el of nuevos) {
           ref.after(el);
           ref = el;
         }
-        items.splice(current + 1, 0, ...nuevos);
+        items.splice(insertAt, 0, ...nuevos);
         nuevos.forEach(wireItem);
         refreshProgress();
       }) as EventListener);

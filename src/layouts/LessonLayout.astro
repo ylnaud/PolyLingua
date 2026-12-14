@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Practice from '../components/Practice.astro';
 import PhraseBank from '../components/PhraseBank.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { LEVEL_MAP } from '../data/levels';
 import { LANGUAGE_MAP, type LanguageId } from '../data/languages';
 import { getDictionary } from '../i18n';
@@ -225,6 +226,8 @@ const restPath = `/${level}/${path.split('/').pop()}`;
         del recorrido lineal, y estos enlaces son la alternativa a seguir esa
         línea. Después de "siguiente lección" ya nadie los lee. */
     }
+    <AdSlot placement="lesson" userLang={userLang} />
+
     <RelatedLinks route={path} title={dict.silo.seguiPorAca} />
 
     <footer class="lesson-nav">

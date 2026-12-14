@@ -149,7 +149,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
         <span class="streak-badge" data-streak-badge hidden>
           🔥 x2
         </span>
-        <span class="practice-progress" data-practice-progress role="status" aria-live="polite">
+        <span class="practice-progress" data-practice-progress>
           1 / {items.length}
         </span>
       </div>
@@ -177,7 +177,9 @@ function splitSentence(sentence: string): { before: string; after: string } {
             data-spoken-only={item.kind === 'write' && item.data.spokenOnly ? 'true' : 'false'}
             hidden={i !== 0}
           >
-            <span class="kind-tag">{kindLabels[item.kind]}</span>
+            <span class="kind-tag" aria-hidden="true">
+              {kindLabels[item.kind]}
+            </span>
 
             {item.kind === 'choice' && (
               <>
@@ -1185,7 +1187,12 @@ function splitSentence(sentence: string): { before: string; after: string } {
 
         function reveal(correct: boolean, userAnswer = '', correctAnswer = '') {
           if (feedback) {
-            feedback.textContent = correct ? txtCorrecto : txtIncorrecto;
+            feedback.textContent =
+              !correct && correctAnswer && kind !== 'match'
+                ? `${txtIncorrecto} ${txtRespuesta} ${correctAnswer}`
+                : correct
+                  ? txtCorrecto
+                  : txtIncorrecto;
             feedback.classList.toggle('is-correct', correct);
             feedback.classList.toggle('is-incorrect', !correct);
           }
@@ -1345,6 +1352,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
             if (checkBtn) checkBtn.hidden = true;
             if (revealSpeak && answer) {
               revealSpeak.dataset.speakText = answer;
+              revealSpeak.setAttribute('aria-label', `${i18n.escuchar ?? 'Escuchar'} «${answer}»`);
               revealSpeak.hidden = false;
             }
             // Auto-play must stay synchronous with the click that triggered submit() —
@@ -1409,6 +1417,13 @@ function splitSentence(sentence: string): { before: string; after: string } {
               } else {
                 mistakes += 1;
                 playIncorrect();
+                if (feedback) {
+                  feedback.textContent = document.documentElement.lang.startsWith('es')
+                    ? '❌ No es esa pareja. Prueba otra vez.'
+                    : '❌ Not that pair. Try again.';
+                  feedback.classList.add('is-incorrect');
+                  feedback.classList.remove('is-correct');
+                }
                 btn.classList.add('incorrect');
                 primero.classList.add('incorrect');
                 window.setTimeout(() => {
@@ -1439,6 +1454,12 @@ function splitSentence(sentence: string): { before: string; after: string } {
               span.type = 'button';
               span.className = 'word-chip';
               span.textContent = (chip.textContent ?? '').trim();
+              span.setAttribute(
+                'aria-label',
+                document.documentElement.lang.startsWith('es')
+                  ? `Quitar «${span.textContent}» de la frase`
+                  : `Remove “${span.textContent}” from the sentence`,
+              );
               span.addEventListener('click', () => {
                 const pos = placedOrder.indexOf(wordIndex);
                 if (pos !== -1) placedOrder.splice(pos, 1);
@@ -1479,6 +1500,10 @@ function splitSentence(sentence: string): { before: string; after: string } {
             }
             if (revealSpeak && correctSentence) {
               revealSpeak.dataset.speakText = correctSentence;
+              revealSpeak.setAttribute(
+                'aria-label',
+                `${i18n.escuchar ?? 'Escuchar'} «${correctSentence}»`,
+              );
               revealSpeak.hidden = false;
             }
             // Auto-play must stay synchronous with this click handler — see the

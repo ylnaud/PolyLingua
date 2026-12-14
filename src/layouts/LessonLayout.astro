@@ -253,12 +253,15 @@ const restPath = `/${level}/${path.split('/').pop()}`;
             data-lang={languageMeta.bcp47}
             data-txt-siguiente={t.siguiente}
             data-txt-empezar={t.empezarPractica}
+            data-txt-escuchar={t.escuchar}
           >
             <span class="eyebrow">{t.vocabularioTitulo}</span>
             <div class="vocab-counter" data-vocab-counter />
             <div class="vocab-card-inner">
-              <span class="vocab-term" data-vocab-term />
-              <span class="vocab-translation" data-vocab-translation />
+              <span aria-live="polite" aria-atomic="true">
+                <span class="vocab-term" data-vocab-term />
+                <span class="vocab-translation" data-vocab-translation />
+              </span>
               <button
                 type="button"
                 class="speak-btn vocab-speak"
@@ -560,6 +563,7 @@ const restPath = `/${level}/${path.split('/').pop()}`;
     // de arriba y `carousel` vuelve a ser posiblemente null.
     const txtSiguiente = carousel.dataset.txtSiguiente ?? 'Siguiente →';
     const txtEmpezar = carousel.dataset.txtEmpezar ?? 'Empezar práctica →';
+    const txtEscuchar = carousel.dataset.txtEscuchar ?? 'Escuchar';
     const counter = carousel.querySelector<HTMLElement>('[data-vocab-counter]')!;
     const term = carousel.querySelector<HTMLElement>('[data-vocab-term]')!;
     const translation = carousel.querySelector<HTMLElement>('[data-vocab-translation]')!;
@@ -573,6 +577,10 @@ const restPath = `/${level}/${path.split('/').pop()}`;
       counter.textContent = `${current + 1} / ${items.length}`;
       term.textContent = items[current].term;
       translation.textContent = items[current].translation;
+      speakBtn.setAttribute(
+        'aria-label',
+        `${txtEscuchar} «${items[current].term}»`,
+      );
       prevBtn.disabled = current === 0;
       nextBtn.textContent = current === items.length - 1 ? txtEmpezar : txtSiguiente;
     }

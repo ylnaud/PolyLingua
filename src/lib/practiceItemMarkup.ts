@@ -101,7 +101,9 @@ export function buildItemFieldset(entry: SrsEntry, index: number): HTMLFieldSetE
   });
   if (index !== 0) fieldset.hidden = true;
 
-  fieldset.appendChild(el('span', { class: 'kind-tag' }, kindLabel(kind) || kind));
+  fieldset.appendChild(
+    el('span', { class: 'kind-tag', 'aria-hidden': 'true' }, kindLabel(kind) || kind),
+  );
 
   if (kind === 'choice') {
     fieldset.appendChild(el('legend', { tabindex: '-1' }, data.question));
@@ -219,7 +221,7 @@ export function buildItemFieldset(entry: SrsEntry, index: number): HTMLFieldSetE
           class: 'speak-btn match-speak',
           'data-speak': '',
           'data-speak-text': pair.left,
-          'aria-label': `Escuchar «${pair.left}»`,
+          'aria-label': `${textos().escuchar} «${pair.left}»`,
         },
         '🔊',
       );

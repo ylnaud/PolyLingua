@@ -77,3 +77,34 @@ describe('ejercicios cómodos en móvil', () => {
     expect(practice).toContain("setAttribute('aria-valuenow'");
   });
 });
+
+describe('lector de pantalla (personas ciegas)', () => {
+  const lesson = readFileSync(join(root, 'src/layouts/LessonLayout.astro'), 'utf-8');
+  const markup = readFileSync(join(root, 'src/lib/practiceItemMarkup.ts'), 'utf-8');
+
+  it('feedback anuncia acierto/error y la respuesta correcta sin depender del color', () => {
+    expect(practice).toContain('aria-live="polite"');
+    expect(practice).toContain('txtRespuesta} ${correctAnswer}');
+    expect(practice).toContain('No es esa pareja');
+  });
+
+  it('el contador no compite con el foco en la pregunta', () => {
+    expect(practice).not.toContain('data-practice-progress role="status"');
+    expect(practice).toContain('kind-tag" aria-hidden="true"');
+    expect(markup).toContain("'aria-hidden': 'true'");
+  });
+
+  it('escuchar tiene nombre accesible con la frase, también en sesiones dinámicas', () => {
+    expect(practice).toContain('i18n.escuchar');
+    expect(markup).toContain('textos().escuchar}');
+    expect(lesson).toContain('data-txt-escuchar');
+    expect(lesson).toContain('aria-live="polite" aria-atomic="true"');
+  });
+
+  it('PWA instalable sigue siendo Frasuna con icono 512', () => {
+    const manifest = JSON.parse(readFileSync(join(root, 'public/manifest.webmanifest'), 'utf-8'));
+    expect(manifest.short_name).toBe('Frasuna');
+    expect(manifest.name).toContain('Frasuna');
+    expect(manifest.icons.some((i: { sizes: string }) => i.sizes === '512x512')).toBe(true);
+  });
+});

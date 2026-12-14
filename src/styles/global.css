@@ -26,7 +26,10 @@
   --bg: #07080a;
   --bg-elevated: #0f1117;
   --bg-card: #14161e;
-  --border: #262a36;
+  --border: #5b6378;
+  --success: #4ade80;
+  --success-solid: #15803d;
+  --error: #ff8a75;
   --text: #eef0f4;
   --text-muted: #9aa1b1;
   --accent: #f77f00;
@@ -62,7 +65,10 @@
   --bg: #faf9f6;
   --bg-elevated: #f1efe8;
   --bg-card: #ffffff;
-  --border: #e2ddd0;
+  --border: #8a8171;
+  --success: #166534;
+  --success-solid: #15803d;
+  --error: #b91c1c;
   --text: #211f1a;
   --text-muted: #56503f;
   --accent: #f77f00;
@@ -107,12 +113,12 @@
 @media (prefers-contrast: more) {
   :root {
     --text-muted: #c3c8d4;
-    --border: #4a5062;
+    --border: #7c8499;
   }
 
   :root[data-theme='light'] {
     --text-muted: #3a3529;
-    --border: #a89f89;
+    --border: #6f6655;
   }
 
   :focus-visible {
@@ -886,8 +892,8 @@ blockquote {
 
 /* ── Estados: hecho / actual / bloqueado ──────────────────────────────── */
 .silo-link.done .silo-node {
-  background: #22c55e;
-  border-color: #22c55e;
+  background: var(--success-solid);
+  border-color: var(--success-solid);
   color: #fff;
 }
 

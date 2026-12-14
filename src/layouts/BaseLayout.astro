@@ -11,7 +11,6 @@ import BackupReminder from '../components/BackupReminder.astro';
 import Footer from '../components/Footer.astro';
 import ProgressTracker from '../components/ProgressTracker.astro';
 import SoundEffects from '../components/SoundEffects.astro';
-import CookieNotice from '../components/CookieNotice.astro';
 import ScrollTopButton from '../components/ScrollTopButton.astro';
 import BottomNav from '../components/BottomNav.astro';
 import BaseSEO from '../components/BaseSEO.astro';
@@ -111,6 +110,13 @@ const tShell = getDictionary(pageLang as never).widgets;
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="preload"
+      href="/fonts/poppins/poppins-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="canonical" href={canonicalURL} />
     {noindexFinal && <meta name="robots" content="noindex, nofollow" />}
     {!noindexFinal && <meta name="robots" content="index, follow, max-image-preview:large" />}
@@ -162,7 +168,7 @@ const tShell = getDictionary(pageLang as never).widgets;
     {siloContext && <BaseSEO {...siloContext} />}
 
     <ClientRouter />
-      {adSenseClientId && <meta name="google-adsense-account" content={adSenseClientId} />}
+    {adSenseClientId && <meta name="google-adsense-account" content={adSenseClientId} />}
   </head>
   <body>
     <a href="#main" class="skip-link">{tShell.saltarContenido}</a>
@@ -177,7 +183,6 @@ const tShell = getDictionary(pageLang as never).widgets;
     <EngineTracker />
     <DrillTutor userLang={pageLang} />
     <SoundEffects />
-    <CookieNotice userLang={pageLang} />
     <ScrollTopButton userLang={pageLang} />
     <BottomNav userLang={pageLang} />
     <script is:inline>

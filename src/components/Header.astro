@@ -33,9 +33,6 @@ const siloHref = `/${userLang}`;
       <a href={`${siloHref}/`}>{t.header.nav.idiomas}</a>
       <a href="/buscar/">{t.header.nav.buscar}</a>
       <a href="/blog/">{t.header.nav.blog}</a>
-      <a href="/premium/">Premium</a>
-      <a href="/#por-que">{t.header.nav.porQue}</a>
-      <a href="/#faq">{t.header.nav.faq}</a>
     </nav>
     <div class="actions">
       <LanguageSelector />
@@ -85,7 +82,11 @@ const siloHref = `/${userLang}`;
       </details>
       <SoundToggle userLang={userLang} />
       <ThemeToggle userLang={userLang} />
-      <a class="btn btn-primary cta" href={`${siloHref}/`}>{t.header.ctaStart}</a>
+      <a
+        class="btn btn-primary cta premium-cta"
+        href="/premium/"
+        aria-current={Astro.url.pathname === '/premium/' ? 'page' : undefined}>Premium</a
+      >
     </div>
   </div>
 </header>
@@ -180,6 +181,7 @@ const siloHref = `/${userLang}`;
   .cta {
     padding: 0.55rem 1.1rem;
     font-size: 0.9rem;
+    min-height: 44px;
   }
 
   .tools-menu {
@@ -263,6 +265,10 @@ const siloHref = `/${userLang}`;
     }
 
     .cta {
+      padding-inline: 0.8rem;
+    }
+
+    .actions :global(.goal-pill) {
       display: none;
     }
 

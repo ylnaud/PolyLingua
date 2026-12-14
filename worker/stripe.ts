@@ -4,6 +4,8 @@
  * Seguridad por defecto:
  * - Sin secretos en el código: todo llega por variables/secretos del Worker.
  * - El checkout solo se habilita si PREMIUM_CHECKOUT_ENABLED === "true".
+ * - En esta fase SOLO acepta claves Stripe de prueba (`sk_test_...`): una
+ *   clave live deja el checkout apagado aunque el flag esté en true.
  * - PolyLingua todavía no tiene cuentas de usuario, así que este módulo NO
  *   concede Premium a nadie. Antes de cobrar en real hay que enlazar la
  *   sesión de Stripe con una cuenta (ver docs/PREMIUM.md).
@@ -13,8 +15,13 @@
 
 export interface PremiumEnv {
   STRIPE_SECRET_KEY?: string;
+  // Alias usado al guardar el secreto guiado por voz en Cloudflare.
+  STRIPE_SECRET?: string;
   STRIPE_PRICE_ID?: string;
+  // Alias usado al guardar el precio guiado por voz en Cloudflare.
+  STRIPE_PRICE?: string;
   STRIPE_PRICE_ID_ANNUAL?: string;
+  STRIPE_PRICE_ANNUAL?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   PREMIUM_CHECKOUT_ENABLED?: string;
   PUBLIC_ADSENSE_CLIENT_ID?: string;
@@ -37,19 +44,37 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
+function stripeSecret(env: PremiumEnv): string | undefined {
+  return (env.STRIPE_SECRET_KEY ?? env.STRIPE_SECRET)?.trim() || undefined;
+}
+
+function isTestSecret(secret: string | undefined): boolean {
+  return Boolean(secret?.startsWith('sk_test_'));
+}
+
+function validPriceId(price: string | undefined): string | undefined {
+  const value = price?.trim();
+  return value?.startsWith('price_') ? value : undefined;
+}
+
 function priceForPlan(env: PremiumEnv, plan: PremiumPlan): string | undefined {
-  return plan === 'annual' ? env.STRIPE_PRICE_ID_ANNUAL : env.STRIPE_PRICE_ID;
+  return validPriceId(
+    plan === 'annual'
+      ? (env.STRIPE_PRICE_ID_ANNUAL ?? env.STRIPE_PRICE_ANNUAL)
+      : (env.STRIPE_PRICE_ID ?? env.STRIPE_PRICE),
+  );
 }
 
 export function premiumStatus(env: PremiumEnv) {
-  const enabled = env.PREMIUM_CHECKOUT_ENABLED === 'true';
-  const hasSecret = Boolean(env.STRIPE_SECRET_KEY);
-  const monthly = enabled && hasSecret && Boolean(env.STRIPE_PRICE_ID);
-  const annual = enabled && hasSecret && Boolean(env.STRIPE_PRICE_ID_ANNUAL);
-  const mode = env.STRIPE_SECRET_KEY?.startsWith('sk_test_')
+  const enabled = env.PREMIUM_CHECKOUT_ENABLED?.trim() === 'true';
+  const secret = stripeSecret(env);
+  const hasTestSecret = isTestSecret(secret);
+  const monthly = enabled && hasTestSecret && Boolean(priceForPlan(env, 'monthly'));
+  const annual = enabled && hasTestSecret && Boolean(priceForPlan(env, 'annual'));
+  const mode = hasTestSecret
     ? 'test'
-    : env.STRIPE_SECRET_KEY?.startsWith('sk_live_')
-      ? 'live'
+    : secret?.startsWith('sk_live_')
+      ? 'live-disabled'
       : 'unconfigured';
 
   return {
@@ -82,7 +107,8 @@ async function createCheckoutSession(
 
   const status = premiumStatus(env);
   const price = priceForPlan(env, plan);
-  if (!status.configured || !price || !env.STRIPE_SECRET_KEY) {
+  const secret = stripeSecret(env);
+  if (!status.plans[plan] || !price || !isTestSecret(secret)) {
     return json({ error: 'premium_not_configured', status }, 503);
   }
 
@@ -102,7 +128,7 @@ async function createCheckoutSession(
   const stripeResponse = await fetchFn(`${STRIPE_API}/checkout/sessions`, {
     method: 'POST',
     headers: {
-      authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+      authorization: `Bearer ${secret}`,
       'content-type': 'application/x-www-form-urlencoded',
     },
     body: form,

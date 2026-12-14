@@ -2,6 +2,7 @@
 # Usa solo claves de PRUEBA de Stripe (sk_test_...) mientras Premium no esté activado.
 PREMIUM_CHECKOUT_ENABLED=false
 STRIPE_SECRET_KEY=
+# Alias aceptados si ya los guardaste así en Cloudflare: STRIPE_SECRET / STRIPE_PRICE
 STRIPE_PRICE_ID=
 STRIPE_PRICE_ID_ANNUAL=
 STRIPE_WEBHOOK_SECRET=

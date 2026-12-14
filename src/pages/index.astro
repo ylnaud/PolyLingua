@@ -28,7 +28,7 @@ const defaultUserLangHref = `/${defaultUserLang}`;
 const faqs = [
   {
     q: '¿PolyLingua es realmente gratis?',
-    a: 'Sí. Todo el contenido está disponible gratis mientras construimos la comunidad. En el futuro podríamos añadir funciones premium opcionales, pero el curso base seguirá siendo accesible.',
+    a: 'Sí. El curso base es gratuito y sin registro. Premium está en preparación como opción para apoyar el proyecto y usar funciones extra; hoy no se cobra nada.',
   },
   {
     q: '¿Puedo aprender más de un idioma a la vez?',
@@ -92,7 +92,7 @@ const structuredData = {
 
 <BaseLayout
   title="Aprender idiomas gratis online | PolyLingua"
-  description="5 idiomas, A1 a C2, 100% gratis y sin registro. Gramática con trucos fáciles de recordar, ejercicios interactivos y funciona sin internet."
+  description="Curso gratis de 5 idiomas, A1 a C2 y sin registro. Gramática con trucos fáciles de recordar, ejercicios interactivos y funciona sin internet."
   structuredData={structuredData}
 >
   <section class="hero texture-noise">
@@ -109,10 +109,12 @@ const structuredData = {
           <a class="btn btn-primary" href={`${defaultUserLangHref}/`}>Elegir idioma →</a>
           <a class="btn btn-ghost" href="/es/de/">Empezar con alemán</a>
         </div>
-        <p class="hero-note">100% gratis · sin registro · funciona en cualquier dispositivo</p>
+        <p class="hero-note">Curso gratis · sin registro · funciona en cualquier dispositivo</p>
         <div class="hero-stats">
           <div class="hero-stat">
-            <span class="hero-stat-num" data-count-to={LANGUAGES.length}>{LANGUAGES.length}</span>
+            <span class="hero-stat-num" data-count-to={catalogLanguages.length}
+              >{catalogLanguages.length}</span
+            >
             <span class="hero-stat-label">idiomas</span>
           </div>
           <div class="hero-stat">
@@ -158,46 +160,6 @@ const structuredData = {
     </div>
   </section>
 
-  <section class="why container" id="por-que">
-    <div class="section-head">
-      <h2>¿Por qué PolyLingua y no otra app?</h2>
-    </div>
-    <div class="why-grid">
-      <div class="card why-item">
-        <span class="why-emoji">🎮</span>
-        <h3>Gramática gamificada</h3>
-        <p>
-          Cada regla viene con una mnemotecnia visual y un quiz interactivo — aprendes haciendo, no
-          memorizando tablas aburridas.
-        </p>
-      </div>
-      <div class="card why-item">
-        <span class="why-emoji">⚡</span>
-        <h3>Ultra ligera</h3>
-        <p>
-          Construida para cargar al instante, sin JavaScript innecesario. Aprende idiomas, no
-          esperes a que cargue una app.
-        </p>
-      </div>
-      <div class="card why-item">
-        <span class="why-emoji">🗺️</span>
-        <h3>Ruta clara MCER</h3>
-        <p>
-          De A1 a C2 en cada idioma, siguiendo el estándar europeo, para que sepas exactamente en
-          qué nivel estás y qué sigue.
-        </p>
-      </div>
-      <div class="card why-item">
-        <span class="why-emoji">🌍</span>
-        <h3>Gratis y de código abierto</h3>
-        <p>
-          Todo el curso es gratis mientras crecemos juntos. El código está abierto en GitHub para
-          quien quiera contribuir.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <div class="container"><AdSlot placement="home" /></div>
 
   <section class="canta container" aria-labelledby="canta-title">
@@ -207,14 +169,11 @@ const structuredData = {
         <h2 id="canta-title">Canta Alemán <span>by PolyLingua</span></h2>
         <p>
           Pega la letra de una canción en alemán, entiende primero cada frase en español y después
-          practica rellenando huecos. Si fallas, el ejercicio vuelve hasta que lo aciertas dos
-          veces seguidas.
+          practica rellenando huecos. Si fallas, el ejercicio vuelve hasta que lo aciertas dos veces
+          seguidas.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/ylnaud/canta-aleman" rel="noopener">
-            Ver Canta Alemán →
-          </a>
-          <a class="btn btn-ghost" href="/es/de/">Practicar alemán</a>
+          <a class="btn btn-primary" href="/es/de/">Empezar alemán gratis →</a>
         </div>
       </div>
       <ol class="canta-steps">
@@ -241,12 +200,17 @@ const structuredData = {
     </div>
   </section>
 
-  <section class="final-cta container">
+  <section class="final-cta container" aria-labelledby="premium-home-title">
     <div class="card final-cta-card texture-noise">
-      <h2>Tu primera lección te espera</h2>
-      <p>Sin registros, sin tarjetas de crédito. Solo tú, el idioma que elijas y cinco minutos.</p>
-      <a class="btn btn-primary" href={`${defaultUserLangHref}/`}>Elegir idioma y empezar →</a>
-      <a class="btn btn-ghost" href="/premium/">Ver PolyLingua Premium</a>
+      <span class="eyebrow">⭐ PolyLingua Premium</span>
+      <h2 id="premium-home-title">El curso es gratis. Premium llegará como extra.</h2>
+      <p>
+        4,99 €/mes o 39,99 €/año cuando esté listo. Hoy estamos probando Stripe sin cargos reales.
+      </p>
+      <div class="hero-actions final-actions">
+        <a class="btn btn-primary" href="/premium/">Ver Premium</a>
+        <a class="btn btn-ghost" href={`${defaultUserLangHref}/`}>Empezar gratis</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -395,35 +359,6 @@ const structuredData = {
     gap: 1.25rem;
   }
 
-  .why {
-    padding-block: 3rem;
-  }
-
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .why-item {
-    padding: 1.5rem;
-  }
-
-  .why-emoji {
-    font-size: 1.75rem;
-  }
-
-  .why-item h3 {
-    margin: 0.6rem 0 0.4rem;
-    font-size: 1.05rem;
-  }
-
-  .why-item p {
-    color: var(--text-muted);
-    margin: 0;
-    font-size: 0.92rem;
-  }
-
   .canta {
     padding-block: 1rem 3rem;
   }
@@ -532,7 +467,13 @@ const structuredData = {
 
   .final-cta-card p {
     color: var(--text-muted);
-    margin: 0 0 1.5rem;
+    margin: 0 auto 1.5rem;
+    max-width: 58ch;
+  }
+
+  .final-actions {
+    justify-content: center;
+    margin-bottom: 0;
   }
 
   @media (max-width: 900px) {
@@ -543,15 +484,10 @@ const structuredData = {
     .languages-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .why-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 560px) {
-    .languages-grid,
-    .why-grid {
+    .languages-grid {
       grid-template-columns: minmax(0, 1fr);
     }
 

@@ -216,7 +216,7 @@ const structuredData = {
     if (message && checkout === 'success') {
       message.hidden = false;
       message.textContent =
-        'Stripe ha registrado la prueba. Premium se activará cuando las cuentas de usuario estén listas.';
+        'Stripe ha registrado la prueba sin cargo real. Todavía no desbloquea Premium: faltan las cuentas de usuario.';
     } else if (message && checkout === 'cancelled') {
       message.hidden = false;
       message.textContent = 'Has cancelado el proceso. No se ha hecho ningún cargo.';
@@ -232,17 +232,15 @@ const structuredData = {
           button.disabled = !enabled;
           button.textContent = enabled
             ? plan === 'monthly'
-              ? 'Probar Premium mensual'
-              : 'Probar Premium anual'
+              ? 'Probar pago mensual · sin cargo real'
+              : 'Probar pago anual · sin cargo real'
             : plan === 'monthly'
               ? 'Próximamente · mensual'
               : 'Próximamente · anual';
           anyEnabled ||= enabled;
         });
         status.textContent = anyEnabled
-          ? data.mode === 'test'
-            ? 'Pago en modo prueba de Stripe: usa una tarjeta de prueba, no se cobra dinero real.'
-            : 'Pago seguro alojado por Stripe.'
+          ? 'Stripe está en modo prueba: usa una tarjeta de prueba. No se cobra dinero real ni se desbloquea Premium todavía.'
           : 'Estamos preparando el pago seguro con Stripe en modo prueba.';
       })
       .catch(() => {

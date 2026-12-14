@@ -74,6 +74,35 @@ describe('Premium Stripe en modo seguro', () => {
     expect(res?.status).toBe(200);
     await expect(res?.json()).resolves.toEqual({ url: 'https://checkout.stripe.com/test' });
   });
+  it('acepta alias de Cloudflare y rechaza claves live', async () => {
+    expect(
+      premiumStatus({
+        PREMIUM_CHECKOUT_ENABLED: 'true',
+        STRIPE_SECRET: 'sk_test_alias',
+        STRIPE_PRICE: 'price_monthly',
+      }),
+    ).toMatchObject({ configured: true, mode: 'test', plans: { monthly: true, annual: false } });
+
+    const liveEnv = {
+      PREMIUM_CHECKOUT_ENABLED: 'true',
+      STRIPE_SECRET_KEY: 'sk_live_no_debe_cobrar',
+      STRIPE_PRICE_ID: 'price_monthly',
+    };
+    expect(premiumStatus(liveEnv)).toMatchObject({
+      configured: false,
+      mode: 'live-disabled',
+      plans: { monthly: false, annual: false },
+    });
+    const res = await handlePremiumApi(
+      req('/api/premium/checkout', {
+        method: 'POST',
+        body: JSON.stringify({ plan: 'monthly' }),
+        headers: { 'content-type': 'application/json' },
+      }),
+      liveEnv,
+    );
+    expect(res?.status).toBe(503);
+  });
   it('webhook exige secreto y firma válida', async () => {
     const missing = await handlePremiumApi(
       req('/api/stripe/webhook', { method: 'POST', body: '{}' }),

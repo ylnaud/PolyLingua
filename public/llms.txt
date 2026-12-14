@@ -17,7 +17,7 @@ PolyLingua es un curso de idiomas abierto y gratuito, sin cuentas de usuario ni 
 
 - [Mapa del sitio](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/sitemap-index.xml)
 - [Blog](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/blog/)
-- [Por qué PolyLingua](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/#por-que)
+- [PolyLingua Premium](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/premium/)
 - [Preguntas frecuentes](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/#faq)
 - [Política de privacidad](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/privacidad/)
 - [Código fuente](https://github.com/ylnaud/PolyLingua)

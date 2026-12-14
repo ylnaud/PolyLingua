@@ -9,7 +9,9 @@ Premium está preparado en **modo prueba**, pero **no cobra dinero real**:
 - El Worker atiende solo `/api`, `/api/*` y `/ads.txt`; el resto sigue siendo
   estático y se sirve sin invocar código.
 - El checkout permanece apagado salvo que
-  `PREMIUM_CHECKOUT_ENABLED=true` y existan los secretos de Stripe.
+  `PREMIUM_CHECKOUT_ENABLED=true`, exista un precio `price_...` y la clave
+  sea de prueba (`sk_test_...`). Una clave `sk_live_...` se rechaza en esta
+  fase aunque el flag esté activo.
 - Sin secretos, la página muestra «Próximamente» y la API responde que
   Premium no está configurado.
 - No hay cuentas de usuario todavía. Por tanto, el webhook verifica la firma
@@ -28,9 +30,10 @@ Ubicaciones preparadas (máximo una por página):
   nunca entre la teoría y los ejercicios ni durante un examen.
 
 El script se carga de forma diferida cuando el bloque se acerca al viewport y
-el contenedor reserva altura para limitar CLS. La CSP permite solo dominios
-concretos de Google Ads/consentimiento; hay que probarla en el despliegue real
-porque Google puede cambiar dominios.
+el contenedor reserva altura para limitar CLS. Mientras AdSense esté apagado,
+la CSP no permite dominios publicitarios; al activarlo hay que añadir solo los
+dominios concretos de Google Ads/consentimiento y probarla en el despliegue
+real porque Google puede cambiar dominios.
 
 ### Activación exacta de AdSense
 
@@ -77,6 +80,8 @@ STRIPE_WEBHOOK_SECRET=
 ```
 
 `STRIPE_PRICE_ID` es el precio mensual y `STRIPE_PRICE_ID_ANNUAL` el anual.
+El Worker también acepta los alias `STRIPE_SECRET` y `STRIPE_PRICE` (los
+nombres usados al guardarlos guiado por voz) para no obligar a recrearlos.
 El webhook de Stripe debe apuntar a:
 
 ```text
@@ -120,10 +125,10 @@ No basta con poner claves `sk_live_...`. Antes hay que completar, en orden:
 
 ## Canta Alemán by PolyLingua
 
-La portada y el pie enlazan **Canta Alemán by PolyLingua** al repositorio
-`ylnaud/canta-aleman` mientras su URL pública de Cloudflare no esté verificada.
-Cuando el despliegue responda correctamente, cambiar esos enlaces por la URL
-pública definitiva en `src/pages/index.astro` y `src/components/Footer.astro`.
+La portada menciona **Canta Alemán by PolyLingua**, pero no envía a los
+alumnos al repositorio de GitHub mientras su URL pública de Cloudflare no esté
+verificada. Cuando el despliegue responda correctamente, enlazar la URL
+pública definitiva desde `src/pages/index.astro`.
 
 ## Mejoras futuras priorizadas
 

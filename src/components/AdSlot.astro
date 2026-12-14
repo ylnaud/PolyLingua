@@ -31,7 +31,7 @@ const t = getDictionary((userLang ?? ACTIVE_USER_LANGUAGES[0].id) as never).prac
           const script = document.createElement('script');
           script.async = true;
           script.crossOrigin = 'anonymous';
-          script.dataset.polylinguaAdsense = 'true';
+          script.dataset.frasunaAdsense = 'true';
           script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
           document.head.append(script);
         }

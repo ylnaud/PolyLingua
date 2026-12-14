@@ -101,4 +101,4 @@ Duration 909ms (transform 618ms, setup 0ms, import 683ms, tests 26ms, environmen
 M src/lib/engine/exerciseGenerator.ts
 M tests/aislamiento-idioma.test.ts
 M tests/engine.test.ts
-?? .claude/agents/planner.md
+?? docs/guias/planificador.md

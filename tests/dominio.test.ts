@@ -130,7 +130,6 @@ describe('la lista de archivos con la URL escrita a mano', () => {
     'dist',
     '.git',
     '.astro',
-    '.claude',
     '.vercel',
     'coverage',
   ]);

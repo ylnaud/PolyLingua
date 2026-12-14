@@ -5,7 +5,7 @@ interface Env extends PremiumEnv {
 }
 
 /**
- * Worker mínimo de PolyLingua.
+ * Worker mínimo de Frasuna.
  *
  * wrangler.jsonc usa run_worker_first solo para /api, /api/* y /ads.txt, así que las
  * páginas y assets estáticos se siguen sirviendo sin invocar código. Este

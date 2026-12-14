@@ -207,7 +207,7 @@ de repetición los fija cada sede.
 
 ## Recursos gratuitos para practicar
 
-- **[Lecciones de alemán A1 en PolyLingua](/es/de/a1/):** cubren toda la
+- **[Lecciones de alemán A1 en Frasuna](/es/de/a1/):** cubren toda la
   gramática del nivel, con ejercicios interactivos, quiz, vocabulario y
   repaso espaciado — sin cuenta, sin costo, sin conexión.
 - **Modelos de examen del Goethe-Institut:** en la web oficial del

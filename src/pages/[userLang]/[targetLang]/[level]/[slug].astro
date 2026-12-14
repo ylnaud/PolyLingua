@@ -60,6 +60,7 @@ const { userLang, targetLang, level, slug } = Astro.params;
   situation={lesson.data.situation}
   skills={lesson.data.skills}
   lessonId={lesson.id}
+  order={lesson.data.order}
   path={`/${userLang}/${targetLang}/${level}/${slug}`}
   prevLesson={prevLesson}
   nextLesson={nextLesson}

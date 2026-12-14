@@ -143,6 +143,6 @@ Duration 240ms (transform 12ms, setup 0ms, import 25ms, tests 25ms, environment 
 
 === git diff --check y git status tras ambas reparaciones ===
 M tests/build.test.ts
-?? .claude/agents/planner.md
+?? docs/guias/planificador.md
 ?? gauntlet/evidence/U-03-inversion.md
 ?? tests/baseline.test.ts

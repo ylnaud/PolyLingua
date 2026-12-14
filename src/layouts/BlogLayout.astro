@@ -43,7 +43,7 @@ const structuredData = {
       description,
       datePublished: publishDate.toISOString(),
       ...(updatedDate && { dateModified: updatedDate.toISOString() }),
-      // El `author` era `Organization: PolyLingua`, que contradecía a /acerca:
+      // El `author` era `Organization: Frasuna`, que contradecía a /acerca:
       // o lo escribe una organización o lo escribe una persona. Ahora apunta al
       // nodo Person que emite /acerca, así los dos hablan de la misma entidad.
       // El `publisher` sí es la marca: quien lo escribe y quien lo edita son
@@ -81,7 +81,7 @@ const structuredData = {
 ---
 
 <BaseLayout
-  title={`${title} | PolyLingua`}
+  title={`${title} | Frasuna`}
   description={description}
   path={path}
   structuredData={structuredData}

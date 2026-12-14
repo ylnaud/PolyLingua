@@ -58,3 +58,6 @@
 /niveles/:level/ /es/de/:level/ 301
 /niveles/:level/:slug /es/de/:level/:slug/ 301
 /niveles/:level/:slug/ /es/de/:level/:slug/ 301
+
+/blog/duolingo-babbel-o-polylingua /blog/duolingo-babbel-o-frasuna/ 301
+/blog/duolingo-babbel-o-polylingua/ /blog/duolingo-babbel-o-frasuna/ 301

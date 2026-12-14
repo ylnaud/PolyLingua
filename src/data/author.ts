@@ -17,6 +17,6 @@ export const AUTHOR = {
 } as const;
 
 export const PUBLISHER = {
-  name: 'PolyLingua',
+  name: 'Frasuna',
   repo: 'https://github.com/ylnaud/PolyLingua',
 } as const;

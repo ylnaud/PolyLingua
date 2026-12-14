@@ -62,7 +62,7 @@ Total de enlaces internos barridos: **43617**, cero rotos.
 ## Aviso propio, encontrado por infraestructura ya existente
 
 El primer borrador de esta unidad escribía la URL de producción a mano
-(`SITE_ORIGIN = 'https://polylingua...'`) en vez de importarla de
+(`SITE_ORIGIN = 'https://frasuna...'`) en vez de importarla de
 `src/data/site.ts`. `tests/dominio.test.ts` —candado preexistente del proyecto, anterior a
 todo el Gauntlet, para la futura mudanza de dominio (`docs/MIGRACION-
 DOMINIO.md`) — lo cazó en la primera corrida de la suite completa,

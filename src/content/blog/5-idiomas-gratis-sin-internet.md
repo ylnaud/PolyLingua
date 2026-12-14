@@ -36,7 +36,7 @@ abriendo. La próxima vez que las pidas — con o sin internet — el navegador
 las sirve directamente desde esa copia local, sin esperar respuesta de
 ningún servidor.
 
-Esto solo es posible si el sitio es genuinamente liviano: PolyLingua está
+Esto solo es posible si el sitio es genuinamente liviano: Frasuna está
 construido como una web 100% estática, sin el peso de un framework pesado
 cargando en cada clic, lo que además hace que cada página cargue más rápido
 incluso con buena conexión.
@@ -45,7 +45,7 @@ incluso con buena conexión.
 
 El otro pilar de esto es dónde vive tu progreso. En vez de guardarlo en un
 servidor (lo que exigiría iniciar sesión, y no funcionaría sin conexión),
-PolyLingua guarda tu racha, las lecciones completadas, tus logros y las
+Frasuna guarda tu racha, las lecciones completadas, tus logros y las
 palabras que fallaste directamente en el `localStorage` de tu propio
 navegador — un espacio de almacenamiento privado que cada sitio web tiene
 disponible en tu dispositivo. Nada de eso viaja a ningún servidor, así que
@@ -58,7 +58,7 @@ borrás los datos del sitio, ese progreso no te sigue automáticamente — no
 hay una cuenta en la nube que lo sincronice entre celular y computadora. Es
 el costo de no pedirte registro: la conveniencia de "sin cuenta" y la de
 "progreso sincronizado entre dispositivos" tironean en direcciones opuestas,
-y PolyLingua eligió la primera.
+y Frasuna eligió la primera.
 
 ## Preguntas frecuentes
 
@@ -97,7 +97,7 @@ Si viajás seguido, tenés datos móviles limitados, o simplemente querés
 practicar en el subte o en un lugar sin señal, una app que de verdad
 funciona offline — no "modo avión con funciones reducidas", sino completa —
 es una diferencia real, no un detalle técnico menor. Podés probarlo vos
-mismo: entrá a [PolyLingua](/es/), abrí un par de lecciones — por ejemplo
+mismo: entrá a [Frasuna](/es/), abrí un par de lecciones — por ejemplo
 [artículos en alemán](/es/de/a1/articulos-der-die-das/) o
 [present simple en inglés](/es/en/a1/simple-present/) — con
 conexión, y después activá el modo avión para ver que siguen ahí.

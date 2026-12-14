@@ -61,7 +61,7 @@ compara el Worker de redirección.
 
 ```jsonc
 {
-  "name": "polylingua",
+  "name": "frasuna",
   "compatibility_date": "2026-08-26",
   "main": "./worker/redirect.ts",
   "assets": {
@@ -105,7 +105,6 @@ URL en cualquier archivo que no esté acá.
 | `public/robots.txt`     | 1             | la línea `Sitemap:`                                        |
 | `public/og-image.svg`   | 1             | el dominio dibujado dentro de la imagen social             |
 | `src/styles/global.css` | 1             | hoja de impresión: escribe el dominio al lado de cada link |
-| `CLAUDE.md`             | 2             | documentación del proyecto                                 |
 | este documento          | varias        | documentación                                              |
 
 Todo lo demás ya sale solo de `src/data/site.ts`.

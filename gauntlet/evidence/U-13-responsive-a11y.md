@@ -19,7 +19,7 @@ con más de uno, 0 con `<html lang>` incorrecto.
 
 ```
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs check-overflow --port 4321
+$ node docs/guias/run-frasuna/driver.mjs check-overflow --port 4321
 OK — 5 páginas × 3 anchos, sin desbordamiento horizontal
 ```
 
@@ -97,7 +97,7 @@ $ npm run build
 [build] 1042 page(s) built in 6.52s
 
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs check-overflow --port 4321
+$ node docs/guias/run-frasuna/driver.mjs check-overflow --port 4321
 FALLÓ: Desbordamiento horizontal:
 /es/de/ @ 360px: scrollWidth=2000 > clientWidth=360
 /es/de/ @ 768px: scrollWidth=2000 > clientWidth=768
@@ -117,7 +117,7 @@ IDÉNTICO tras revertir
 $ npm run build
 [build] 1042 page(s) built in 8.68s
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs check-overflow --port 4321
+$ node docs/guias/run-frasuna/driver.mjs check-overflow --port 4321
 OK — 5 páginas × 3 anchos, sin desbordamiento horizontal
 ```
 

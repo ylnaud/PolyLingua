@@ -1,4 +1,4 @@
-# Gauntlet Loop — PolyLingua
+# Gauntlet Loop — Frasuna
 
 Un contrato de trabajo, no una plataforma. Existe por una sola regla:
 
@@ -72,7 +72,7 @@ carrera con los 13 archivos de test que leen `dist/`.
 
 Los checks de navegador no están en CI: no hay Chromium en el runner de GitHub
 Actions y meterlo pediría dependencias nuevas. Se ejecutan en local con
-`.claude/skills/run-polylingua/driver.mjs`.
+`docs/guias/run-frasuna/driver.mjs`.
 
 ## Dónde vive cada cosa
 
@@ -81,4 +81,4 @@ Actions y meterlo pediría dependencias nuevas. Se ejecutan en local con
   real» que pide el bucle. Se extiende, no se duplica con un runner paralelo.
 - **Fichas de unidad** → `gauntlet/units/`.
 - **Salidas crudas que prueban una afirmación** → `gauntlet/evidence/`.
-- **El Critic** → `.claude/agents/gauntlet-critic.md`.
+- **El Critic** → `docs/guias/revisor.md`.

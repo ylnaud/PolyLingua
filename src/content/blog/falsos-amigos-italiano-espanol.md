@@ -5,7 +5,7 @@ publishDate: 2026-08-23
 tags: ['italiano', 'vocabulario', 'falsos amigos']
 ---
 
-El italiano es, de los cinco idiomas de PolyLingua, el que más se parece al
+El italiano es, de los cinco idiomas de Frasuna, el que más se parece al
 español: los dos vienen del latín, y buena parte del vocabulario se reconoce
 sin haberlo estudiado. Eso hace que aprender italiano desde el español se
 sienta casi como hacer trampa... hasta que te topás con un _falso amico_ y
@@ -165,7 +165,7 @@ de destacar.
 Aprendé la palabra dentro de una frase que la fije: _«Compro il burro per la
 colazione»_ deja «burro = mantequilla» pegado de una forma que una lista de dos
 columnas no consigue. Es lo que hacen las
-[lecciones de italiano A1](/es/it/a1/) de PolyLingua.
+[lecciones de italiano A1](/es/it/a1/) de Frasuna.
 
 Y llevá tu propia lista. Con un idioma tan cercano va a crecer rápido, y eso no
 es mala señal: significa que estás produciendo italiano de verdad, no
@@ -200,4 +200,4 @@ que en otros idiomas te haría frenar. Por eso la única señal fiable es la
 contraria: **cuando una frase italiana te salga demasiado fácil, comprobá**.
 _Burro_, _largo_, _salire_, _aceto_ y _caldo_ merecen aprenderse de memoria y
 temprano, porque los cinco aparecen en los primeros días de cualquier viaje.
-Practicalos en contexto en las [lecciones de italiano](/es/it/) de PolyLingua.
+Practicalos en contexto en las [lecciones de italiano](/es/it/) de Frasuna.

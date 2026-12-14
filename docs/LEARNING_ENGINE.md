@@ -1,6 +1,6 @@
 # Motor de aprendizaje adaptativo
 
-Cómo PolyLingua decide qué te toca practicar.
+Cómo Frasuna decide qué te toca practicar.
 
 La app pasó de «lección → quiz → siguiente lección» a un motor que observa qué
 sabés, detecta qué fallás, lo refuerza y comprueba si lo dominás. Este
@@ -216,7 +216,7 @@ Es una clave **nueva**: las 25 que ya usa la app (racha, logros, pool SRS,
 vocabulario, lecciones completadas, diario…) quedan intactas. Migrarlas habría
 obligado a reescribir todas las funciones existentes a la vez, con el riesgo
 de borrar progreso real. La copia de seguridad de `/logros` exporta todo lo
-que empieza por `polylingua-`, así que el estado del motor entra sola.
+que empieza por `frasuna-`, así que el estado del motor entra sola.
 
 Nada sale del navegador: sin cuentas, sin servidor, sin analítica.
 

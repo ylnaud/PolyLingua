@@ -340,7 +340,7 @@ export function buildRelations({ pages, skills, languages }: Entrada): Propuesta
   //
   // Va en los dos sentidos a propósito. El blog es hoy una isla: manda 49
   // enlaces al silo y no recibe ni uno de vuelta desde una lección, aunque
-  // CLAUDE.md lo llame "la herramienta SEO principal". La misma evidencia
+  // docs/GUIA-PROYECTO.md lo llame "la herramienta SEO principal". La misma evidencia
   // justifica la ida y la vuelta.
   //
   // El emparejamiento mira los DOS ejes, no solo el idioma que se enseña. Con

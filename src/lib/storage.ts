@@ -30,6 +30,8 @@ export function write(key: string, value: string): void {
   }
 }
 
+// Prefijo histórico de las claves de progreso: se conserva tras el cambio
+// de marca a Frasuna para no perder el progreso guardado de nadie.
 const APP_PREFIX = 'polylingua-';
 
 // Vuelca todo el progreso (racha, SRS, vocabulario, logros, preferencias)

@@ -138,7 +138,7 @@ describe('units', () => {
     expect(huerfanas, `lecciones sin unidad válida:\n${huerfanas.join('\n')}`).toEqual([]);
   });
 
-  // BaseLayout ya añade « | PolyLingua» al <title>, y solo si no está: por eso
+  // BaseLayout ya añade « | Frasuna» al <title>, y solo si no está: por eso
   // la pestaña salía bien y esto pasó desapercibido. Pero la lección pinta el
   // `title` CRUDO en el <h1> y en el `name` del JSON-LD, así que 73 de las 84
   // lecciones de en-de tenían un titular que terminaba en el nombre del sitio.
@@ -157,7 +157,7 @@ describe('units', () => {
           if (!file.endsWith('.md')) continue;
           const raw = readFileSync(join(lessonsDir, course, level, file), 'utf-8');
           const title = raw.match(/^title:\s*(.+)$/m)?.[1] ?? '';
-          if (title.includes('PolyLingua')) conMarca.push(`${course}/${level}/${file} → ${title}`);
+          if (title.includes('Frasuna')) conMarca.push(`${course}/${level}/${file} → ${title}`);
         }
       }
     }
@@ -237,7 +237,7 @@ describe('frontmatter de las lecciones', () => {
     expect(lecciones.length).toBeGreaterThan(400);
   });
 
-  // 130-160 caracteres, el mismo rango que CLAUDE.md exige y que
+  // 130-160 caracteres, el mismo rango que docs/GUIA-PROYECTO.md exige y que
   // tests/dialogos-seo.test.ts ya imponía a los diálogos. Sin este test la
   // colección `lessons` no tenía a nadie mirando: había 14 lecciones entre 121
   // y 129 repartidas por cinco cursos.

@@ -58,7 +58,7 @@ const { text } = Astro.props;
   // `document` no se reemplaza; por eso no hace falta reengancharlo en
   // astro:page-load, y por eso el guard evita duplicarlo si el módulo se
   // evaluara más de una vez.
-  const YA = '__polylinguaSpeakDelegated';
+  const YA = '__frasunaSpeakDelegated';
   if (!(window as any)[YA]) {
     (window as any)[YA] = true;
     document.addEventListener('click', (e) => {

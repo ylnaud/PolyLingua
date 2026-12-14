@@ -6,7 +6,7 @@ import { AUTHOR } from '../src/data/author';
 
 // El sitio no decía quién lo escribe. /acerca hablaba de «una sola persona sin
 // empresa detrás» sin nombrarla, y el JSON-LD del blog firmaba
-// `author: Organization: PolyLingua`, que decía lo contrario: o lo escribe una
+// `author: Organization: Frasuna`, que decía lo contrario: o lo escribe una
 // organización o lo escribe una persona.
 //
 // La firma vive ahora en src/data/author.ts y la usan cuatro sitios. Estos

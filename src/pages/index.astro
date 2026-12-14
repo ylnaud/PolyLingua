@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Gamification from '../components/Gamification.astro';
 import AdSlot from '../components/AdSlot.astro';
 import LanguageCard from '../components/LanguageCard.astro';
 import { LANGUAGES } from '../data/languages';
@@ -27,7 +28,7 @@ const defaultUserLangHref = `/${defaultUserLang}`;
 
 const faqs = [
   {
-    q: '¿PolyLingua es realmente gratis?',
+    q: '¿Frasuna es realmente gratis?',
     a: 'Sí. El curso base es gratuito y sin registro. Premium está en preparación como opción para apoyar el proyecto y usar funciones extra; hoy no se cobra nada.',
   },
   {
@@ -43,8 +44,8 @@ const faqs = [
     a: 'Seguimos el Marco Común Europeo de Referencia (MCER): A1, A2, B1, B2, C1 y C2, con lecciones cortas de gramática explicada de forma visual y quizzes interactivos para practicar al instante.',
   },
   {
-    q: '¿Puedo usar PolyLingua sin conexión a internet?',
-    a: 'Sí. PolyLingua se puede instalar como aplicación desde el navegador (el botón "Instalar app") y funciona incluso con conexión limitada gracias a su diseño ultra ligero.',
+    q: '¿Puedo usar Frasuna sin conexión a internet?',
+    a: 'Sí. Frasuna se puede instalar como aplicación desde el navegador (el botón "Instalar app") y funciona incluso con conexión limitada gracias a su diseño ultra ligero.',
   },
 ];
 
@@ -53,18 +54,18 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'ItemList',
-      name: 'Cursos de idiomas gratis — PolyLingua',
+      name: 'Cursos de idiomas gratis — Frasuna',
       description:
-        'Aprende alemán, inglés, francés, italiano o portugués gratis de A1 a C2, con gramática gamificada, quizzes interactivos y explicaciones que no aburren.',
+        'Aprende alemán, inglés, francés, italiano o portugués: A1 y A2 gratis y ruta completa hasta C2 con Premium, con gramática gamificada, quizzes interactivos y explicaciones que no aburren.',
       itemListElement: catalogLanguages.map((lang, i) => ({
         '@type': 'Course',
         position: i + 1,
-        name: `${lang.name} — PolyLingua`,
+        name: `${lang.name} — Frasuna`,
         description: lang.description,
         inLanguage: lang.id,
         provider: {
           '@type': 'Organization',
-          name: 'PolyLingua',
+          name: 'Frasuna',
           sameAs: 'https://github.com/ylnaud/PolyLingua',
         },
       })),
@@ -82,7 +83,7 @@ const structuredData = {
     },
     {
       '@type': 'WebSite',
-      name: 'PolyLingua',
+      name: 'Frasuna',
       url: siteURL,
       inLanguage: 'es',
     },
@@ -91,8 +92,8 @@ const structuredData = {
 ---
 
 <BaseLayout
-  title="Aprender idiomas gratis online | PolyLingua"
-  description="Curso gratis de 5 idiomas, A1 a C2 y sin registro. Gramática con trucos fáciles de recordar, ejercicios interactivos y funciona sin internet."
+  title="Aprender idiomas gratis online | Frasuna"
+  description="Curso de 5 idiomas con A1 y A2 gratis, muestra de B1 y ruta hasta C2, sin registro. Gramática con trucos fáciles de recordar, ejercicios interactivos y funciona sin internet."
   structuredData={structuredData}
 >
   <section class="hero texture-noise">
@@ -101,7 +102,7 @@ const structuredData = {
         <span class="eyebrow">🌐 5 idiomas · Gratis · MCER A1–C2</span>
         <h1>Aprende idiomas de verdad, sin morir de aburrimiento en la gramática.</h1>
         <p class="hero-lede">
-          PolyLingua convierte cada regla gramatical en un mini-juego: mnemotecnias, quizzes
+          Una frase cada vez, hasta que sea tuya. Frasuna convierte cada regla gramatical en un mini-juego: mnemotecnias, quizzes
           interactivos y ejemplos reales, desde tu primera palabra hasta matices que solo dominan
           los nativos. Alemán, inglés, francés, italiano y portugués, en un solo lugar.
         </p>
@@ -138,6 +139,7 @@ const structuredData = {
       </div>
     </div>
   </section>
+  <div class="container"><Gamification panel /></div>
 
   <section class="languages container" id="idiomas">
     <div class="section-head">
@@ -166,7 +168,7 @@ const structuredData = {
     <div class="card canta-card texture-noise">
       <div>
         <span class="eyebrow">🎵 Aprende alemán con canciones</span>
-        <h2 id="canta-title">Canta Alemán <span>by PolyLingua</span></h2>
+        <h2 id="canta-title">Canta Alemán <span>by Frasuna</span></h2>
         <p>
           Pega la letra de una canción en alemán, entiende primero cada frase en español y después
           practica rellenando huecos. Si fallas, el ejercicio vuelve hasta que lo aciertas dos veces
@@ -202,7 +204,7 @@ const structuredData = {
 
   <section class="final-cta container" aria-labelledby="premium-home-title">
     <div class="card final-cta-card texture-noise">
-      <span class="eyebrow">⭐ PolyLingua Premium</span>
+      <span class="eyebrow">⭐ Frasuna Premium</span>
       <h2 id="premium-home-title">El curso es gratis. Premium llegará como extra.</h2>
       <p>
         4,99 €/mes o 39,99 €/año cuando esté listo. Hoy estamos probando Stripe sin cargos reales.

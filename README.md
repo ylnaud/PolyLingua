@@ -1,4 +1,4 @@
-# PolyLingua 🇩🇪 🇬🇧 🇫🇷 🇮🇹 🇵🇹
+# Frasuna 🇩🇪 🇬🇧 🇫🇷 🇮🇹 🇵🇹
 
 Aprende **alemán, inglés, francés, italiano o portugués** de **A1 a C2**,
 gratis, con gramática explicada de forma divertida en vez de aburrida.
@@ -89,11 +89,10 @@ El esquema completo —incluidos `exercises`, `vocabulary` y `skills`— vive en
 
 Con eso basta: la página de nivel y la lección se generan solas.
 
-## 🤖 Trabajar con Claude Code
+## 📚 Documentación del proyecto
 
-`.claude/skills/` contiene la documentación operativa del proyecto (arquitectura,
-contenido, frontend, SEO y despliegue) para que Claude Code trabaje sobre reglas
-reales. `CLAUDE.md` es el resumen de entrada y `docs/` guarda las notas largas:
+`docs/guias/` contiene la documentación operativa del proyecto (arquitectura,
+contenido, frontend, SEO y despliegue) con las reglas reales del proyecto. `docs/GUIA-PROYECTO.md` es el resumen de entrada y `docs/` guarda las notas largas:
 `LEARNING_ENGINE.md` y `MIGRACION-DOMINIO.md`.
 
 ## 🗺️ Roadmap

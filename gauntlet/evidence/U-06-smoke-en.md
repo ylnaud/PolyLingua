@@ -15,7 +15,7 @@ $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
 $ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4321/en/de/a2/modal-verbs/
 200
 
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-a2 --port 4321 --out /tmp/smoke-en-a2.png
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-a2 --port 4321 --out /tmp/smoke-en-a2.png
 OK — You got 14 / 20
 Ítems respondidos (incluido el de refuerzo insertado): 20
 Texto del bucle de refuerzo: "Modal verbs are irregular in the singular: ich and er/sie/es take no ending and usually change the vowel (ich kann, ich muss, ich will). The plural is regular."
@@ -33,7 +33,7 @@ IDENTICAL
 Re-confirmación de que `smoke` (es-de, sin tocar) no cambió:
 
 ```
-$ node .claude/skills/run-polylingua/driver.mjs smoke --port 4321 --out /tmp/smoke.png
+$ node docs/guias/run-frasuna/driver.mjs smoke --port 4321 --out /tmp/smoke.png
 OK — Acertaste 7 / 10
 ```
 
@@ -54,7 +54,7 @@ $ npm run build
 [build] 1042 page(s) built in 11.03s
 
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-a2 --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-a2 --port 4321
 FALLÓ: El bucle de refuerzo no insertó ningún aviso (.drill-tip) tras la respuesta incorrecta.
 ```
 
@@ -76,7 +76,7 @@ $ npm run build
 [build] 1042 page(s) built in 11.49s
 
 $ nohup npx astro preview --port 4321 > /tmp/polylingua-preview.log 2>&1 &
-$ node .claude/skills/run-polylingua/driver.mjs smoke-en-a2 --port 4321
+$ node docs/guias/run-frasuna/driver.mjs smoke-en-a2 --port 4321
 OK — You got 14 / 20
 Ítems respondidos (incluido el de refuerzo insertado): 20
 Texto del bucle de refuerzo: "Modal verbs are irregular in the singular: ich and er/sie/es take no ending and usually change the vowel (ich kann, ich muss, ich will). The plural is regular."

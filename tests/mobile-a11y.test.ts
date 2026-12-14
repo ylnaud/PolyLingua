@@ -102,9 +102,16 @@ describe('lector de pantalla (personas ciegas)', () => {
   });
 
   it('PWA instalable sigue siendo Frasuna con icono 512', () => {
-    const manifest = JSON.parse(readFileSync(join(root, 'public/manifest.webmanifest'), 'utf-8'));
+    const manifest = JSON.parse(
+      readFileSync(join(root, 'public/frasuna-manifest-v2.webmanifest'), 'utf-8'),
+    );
     expect(manifest.short_name).toBe('Frasuna');
     expect(manifest.name).toContain('Frasuna');
-    expect(manifest.icons.some((i: { sizes: string }) => i.sizes === '512x512')).toBe(true);
+    expect(
+      manifest.icons.some(
+        (i: { src: string; sizes: string }) =>
+          i.src === '/frasuna-icon-512-v2.png' && i.sizes === '512x512',
+      ),
+    ).toBe(true);
   });
 });

@@ -16,6 +16,7 @@ import type { APIRoute } from 'astro';
 import {
   esDocumentoSW,
   OFFLINE_URL,
+  PRECACHE_ASSET_URLS,
   PRECACHE_URLS,
   redPrimeroSW,
   TIMEOUT_RED_MS,
@@ -30,6 +31,7 @@ const source = `// Generado por src/pages/sw.js.ts — no editar a mano.
 const CACHE_NAME = ${JSON.stringify(`frasuna-${BUILD_ID}`)};
 const OFFLINE_URL = ${JSON.stringify(OFFLINE_URL)};
 const PRECACHE_URLS = ${JSON.stringify(PRECACHE_URLS)};
+const PRECACHE_ASSET_URLS = ${JSON.stringify(PRECACHE_ASSET_URLS)};
 
 self.addEventListener('install', (event) => {
   // Toma el control sin esperar a que nadie confirme nada. Es lo que permite
@@ -40,8 +42,9 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME).then(async (cache) => {
       // Uno por uno y no con addAll: addAll es atómico, así que una sola URL
       // caída dejaba el precache entero vacío y la app sin conexión no abría.
-      const resultados = await Promise.allSettled(PRECACHE_URLS.map((u) => cache.add(u)));
-      const fallidas = PRECACHE_URLS.filter((_, i) => resultados[i].status === 'rejected');
+      const urls = [...PRECACHE_URLS, ...PRECACHE_ASSET_URLS];
+      const resultados = await Promise.allSettled(urls.map((u) => cache.add(u)));
+      const fallidas = urls.filter((_, i) => resultados[i].status === 'rejected');
       if (fallidas.length > 0) console.warn('[SW] No se pudieron precachear:', fallidas);
     }),
   );
@@ -118,11 +121,30 @@ async function revalidando(request) {
   return (await red) || sinConexion();
 }
 
+/**
+ * El manifest decide el nombre y el icono al instalar. Servirlo de caché
+ * primero podía mantener el icono antiguo aunque ya hubiera uno publicado;
+ * por eso va a la red primero y la caché solo cubre la falta de conexión.
+ */
+async function manifestRedPrimero(request) {
+  try {
+    const response = await fetch(request);
+    guardar(request, response);
+    return response;
+  } catch {
+    return (await caches.match(request)) || sinConexion();
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  if (url.pathname.endsWith('.webmanifest')) {
+    event.respondWith(manifestRedPrimero(event.request));
+    return;
+  }
   if (esDocumento(event.request, url)) {
     event.respondWith(redPrimero(event.request));
     return;

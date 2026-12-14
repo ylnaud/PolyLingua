@@ -74,6 +74,9 @@ export default defineConfig({
     '/niveles': '/es/de/',
   },
   prefetch: {
+    // Solo al tocar/enfocar intención real: prefetchAll en hover descargaba
+    // páginas de práctica muy pesadas que el usuario quizá nunca abría.
     prefetchAll: true,
+    defaultStrategy: 'tap',
   },
 });

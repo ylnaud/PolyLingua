@@ -8,14 +8,15 @@ interface Props {
 
 const { userLang = ACTIVE_USER_LANGUAGES[0].id } = Astro.props;
 const t = getDictionary(userLang as never).cookies;
+const certifiedCmpActive = import.meta.env.PUBLIC_ADSENSE_CMP_READY === 'true';
 ---
 
-<div class="cookie-notice" data-cookie-notice hidden role="status" aria-live="polite">
+{!certifiedCmpActive && <div class="cookie-notice" data-cookie-notice hidden role="status" aria-live="polite">
   <p>
     <Fragment set:html={t.texto.replace('{enlace}', `<a href="/privacidad/">${t.enlace}</a>`)} />
   </p>
   <button type="button" class="btn btn-primary" data-cookie-dismiss>{t.entendido}</button>
-</div>
+</div>}
 
 <style>
   .cookie-notice {

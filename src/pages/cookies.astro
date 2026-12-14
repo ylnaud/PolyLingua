@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const updated = 'diciembre de 2026';
+---
+
+<BaseLayout
+  title="Política de cookies"
+  description="Qué almacenamiento usa PolyLingua hoy, qué cookies publicitarias podrá usar Google AdSense y cómo gestionar tu consentimiento."
+  path="/cookies"
+>
+  <section class="container legal-head">
+    <span class="eyebrow">Legal</span><h1>Política de cookies</h1><p class="updated">
+      Última actualización: {updated}
+    </p>
+  </section>
+  <article class="container legal">
+    <h2>Hoy: sin cookies publicitarias</h2>
+    <p>
+      PolyLingua guarda tu progreso, tema, racha y preferencias en el almacenamiento local de tu
+      navegador. Es almacenamiento necesario para que la app recuerde tu avance y no se envía a
+      PolyLingua. Hoy no se cargan anuncios ni cookies publicitarias.
+    </p>
+    <h2>Cuando se active Google AdSense</h2>
+    <p>
+      La versión gratuita podrá mostrar anuncios de Google AdSense. Google y sus socios pueden usar
+      cookies o tecnologías similares para mostrar anuncios, evitar repeticiones, medir resultados
+      y, solo con tu consentimiento cuando sea necesario, personalizarlos.
+    </p>
+    <p>
+      Antes de activar anuncios para visitantes del EEE, Reino Unido y Suiza se publicará el mensaje
+      de privacidad de Google o una plataforma de gestión del consentimiento certificada por Google.
+      Desde ese mensaje podrás aceptar, rechazar o configurar las finalidades. No se considerará
+      consentimiento seguir navegando.
+    </p>
+    <h2>Cómo cambiar tu elección</h2>
+    <p>
+      Cuando la publicidad esté activa, el enlace o icono de configuración de privacidad del propio
+      mensaje de Google permitirá revisar tu elección. También puedes borrar cookies y datos del
+      sitio desde los ajustes de tu navegador; hacerlo reiniciará además tu progreso guardado
+      localmente.
+    </p>
+    <h2>Premium</h2>
+    <p>
+      PolyLingua Premium está diseñado para no mostrar anuncios cuando las cuentas y la suscripción
+      estén activas. Hoy Premium está en modo prueba y no cobra dinero real.
+    </p>
+    <p>Consulta también la <a href="/privacidad/">Política de privacidad</a>.</p>
+  </article>
+</BaseLayout>
+<style>
+  .legal-head {
+    padding-block: 3rem 1.5rem;
+    max-width: 720px;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin: 0.6rem 0 0.5rem;
+  }
+  .updated {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .legal {
+    max-width: 720px;
+    padding-block: 0 4rem;
+  }
+  .legal h2 {
+    font-size: 1.2rem;
+    margin: 2rem 0 0.75rem;
+  }
+  .legal p {
+    color: var(--text-muted);
+    margin: 0 0 1rem;
+  }
+  .legal a {
+    color: var(--accent-text);
+  }
+</style>

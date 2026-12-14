@@ -12,28 +12,29 @@ const RAIZ = join(import.meta.dirname, '..');
  * invariantes que la skill `polylingua-deploy` documenta como no
  * negociables no tenían ningún candado:
  *
- * `wrangler.jsonc` "tiene exactamente cuatro cosas", y sobre todo **no
- * lleva `main`** — sin eso, Cloudflare sirve `dist/` como assets estáticos
- * sin ejecutar código; con un `main`, el modelo de despliegue entero
- * cambia (Worker con runtime, consumo de cuota de invocaciones) sin que
- * nada lo anuncie. Y `public/_headers` es "la config de seguridad activa"
+ * `wrangler.jsonc` tiene un Worker mínimo para Premium/ads.txt, pero
+ * `run_worker_first` limita el código a esas rutas: las páginas siguen
+ * sirviéndose como assets estáticos sin consumir invocaciones. Y `public/_headers` es "la config de seguridad activa"
  * (CSP, HSTS, etc.) — se podía vaciar o borrar sin que ningún test avisara.
  */
 describe('wrangler.jsonc — exactamente lo que documenta polylingua-deploy', () => {
   const wrangler = JSON.parse(readFileSync(join(RAIZ, 'wrangler.jsonc'), 'utf-8'));
 
   it('tiene exactamente estas cuatro claves de primer nivel', () => {
-    expect(Object.keys(wrangler).sort()).toEqual(['assets', 'compatibility_date', 'name'].sort());
+    expect(Object.keys(wrangler).sort()).toEqual(['assets', 'compatibility_date', 'main', 'name'].sort());
   });
 
-  it('NO lleva "main": Cloudflare sirve dist/ como assets, sin ejecutar código', () => {
-    expect(Object.prototype.hasOwnProperty.call(wrangler, 'main')).toBe(false);
+  it('lleva el Worker mínimo de Premium/ads.txt, no el de redirección', () => {
+    expect(wrangler.main).toBe('./worker/index.ts');
   });
 
   it('assets apunta a dist/ y muestra la página 404 real', () => {
     expect(wrangler.assets.directory).toBe('./dist');
     expect(wrangler.assets.not_found_handling).toBe('404-page');
     expect(wrangler.assets.html_handling).toBe('auto-trailing-slash');
+    expect(wrangler.assets.binding).toBe('ASSETS');
+    // Solo API y ads.txt invocan código; las páginas siguen estáticas.
+    expect(wrangler.assets.run_worker_first).toEqual(['/api', '/api/*', '/ads.txt']);
   });
 
   it('name y compatibility_date están presentes y no vacíos', () => {

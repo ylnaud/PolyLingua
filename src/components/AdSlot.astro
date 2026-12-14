@@ -1,62 +1,49 @@
 ---
-// Contenedor con altura reservada para un futuro bloque de Google AdSense.
-// El punto es evitar CLS (Cumulative Layout Shift): el espacio ya existe en
-// el layout antes de que AdSense inyecte nada, así que cuando el script real
-// se agregue (con un pub-id aprobado) el anuncio no empuja el contenido.
-// Por ahora no carga ningún script de terceros — eso queda para cuando
-// exista una cuenta de AdSense real que aprobar.
-//
-// NADIE LO MONTA HOY, A PROPÓSITO. Estuvo dos veces por lección en las 484
-// lecciones: 968 rectángulos grises de 280px con la etiqueta PUBLICIDAD y nada
-// dentro, partiendo el flujo entre la teoría y los ejercicios. Reservar
-// espacio tiene sentido cuando hay un anuncio que reservar; sin él, la página
-// prometía publicidad, ocupaba el sitio y no entregaba nada.
-//
-// El componente se conserva porque la decisión anti-CLS sigue siendo la
-// correcta: el día que haya un pub-id aprobado, se vuelve a montar en
-// LessonLayout y se pega el <ins class="adsbygoogle"> donde marca el
-// comentario de abajo. Junto con esto se borró public/ads.txt, que publicaba
-// un ID de ejemplo (pub-0000000000000000); habrá que crearlo de nuevo con el
-// ID real.
+// AdSense híbrido: sin publisher ID real, slot y CMP certificado confirmado
+// no se renderiza absolutamente nada (ni hueco gris ni script de terceros).
+// Cuando se active, hay como máximo un anuncio en portada y uno al final de
+// cada lección, después de practicar: nunca entre teoría y ejercicios.
+import { adSenseConfig, type AdPlacement } from '../lib/adsense';
 import { getDictionary } from '../i18n';
 import { ACTIVE_USER_LANGUAGES } from '../data/userLanguages';
 
-interface Props {
-  slotId: string;
-  userLang?: string;
-}
-
-const { slotId, userLang } = Astro.props;
+interface Props { placement: AdPlacement; userLang?: string; }
+const { placement, userLang } = Astro.props;
+const config = adSenseConfig(import.meta.env, placement);
 const t = getDictionary((userLang ?? ACTIVE_USER_LANGUAGES[0].id) as never).practice;
 ---
 
-<div class="ad-slot" data-ad-slot={slotId}>
-  <span class="ad-slot-label">{t.publicidad}</span>
-  <!-- Cuando haya un pub-id real de AdSense, el <ins class="adsbygoogle">
-       correspondiente a este slotId va acá adentro, sin tocar el contenedor
-       ni su min-height (así se preserva la reserva de espacio anti-CLS). -->
-</div>
+{config.enabled && (
+  <aside class="ad-slot" data-adsense-placement={placement} aria-label={t.publicidad}>
+    <span class="ad-slot-label">{t.publicidad}</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={config.clientId} data-ad-slot={config.slotId} data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </aside>
+)}
 
-<style>
-  .ad-slot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 280px;
-    margin: 1.75rem 0;
-    border-radius: var(--radius, 12px);
-    background: #f3f4f6;
-  }
-
-  :root:not([data-theme='light']) .ad-slot {
-    background: color-mix(in srgb, var(--bg-elevated) 100%, transparent);
-  }
-
-  .ad-slot-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-</style>
+{config.enabled && (
+  <script is:inline define:vars={{ clientId: config.clientId }}>
+    (() => {
+      const slot = document.currentScript?.previousElementSibling;
+      if (!slot || slot.dataset.adsenseInitialized) return;
+      slot.dataset.adsenseInitialized = 'true';
+      const load = () => {
+        if (!document.querySelector('script[data-polylingua-adsense]')) {
+          const script = document.createElement('script');
+          script.async = true;
+          script.crossOrigin = 'anonymous';
+          script.dataset.polylinguaAdsense = 'true';
+          script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
+          document.head.append(script);
+        }
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adsbygoogle.push({});
+      };
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); load(); }
+        }, { rootMargin: '600px 0px' });
+        observer.observe(slot);
+      } else load();
+    })();
+  </script>
+)}

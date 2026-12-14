@@ -41,14 +41,14 @@ function siloOf(url: string): string {
 }
 
 describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
-  it('el build genera exactamente 1043 páginas HTML', () => {
+  it('el build genera exactamente 1045 páginas HTML', () => {
     // 1042 rutas de Astro + 404.html, que Astro genera aparte y no cuenta en
     // su propio «page(s) built» (es un archivo de error, no una ruta).
-    expect(countHtmlFiles(DIST)).toBe(1043);
+    expect(countHtmlFiles(DIST)).toBe(1045);
   });
 
-  it('el sitemap tiene exactamente 543 URLs (/buscar/ es noindex)', () => {
-    expect(sitemapUrls()).toHaveLength(543);
+  it('el sitemap tiene exactamente 545 URLs (/buscar/ es noindex)', () => {
+    expect(sitemapUrls()).toHaveLength(545);
   });
 
   it('el sitemap por silo: es 436, en 92', () => {

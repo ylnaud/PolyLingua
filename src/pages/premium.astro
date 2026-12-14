@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteURL = Astro.site!.origin;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'PolyLingua Premium',
+  url: `${siteURL}/premium/`,
+  inLanguage: 'es',
+  description:
+    'Plan gratuito y PolyLingua Premium en preparación, con suscripción mensual o anual para apoyar el proyecto y desbloquear funciones extra.',
+};
+---
+
+<BaseLayout
+  title="PolyLingua Premium: planes gratuito y Premium"
+  description="PolyLingua Premium llegará pronto: compara el plan gratuito con el Premium de 4,99 € al mes y descubre qué funciones extra están en preparación."
+  path="/premium"
+  structuredData={structuredData}
+>
+  <section class="container premium-head">
+    <span class="eyebrow">Suscripción en preparación</span>
+    <h1>PolyLingua Premium</h1>
+    <p>
+      El curso base seguirá siendo gratuito. Premium servirá para apoyar el proyecto y desbloquear
+      funciones extra cuando estén listas. Todavía estamos probando los pagos, así que hoy no se
+      cobra nada.
+    </p>
+    <p class="checkout-message" data-checkout-message hidden></p>
+  </section>
+
+  <section class="container plans" aria-label="Planes de PolyLingua">
+    <article class="card plan">
+      <h2>Gratuito</h2>
+      <p class="price">0 €</p>
+      <p class="plan-note">Para aprender a tu ritmo, sin registro.</p>
+      <ul>
+        <li>Lecciones de A1 a C2 en cinco idiomas</li>
+        <li>Ejercicios interactivos y exámenes de nivel</li>
+        <li>Repaso de errores y progreso guardado en tu navegador</li>
+        <li>Sin tarjeta y sin cuenta</li>
+        <li>Con publicidad limitada cuando AdSense esté aprobado</li>
+      </ul>
+      <a class="btn btn-ghost" href="/es/">Empezar gratis</a>
+    </article>
+
+    <article class="card plan plan-premium">
+      <span class="badge">Próximamente</span>
+      <h2>Premium</h2>
+      <p class="price">4,99 € <span>/ mes</span></p>
+      <p class="plan-note">O 39,99 € al año, equivalente a 3,33 € al mes.</p>
+      <ul>
+        <li>Todo lo del plan gratuito</li>
+        <li>Repaso reforzado de los errores que más repites</li>
+        <li>Práctica con canciones y textos propios</li>
+        <li>Progreso sincronizado cuando existan cuentas de usuario</li>
+        <li>Sin anuncios de AdSense</li>
+      </ul>
+      <div class="plan-actions">
+        <button class="btn btn-primary" type="button" data-checkout-plan="monthly" disabled>
+          Próximamente · mensual
+        </button>
+        <button class="btn btn-ghost" type="button" data-checkout-plan="annual" disabled>
+          Próximamente · anual
+        </button>
+      </div>
+      <p class="status" data-premium-status aria-live="polite">
+        Estamos preparando el pago seguro con Stripe en modo prueba.
+      </p>
+    </article>
+  </section>
+
+  <section class="container premium-faq">
+    <h2>Antes de cobrar, lo dejaremos claro</h2>
+    <p>
+      Cuando Premium se active, el pago se hará en la página segura de Stripe y podrás cancelar la
+      suscripción. PolyLingua nunca recibirá ni guardará los datos de tu tarjeta. Las funciones que
+      dependan de cuentas de usuario solo se anunciarán como disponibles cuando realmente lo estén.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .premium-head {
+    max-width: 760px;
+    padding-block: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 0.6rem 0 0.75rem;
+  }
+
+  .premium-head p {
+    color: var(--text-muted);
+    margin: 0 auto;
+    max-width: 62ch;
+  }
+
+  .checkout-message {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    color: var(--text);
+  }
+
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 920px;
+    padding-block: 1rem 2rem;
+  }
+
+  .plan {
+    position: relative;
+    padding: 1.75rem;
+  }
+
+  .plan-premium {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  }
+
+  .badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent-text);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .plan h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  .price {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  .price span {
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+
+  .plan-note {
+    color: var(--text-muted);
+    margin: 0.35rem 0 1.25rem;
+  }
+
+  .plan ul {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0 0 1.5rem;
+    padding-left: 1.2rem;
+    color: var(--text-muted);
+  }
+
+  .plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .plan-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  .status {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 1rem 0 0;
+  }
+
+  .premium-faq {
+    max-width: 760px;
+    padding-block: 1rem 4rem;
+  }
+
+  .premium-faq p {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .plans {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  type PremiumStatus = {
+    configured?: boolean;
+    mode?: string;
+    plans?: { monthly?: boolean; annual?: boolean };
+  };
+
+  function initPremium() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-checkout-plan]');
+    const status = document.querySelector<HTMLElement>('[data-premium-status]');
+    const message = document.querySelector<HTMLElement>('[data-checkout-message]');
+    if (buttons.length === 0 || !status) return;
+
+    const checkout = new URLSearchParams(location.search).get('checkout');
+    if (message && checkout === 'success') {
+      message.hidden = false;
+      message.textContent =
+        'Stripe ha registrado la prueba sin cargo real. Todavía no desbloquea Premium: faltan las cuentas de usuario.';
+    } else if (message && checkout === 'cancelled') {
+      message.hidden = false;
+      message.textContent = 'Has cancelado el proceso. No se ha hecho ningún cargo.';
+    }
+
+    fetch('/api/premium/status', { headers: { accept: 'application/json' } })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error('status'))))
+      .then((data: PremiumStatus) => {
+        let anyEnabled = false;
+        buttons.forEach((button) => {
+          const plan = button.dataset.checkoutPlan as 'monthly' | 'annual';
+          const enabled = Boolean(data.plans?.[plan]);
+          button.disabled = !enabled;
+          button.textContent = enabled
+            ? plan === 'monthly'
+              ? 'Probar pago mensual · sin cargo real'
+              : 'Probar pago anual · sin cargo real'
+            : plan === 'monthly'
+              ? 'Próximamente · mensual'
+              : 'Próximamente · anual';
+          anyEnabled ||= enabled;
+        });
+        status.textContent = anyEnabled
+          ? 'Stripe está en modo prueba: usa una tarjeta de prueba. No se cobra dinero real ni se desbloquea Premium todavía.'
+          : 'Estamos preparando el pago seguro con Stripe en modo prueba.';
+      })
+      .catch(() => {
+        status.textContent = 'Premium llegará pronto. Hoy no se cobra nada.';
+      });
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        status.textContent = 'Abriendo el pago seguro de Stripe…';
+        try {
+          const response = await fetch('/api/premium/checkout', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', accept: 'application/json' },
+            body: JSON.stringify({ plan: button.dataset.checkoutPlan }),
+          });
+          const data = (await response.json()) as { url?: string };
+          if (!response.ok || !data.url) throw new Error('checkout');
+          location.assign(data.url);
+        } catch {
+          button.disabled = false;
+          status.textContent = 'Todavía no se puede abrir el pago. Inténtalo más tarde.';
+        }
+      });
+    });
+  }
+
+  initPremium();
+  document.addEventListener('astro:page-load', initPremium);
+</script>

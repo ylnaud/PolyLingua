@@ -153,7 +153,15 @@ function splitSentence(sentence: string): { before: string; after: string } {
           1 / {items.length}
         </span>
       </div>
-      <div class="progress-bar" data-progress-bar>
+      <div
+        class="progress-bar"
+        data-progress-bar
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        aria-label={t.tituloSeccion}
+      >
         <div class="progress-bar-fill" data-progress-bar-fill />
       </div>
 
@@ -482,7 +490,8 @@ function splitSentence(sentence: string): { before: string; after: string } {
 
   legend {
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.12rem;
+    line-height: 1.45;
     padding: 0;
     margin-bottom: 1rem;
   }
@@ -553,12 +562,15 @@ function splitSentence(sentence: string): { before: string; after: string } {
   .match-item,
   .word-chip {
     text-align: left;
-    padding: 0.75rem 1rem;
+    min-height: 52px;
+    padding: 0.8rem 1rem;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--bg-elevated);
     color: var(--text);
-    font-size: 0.98rem;
+    font-size: 1.02rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
     cursor: pointer;
     font-family: inherit;
     transition:
@@ -583,14 +595,29 @@ function splitSentence(sentence: string): { before: string; after: string } {
 
   .option.correct,
   .match-item.correct {
-    border-color: #2f9e6e;
-    background: rgba(47, 158, 110, 0.15);
+    border: 2px solid var(--success);
+    background: color-mix(in srgb, var(--success) 16%, var(--bg-elevated));
   }
 
   .option.incorrect,
   .match-item.incorrect {
-    border-color: var(--de-red);
-    background: rgba(216, 0, 39, 0.12);
+    border: 2px solid var(--error);
+    background: color-mix(in srgb, var(--error) 14%, var(--bg-elevated));
+  }
+
+  /* Éxito/error nunca solo por color: símbolo + el texto de feedback. */
+  .option.correct::after,
+  .match-item.correct::after {
+    content: ' ✓';
+    font-weight: 800;
+    color: var(--success);
+  }
+
+  .option.incorrect::after,
+  .match-item.incorrect::after {
+    content: ' ✕';
+    font-weight: 800;
+    color: var(--error);
   }
 
   .option:disabled,
@@ -673,7 +700,8 @@ function splitSentence(sentence: string): { before: string; after: string } {
   }
 
   .prompt-sentence {
-    font-size: 1.05rem;
+    font-size: 1.12rem;
+    line-height: 1.55;
     margin: 0 0 0.4rem;
   }
 
@@ -698,6 +726,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
 
   .answer-input {
     flex: 1 1 200px;
+    min-height: 52px;
     padding: 0.65rem 0.9rem;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -713,12 +742,12 @@ function splitSentence(sentence: string): { before: string; after: string } {
 
   .answer-input.correct,
   .order-assembled.correct {
-    border-color: #2f9e6e;
+    border: 2px solid var(--success);
   }
 
   .answer-input.incorrect,
   .order-assembled.incorrect {
-    border-color: var(--de-red);
+    border: 2px solid var(--error);
   }
 
   .hint {
@@ -786,8 +815,17 @@ function splitSentence(sentence: string): { before: string; after: string } {
 
   .feedback {
     min-height: 1.4rem;
-    font-weight: 700;
+    font-weight: 800;
+    font-size: 1.05rem;
     margin: 0.85rem 0 0;
+  }
+
+  .feedback.is-correct {
+    color: var(--success);
+  }
+
+  .feedback.is-incorrect {
+    color: var(--error);
   }
 
   .explanation {
@@ -831,9 +869,73 @@ function splitSentence(sentence: string): { before: string; after: string } {
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
+    .practice {
+      margin-block: 1.25rem;
+      padding: 1rem;
+    }
+
+    .practice-head {
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-bar {
+      height: 8px;
+      margin-bottom: 1rem;
+    }
+
+    /* El número es atajo de teclado: en móvil solo roba ancho a la respuesta. */
+    .option[data-option-key]::before {
+      content: none;
+    }
+
+    /* Emparejar en dos columnas también en móvil: apilarlas obligaba a
+       recorrer toda la izquierda para llegar a la derecha. */
     .match-board {
-      grid-template-columns: minmax(0, 1fr);
+      gap: 0.6rem;
+    }
+
+    .match-col {
+      gap: 0.5rem;
+    }
+
+    .match-item {
+      padding: 0.7rem 0.65rem;
+      font-size: 0.98rem;
+    }
+
+    .speak-btn.match-speak {
+      min-width: 44px;
+    }
+
+    .answer-row {
+      flex-direction: column;
+    }
+
+    .answer-input {
+      flex-basis: auto;
+      width: 100%;
+    }
+
+    /* Acción principal grande y a todo ancho: alcanzable con el pulgar. */
+    .practice .check,
+    .practice .next,
+    .practice .shadow-confirm {
+      width: 100%;
+      min-height: 54px;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .word-chip {
+      min-height: 48px;
+      padding-inline: 0.9rem;
+    }
+
+    .hint summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
     }
   }
 </style>
@@ -843,11 +945,7 @@ function splitSentence(sentence: string): { before: string; after: string } {
   import { shuffle } from '../lib/shuffle';
   import { read } from '../lib/storage';
   import { buildItemFieldset } from '../lib/practiceItemMarkup';
-  import {
-    initialRetryState,
-    nextRetryState,
-    type SessionRetryState,
-  } from '../lib/sessionRetry';
+  import { initialRetryState, nextRetryState, type SessionRetryState } from '../lib/sessionRetry';
 
   function isShadowingEnabled(): boolean {
     return read('polylingua-shadowing-mode') === 'true';
@@ -1011,7 +1109,9 @@ function splitSentence(sentence: string): { before: string; after: string } {
       // a "3 / 11" sin esperar a que el usuario avance.
       function refreshProgress() {
         if (progressEl) progressEl.textContent = `${current + 1} / ${items.length}`;
-        if (progressBarFill) progressBarFill.style.width = `${(current / items.length) * 100}%`;
+        const pctDone = items.length ? Math.round((current / items.length) * 100) : 0;
+        if (progressBarFill) progressBarFill.style.width = `${pctDone}%`;
+        progressBar?.setAttribute('aria-valuenow', String(pctDone));
       }
 
       function showItem(index: number) {
@@ -1084,7 +1184,11 @@ function splitSentence(sentence: string): { before: string; after: string } {
         if (kind === 'order') shuffleChildren(item.querySelector('[data-order-bank]'));
 
         function reveal(correct: boolean, userAnswer = '', correctAnswer = '') {
-          if (feedback) feedback.textContent = correct ? txtCorrecto : txtIncorrecto;
+          if (feedback) {
+            feedback.textContent = correct ? txtCorrecto : txtIncorrecto;
+            feedback.classList.toggle('is-correct', correct);
+            feedback.classList.toggle('is-incorrect', !correct);
+          }
           if (correct) playCorrect();
           else playIncorrect();
           updateStreak(correct);

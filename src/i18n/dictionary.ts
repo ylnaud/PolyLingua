@@ -605,7 +605,7 @@ export const es: Dictionary = {
       generadorFrases: 'Generador de frases',
       misErrores: 'Mis errores',
       gramatica: 'Gramática',
-      copiaSeguridad: 'Copia de seguridad',
+      copiaSeguridad: 'Guardar tu avance',
       recursos: 'Recursos',
       diario: 'Diario',
       blog: 'Blog',
@@ -1052,8 +1052,8 @@ export const es: Dictionary = {
       textos: 'No pierdas tu racha de {n} días — practica algo hoy.',
     },
     copia: {
-      texto: 'Tu progreso vive solo en este navegador — hacé una copia antes de perderlo.',
-      cta: 'Hacer copia',
+      texto: 'Guarda tu avance para no perderlo si cambias de móvil.',
+      cta: 'Guardar mi avance',
     },
     refuerzo: {
       pausado:
@@ -1161,7 +1161,7 @@ export const en: Dictionary = {
       generadorFrases: 'Sentence builder',
       misErrores: 'My mistakes',
       gramatica: 'Grammar',
-      copiaSeguridad: 'Backup',
+      copiaSeguridad: 'Save your progress',
       recursos: 'Resources',
       diario: 'Journal',
       blog: 'Blog',
@@ -1762,8 +1762,8 @@ export const en: Dictionary = {
       textos: 'Do not lose your {n}-day streak — practise something today.',
     },
     copia: {
-      texto: 'Your progress lives in this browser only — back it up before you lose it.',
-      cta: 'Back up',
+      texto: 'Save your progress so you do not lose it if you change phones.',
+      cta: 'Save my progress',
     },
     refuerzo: {
       pausado:

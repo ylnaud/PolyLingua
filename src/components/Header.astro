@@ -112,7 +112,18 @@ const siloHref = `/${userLang}`;
     width: 34px;
     height: 34px;
     border-radius: 9px;
-    background: linear-gradient(135deg, #2f8fce 0%, var(--de-red) 55%, var(--accent) 100%);
+    background: linear-gradient(
+      145deg,
+      #55b6e8 0%,
+      #2f8fce 34%,
+      var(--de-red) 68%,
+      var(--accent) 100%
+    );
+    box-shadow:
+      0 3px 0 rgba(0, 0, 0, 0.34),
+      0 8px 18px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.22);
     font-size: 1.1rem;
   }
 
@@ -125,12 +136,28 @@ const siloHref = `/${userLang}`;
   }
 
   nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
     text-decoration: none;
     color: var(--text-muted);
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      color 0.15s ease;
   }
 
   nav a:hover {
     color: var(--text);
+    border-color: var(--glass-border);
+    background: linear-gradient(180deg, var(--surface-raised-top), var(--surface-bottom));
+    box-shadow:
+      0 3px 0 var(--edge-shadow),
+      inset 0 1px 0 var(--edge-highlight);
   }
 
   .actions {
@@ -182,7 +209,9 @@ const siloHref = `/${userLang}`;
     background: var(--glass-bg);
     backdrop-filter: blur(var(--glass-blur)) saturate(160%);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
-    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    box-shadow:
+      0 3px 0 var(--edge-shadow),
+      inset 0 1px 0 var(--glass-highlight);
     cursor: pointer;
     font-size: 1.1rem;
     line-height: 1;

@@ -209,7 +209,7 @@ const restPath = `/${level}/${path.split('/').pop()}`;
     }
 
     <div data-premium-gated hidden={premiumLesson}>
-    <div class="content content-clamped" data-lesson-content>
+    <div class="content content-clamped" id="lesson-explanation" data-lesson-content>
       <slot />
     </div>
     <button
@@ -217,10 +217,11 @@ const restPath = `/${level}/${path.split('/').pop()}`;
       type="button"
       data-content-toggle
       aria-expanded="false"
+      aria-controls="lesson-explanation"
     >
       {userLang === 'en' ? 'Read full explanation' : userLang === 'de' ? 'Vollständige Erklärung lesen' : 'Ver explicación completa'}
     </button>
-    <script is:inline define:vars={{ userLang }}>
+    <script is:inline data-astro-rerun define:vars={{ userLang }}>
       (() => {
         const btn = document.querySelector('[data-content-toggle]');
         const content = document.querySelector('[data-lesson-content]');
@@ -310,7 +311,7 @@ const restPath = `/${level}/${path.split('/').pop()}`;
 
     {
       premiumLesson && (
-        <script is:inline define:vars={{ betaKey: BETA_PREVIEW_KEY }}>
+        <script is:inline data-astro-rerun define:vars={{ betaKey: BETA_PREVIEW_KEY }}>
           (() => {
             const gated = document.querySelector('[data-premium-gated]');
             const lock = document.querySelector('[data-premium-lock]');

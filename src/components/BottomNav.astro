@@ -7,6 +7,7 @@ import { ACTIVE_USER_LANGUAGES } from '../data/userLanguages';
 import { getDictionary } from '../i18n';
 import { parseSiloPath } from '../lib/siloPath';
 import { SPANISH_GLOSS_USER_LANG } from '../lib/courses';
+import { isPageHome, pageHomeHref } from '../lib/pageHome';
 
 const path = Astro.url.pathname;
 
@@ -29,9 +30,17 @@ const siloHref = `/${userLang}`;
 // enlazarlos desde otro silo sería mandar al usuario a un 404.
 const hasSpanishGlossTools = userLang === SPANISH_GLOSS_USER_LANG;
 
+const homeHref = pageHomeHref(userLang);
 const tabs = [
-  { href: '/', icon: '🏠', label: t.bottomNav.tabs.inicio },
-  { href: `${siloHref}/`, icon: '📚', label: t.bottomNav.tabs.idiomas },
+  { href: homeHref, icon: '🏠', label: t.bottomNav.tabs.inicio, exact: true },
+  {
+    href: `${siloHref}/`,
+    icon: '📚',
+    label: t.bottomNav.tabs.idiomas,
+    // En EN/DE la portada y el catálogo comparten ruta: «Idiomas» se marca
+    // dentro de cursos/herramientas, no también en la propia portada.
+    activeWhen: () => path.startsWith(`${siloHref}/`) && !isPageHome(path, userLang),
+  },
   { href: `${siloHref}/repasar/`, icon: '🔁', label: t.bottomNav.tabs.repasar, reload: true },
   {
     href: userLang === 'de' ? '/de/logros/' : '/logros/',
@@ -46,8 +55,16 @@ const tabs = [
     tabs.map((tab) => (
       <a
         href={tab.href}
-        class={isActive(tab.href) ? 'nav-item active' : 'nav-item'}
-        aria-current={isActive(tab.href) ? 'page' : undefined}
+        class={
+          (tab.activeWhen ? tab.activeWhen() : tab.exact ? path === tab.href : isActive(tab.href))
+            ? 'nav-item active'
+            : 'nav-item'
+        }
+        aria-current={
+          (tab.activeWhen ? tab.activeWhen() : tab.exact ? path === tab.href : isActive(tab.href))
+            ? 'page'
+            : undefined
+        }
         data-astro-reload={tab.reload ? true : undefined}
       >
         <span class="ico" aria-hidden="true">
@@ -77,7 +94,7 @@ const tabs = [
     <div class="sheet-group">
       <p class="sheet-group-label">{t.bottomNav.groups.practicar}</p>
       <div class="sheet-group-links">
-        <a href="/buscar/" class="sheet-link"
+        <a href="/buscar/" hreflang={userLang === 'es' ? undefined : 'es'} class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🔎</span>{
             t.bottomNav.links.buscarLecciones
           }</a
@@ -168,7 +185,7 @@ const tabs = [
           class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">✍️</span>{t.bottomNav.links.diario}</a
         >
-        <a href="/blog/" class="sheet-link"
+        <a href="/blog/" hreflang={userLang === 'es' ? undefined : 'es'} class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">📰</span>{t.bottomNav.links.blog}</a
         >
       </div>
@@ -180,7 +197,7 @@ const tabs = [
         <a href={userLang === 'de' ? '/de/premium/' : '/premium/'} class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">⭐</span>Premium</a
         >
-        <a href="/#faq" class="sheet-link"
+        <a href={userLang === 'es' ? '/#faq' : homeHref} class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">❓</span>{t.bottomNav.links.faq}</a
         >
       </div>

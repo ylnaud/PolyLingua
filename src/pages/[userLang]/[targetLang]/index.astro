@@ -277,7 +277,10 @@ const structuredData = {
         <blockquote class="tsa-insight">{tsaEntry.insight}</blockquote>
 
         <p class="tsa-stat">
-          <strong>{tsaEntry.stat.value}</strong> {tsaEntry.stat.label}
+          <strong>
+            {totalLessons} {t.lecciones}
+          </strong>{' '}
+          {tsaEntry.stat.label}
         </p>
 
         <p class="tsa-links">

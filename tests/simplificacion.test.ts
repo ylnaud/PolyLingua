@@ -59,5 +59,10 @@ describe('simplificación Fase 1 (menos caminos, mismo contenido)', () => {
     expect(readme).toContain('400 lecciones');
     expect(readme).not.toContain('484 lecciones** en 5 cursos con la interfaz en español');
     expect(readme).toContain('484 en total');
+    // La página de idioma no puede decir 81 si el curso tiene 91.
+    const aleman = read('dist/es/de/index.html');
+    expect(aleman).toContain('91 lecciones');
+    expect(aleman).not.toContain('81 lecciones');
+    expect(read('dist/acerca/index.html')).toContain('400 lecciones en cinco idiomas');
   });
 });

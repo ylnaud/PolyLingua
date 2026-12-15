@@ -7,6 +7,7 @@ import DailyGoal from './DailyGoal.astro';
 import LanguageSelector from './LanguageSelector.astro';
 import { ACTIVE_USER_LANGUAGES } from '../data/userLanguages';
 import { getDictionary } from '../i18n';
+import { pageHomeHref } from '../lib/pageHome';
 interface Props {
   userLang?: string;
 }
@@ -22,14 +23,14 @@ const siloHref = `/${userLang}`;
 
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="logo" aria-label={t.header.logoAria}>
+    <a href={pageHomeHref(userLang)} class="logo" aria-label={t.header.logoAria}>
       <span class="logo-mark" aria-hidden="true">🌐</span>
       <span class="logo-text">Frasuna</span>
     </a>
     <nav class="nav-desktop" aria-label={t.header.navAria}>
       <a href={`${siloHref}/`}>{t.header.nav.idiomas}</a>
-      <a href="/buscar/">{t.header.nav.buscar}</a>
-      <a href="/blog/">{t.header.nav.blog}</a>
+      <a href="/buscar/" hreflang={userLang === 'es' ? undefined : 'es'}>{t.header.nav.buscar}</a>
+      <a href="/blog/" hreflang={userLang === 'es' ? undefined : 'es'}>{t.header.nav.blog}</a>
     </nav>
     <div class="actions">
       <LanguageSelector />

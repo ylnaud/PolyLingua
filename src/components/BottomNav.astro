@@ -94,9 +94,6 @@ const tabs = [
         <a href={`${siloHref}/vocabulario/`} data-astro-reload class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">📖</span>{t.bottomNav.links.vocabulario}</a
         >
-        <a href={`${siloHref}/practica-libre/`} data-astro-reload class="sheet-link"
-          ><span class="sheet-icon" aria-hidden="true">🎲</span>{t.bottomNav.links.practicaLibre}</a
-        >
         <a href={`${siloHref}/ahorcado/`} data-astro-reload class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🔤</span>{t.bottomNav.links.ahorcado}</a
         >
@@ -121,13 +118,6 @@ const tabs = [
     <div class="sheet-group">
       <p class="sheet-group-label">{t.bottomNav.groups.tuProgreso}</p>
       <div class="sheet-group-links">
-        <a
-          href={navLang ? `${siloHref}/${navLang}/mis-errores/` : `${siloHref}/`}
-          data-sheet-errors
-          class="sheet-link"
-          hidden={!navLang}
-          ><span class="sheet-icon" aria-hidden="true">❌</span>{t.bottomNav.links.misErrores}</a
-        >
         <a
           href={navLang ? `${siloHref}/${navLang}/gramatica/` : `${siloHref}/`}
           data-sheet-grammar
@@ -379,19 +369,13 @@ const tabs = [
     }
 
     const { userLang, targetLang } = parseSiloPath(location.pathname);
-    const errLink = dialog.querySelector('[data-sheet-errors]') as HTMLAnchorElement | null;
     const gramLink = dialog.querySelector('[data-sheet-grammar]') as HTMLAnchorElement | null;
     if (userLang && targetLang) {
-      if (errLink) {
-        errLink.href = `/${userLang}/${targetLang}/mis-errores/`;
-        errLink.hidden = false;
-      }
       if (gramLink) {
         gramLink.href = `/${userLang}/${targetLang}/gramatica/`;
         gramLink.hidden = false;
       }
     } else {
-      if (errLink) errLink.hidden = true;
       if (gramLink) gramLink.hidden = true;
     }
   }

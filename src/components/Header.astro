@@ -7,9 +7,6 @@ import DailyGoal from './DailyGoal.astro';
 import LanguageSelector from './LanguageSelector.astro';
 import { ACTIVE_USER_LANGUAGES } from '../data/userLanguages';
 import { getDictionary } from '../i18n';
-import { parseSiloPath } from '../lib/siloPath';
-
-const headerLang = parseSiloPath(Astro.url.pathname).targetLang;
 interface Props {
   userLang?: string;
 }
@@ -56,25 +53,12 @@ const siloHref = `/${userLang}`;
           >
           <a
             class="tools-link"
-            href={`${siloHref}/practica-libre/`}
-            data-astro-reload
-            aria-label={t.header.tools.practicaLibreAria}>🎲 {t.header.tools.practicaLibre}</a
-          >
-          <a
-            class="tools-link"
             href={`${siloHref}/ahorcado/`}
             data-astro-reload
             aria-label={t.header.tools.ahorcadoAria}>🔤 {t.header.tools.ahorcado}</a
           >
           <a class="tools-link" href="/logros/" aria-label={t.header.tools.logrosAria}
             >🏆 {t.header.tools.logros}</a
-          >
-          <a
-            class="tools-link"
-            href={headerLang ? `${siloHref}/${headerLang}/mis-errores/` : `${siloHref}/`}
-            data-header-errors
-            hidden={!headerLang}
-            aria-label={t.header.tools.misErroresAria}>❌ {t.header.tools.misErrores}</a
           >
           <ShadowingToggle variant="sheet" userLang={userLang} />
           <InstallPrompt variant="sheet" userLang={userLang} />
@@ -291,22 +275,6 @@ const siloHref = `/${userLang}`;
 </style>
 
 <script>
-  import { parseSiloPath } from '../lib/siloPath';
-
-  function initHeaderLangLinks() {
-    const errLink = document.querySelector('[data-header-errors]') as HTMLAnchorElement | null;
-    if (!errLink) return;
-    const { userLang, targetLang } = parseSiloPath(location.pathname);
-    if (userLang && targetLang) {
-      errLink.href = `/${userLang}/${targetLang}/mis-errores/`;
-      errLink.hidden = false;
-    } else {
-      errLink.hidden = true;
-    }
-  }
-  initHeaderLangLinks();
-  document.addEventListener('astro:page-load', initHeaderLangLinks);
-
   function initToolsMenu() {
     const menu = document.querySelector('.tools-menu') as HTMLDetailsElement | null;
     if (!menu || menu.dataset.initialized) return;

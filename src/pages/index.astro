@@ -102,12 +102,13 @@ const structuredData = {
         <span class="eyebrow">🌐 5 idiomas · Gratis · MCER A1–C2</span>
         <h1>Aprende idiomas de verdad, sin morir de aburrimiento en la gramática.</h1>
         <p class="hero-lede">
-          Una frase cada vez, hasta que sea tuya. Frasuna convierte cada regla gramatical en un mini-juego: mnemotecnias, quizzes
-          interactivos y ejemplos reales, desde tu primera palabra hasta matices que solo dominan
-          los nativos. Alemán, inglés, francés, italiano y portugués, en un solo lugar.
+          Una frase cada vez, hasta que sea tuya. Frasuna convierte cada regla gramatical en un
+          mini-juego: mnemotecnias, quizzes interactivos y ejemplos reales, desde tu primera palabra
+          hasta matices que solo dominan los nativos. Alemán, inglés, francés, italiano y portugués,
+          en un solo lugar.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href={`${defaultUserLangHref}/`}>Elegir idioma →</a>
+          <a class="btn btn-primary" href="#idiomas">Elegir idioma →</a>
           <a class="btn btn-ghost" href="/es/de/">Empezar con alemán</a>
         </div>
         <p class="hero-note">Curso gratis · sin registro · funciona en cualquier dispositivo</p>
@@ -120,7 +121,7 @@ const structuredData = {
           </div>
           <div class="hero-stat">
             <span class="hero-stat-num" data-count-to={lessons.length}>{lessons.length}</span>
-            <span class="hero-stat-label">lecciones</span>
+            <span class="hero-stat-label">lecciones en español</span>
           </div>
           <div class="hero-stat">
             <span class="hero-stat-num" data-count-to={6}>6</span>
@@ -139,8 +140,6 @@ const structuredData = {
       </div>
     </div>
   </section>
-  <div class="container"><Gamification panel /></div>
-
   <section class="languages container" id="idiomas">
     <div class="section-head">
       <h2>Elige tu idioma</h2>
@@ -162,28 +161,18 @@ const structuredData = {
     </div>
   </section>
 
+  <div class="container" data-progress-only hidden><Gamification panel /></div>
+
   <div class="container"><AdSlot placement="home" /></div>
 
   <section class="canta container" aria-labelledby="canta-title">
-    <div class="card canta-card texture-noise">
-      <div>
-        <span class="eyebrow">🎵 Aprende alemán con canciones</span>
-        <h2 id="canta-title">Canta Alemán <span>by Frasuna</span></h2>
-        <p>
-          Pega la letra de una canción en alemán, entiende primero cada frase en español y después
-          practica rellenando huecos. Si fallas, el ejercicio vuelve hasta que lo aciertas dos veces
-          seguidas.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/es/de/">Empezar alemán gratis →</a>
-        </div>
-      </div>
-      <ol class="canta-steps">
-        <li><strong>1. Guía</strong><span>Frase en alemán y significado en español.</span></li>
-        <li><strong>2. Huecos</strong><span>Completa la palabra que falta en la letra.</span></li>
-        <li><strong>3. Repetición</strong><span>Lo que fallas vuelve hasta asentarlo.</span></li>
-      </ol>
-    </div>
+    <p class="canta-line">
+      <strong id="canta-title">🎵 ¿Aprendes alemán con canciones?</strong>
+      Canta Alemán es otra app, separada de Frasuna:
+      <a href="https://canta-aleman.thyronemiguelvegasantana-c6e.workers.dev/"
+        >probar Canta Alemán →</a
+      >
+    </p>
   </section>
 
   <section class="faq container" id="faq">
@@ -202,7 +191,12 @@ const structuredData = {
     </div>
   </section>
 
-  <section class="final-cta container" aria-labelledby="premium-home-title">
+  <section
+    class="final-cta container"
+    aria-labelledby="premium-home-title"
+    data-progress-only
+    hidden
+  >
     <div class="card final-cta-card texture-noise">
       <span class="eyebrow">⭐ Frasuna Premium</span>
       <h2 id="premium-home-title">El curso es gratis. Premium llegará como extra.</h2>
@@ -362,65 +356,26 @@ const structuredData = {
   }
 
   .canta {
-    padding-block: 1rem 3rem;
+    padding-block: 1rem 2rem;
   }
 
-  .canta-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 2rem;
-    align-items: center;
-    padding: 2rem;
-    background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--accent) 12%, transparent),
-      transparent 65%
-    );
+  .canta-line {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    text-align: center;
   }
 
-  .canta-card h2 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-  }
-
-  .canta-card h2 span {
-    color: var(--accent-text);
-    font-size: 0.62em;
+  .canta-line a {
+    font-weight: 700;
     white-space: nowrap;
   }
 
-  .canta-card p {
-    color: var(--text-muted);
-    max-width: 55ch;
-  }
-
-  .canta-steps {
-    display: grid;
-    gap: 0.85rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .canta-steps li {
-    display: grid;
-    gap: 0.15rem;
-    padding: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--bg-elevated);
-    box-shadow: var(--shadow-card);
-  }
-
-  .canta-steps span {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-  }
-
-  @media (max-width: 800px) {
-    .canta-card {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  [data-progress-only][hidden] {
+    display: none;
   }
 
   .faq {
@@ -567,4 +522,20 @@ const structuredData = {
 
   initHeroStats();
   document.addEventListener('astro:page-load', initHeroStats);
+
+  // Usuario nuevo: primero elegir idioma y hacer una lección. Misión/XP y
+  // Premium aparecen cuando ya hay progreso guardado en este navegador.
+  function initProgressOnly() {
+    let hasProgress = false;
+    try {
+      hasProgress =
+        Object.keys(localStorage).some((k) => k.startsWith('polylingua-lesson-done-')) ||
+        Number(JSON.parse(localStorage.getItem('polylingua-gamification') ?? '{}').xp ?? 0) > 0;
+    } catch {}
+    document.querySelectorAll<HTMLElement>('[data-progress-only]').forEach((el) => {
+      el.hidden = !hasProgress;
+    });
+  }
+  initProgressOnly();
+  document.addEventListener('astro:page-load', initProgressOnly);
 </script>

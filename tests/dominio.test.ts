@@ -116,8 +116,6 @@ describe('la lista de archivos con la URL escrita a mano', () => {
     // La fuente de verdad. Es LA línea que se cambia el día de la mudanza.
     'src/data/site.ts',
     // Ficheros estáticos servidos tal cual: no pueden importar nada.
-    'public/llms.txt',
-    'public/robots.txt',
     'public/og-image.svg',
     // CSS de impresión: `content:` no puede leer una constante de TypeScript.
     'src/styles/global.css',

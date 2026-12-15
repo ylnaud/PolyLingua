@@ -84,12 +84,16 @@ const premiumLevel = isPremiumLevel(level as never);
 const levelDescription = `${languageName} ${levelName}. ${dict.levelDescriptions[level as keyof typeof dict.levelDescriptions]} ${
   userLang === 'en'
     ? `${lessons.length} lessons with interactive exercises and a level exam${premiumLevel ? ' — Frasuna Premium level, in beta preview' : ', free'}.`
-    : `${lessons.length} lecciones con ejercicios interactivos y examen de nivel${premiumLevel ? ' — nivel Frasuna Premium, en vista beta' : ', gratis'}.`
+    : userLang === 'de'
+      ? `${lessons.length} Lektionen mit interaktiven Übungen und Leveltest${premiumLevel ? ' — Frasuna-Premium-Level in der Beta-Vorschau' : ', kostenlos'}.`
+      : `${lessons.length} lecciones con ejercicios interactivos y examen de nivel${premiumLevel ? ' — nivel Frasuna Premium, en vista beta' : ', gratis'}.`
 }`;
 const levelTitle =
   userLang === 'en'
     ? `Learn ${languageName} ${levelName}${premiumLevel ? ' — Premium' : ' free'}`
-    : `Aprender ${languageName.toLowerCase()} ${levelName}${premiumLevel ? ' — Premium' : ' gratis'}`;
+    : userLang === 'de'
+      ? `${languageName} ${levelName} lernen${premiumLevel ? ' — Premium' : ' kostenlos'}`
+      : `Aprender ${languageName.toLowerCase()} ${levelName}${premiumLevel ? ' — Premium' : ' gratis'}`;
 
 const siteURL = Astro.site!.origin;
 const structuredData = {
@@ -153,10 +157,14 @@ const structuredData = {
               ? level === 'b1'
                 ? 'The first 3 lessons are free; the rest is Frasuna Premium (unlockable beta).'
                 : 'Frasuna Premium level: unlock the free beta preview.'
-              : level === 'b1'
-                ? 'Las 3 primeras lecciones son gratis; el resto es Frasuna Premium (beta desbloqueable).'
-                : 'Nivel Frasuna Premium: en beta puedes desbloquear la vista previa gratis.'}{' '}
-            <a href="/premium/">{userLang === 'en' ? 'See Premium' : 'Ver Premium'}</a>
+              : userLang === 'de'
+                ? level === 'b1'
+                  ? 'Die ersten 3 Lektionen sind kostenlos; der Rest ist Frasuna Premium (Beta freischaltbar).'
+                  : 'Frasuna-Premium-Level: Schalte die kostenlose Beta-Vorschau frei.'
+                : level === 'b1'
+                  ? 'Las 3 primeras lecciones son gratis; el resto es Frasuna Premium (beta desbloqueable).'
+                  : 'Nivel Frasuna Premium: en beta puedes desbloquear la vista previa gratis.'}{' '}
+            <a href={userLang === 'de' ? '/de/premium/' : '/premium/'}>{userLang === 'en' ? 'See Premium' : userLang === 'de' ? 'Premium ansehen' : 'Ver Premium'}</a>
           </p>
         )
       }

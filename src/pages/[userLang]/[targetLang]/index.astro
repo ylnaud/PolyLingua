@@ -60,11 +60,13 @@ const totalLessons = LEVELS.reduce((n, lvl) => n + levelLessonSlugs[lvl.id].leng
 const courseTitle =
   userLang === 'en'
     ? `Learn ${languageName} free from A1 to C2`
-    : `Aprender ${languageName.toLowerCase()} gratis de A1 a C2`;
+    : userLang === 'de'
+      ? `${languageName} kostenlos von A1 bis C2 lernen`
+      : `Aprender ${languageName.toLowerCase()} gratis de A1 a C2`;
 const languageDescription =
   languageDescriptionBase.length >= 130
     ? languageDescriptionBase
-    : `${languageDescriptionBase} ${userLang === 'en' ? `${totalLessons} free lessons with interactive exercises.` : `${totalLessons} lecciones gratis con ejercicios interactivos.`}`;
+    : `${languageDescriptionBase} ${userLang === 'en' ? `${totalLessons} free lessons with interactive exercises.` : userLang === 'de' ? `${totalLessons} kostenlose Lektionen mit interaktiven Übungen.` : `${totalLessons} lecciones gratis con ejercicios interactivos.`}`;
 
 const firstLessonSlug = levelLessonSlugs['a1']?.[0];
 const defaultContinueHref = firstLessonSlug

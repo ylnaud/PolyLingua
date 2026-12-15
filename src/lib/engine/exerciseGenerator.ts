@@ -1107,6 +1107,1969 @@ export const REPAIR_GLOSSES: Record<string, Record<string, RepairGloss>> = {
       ],
     },
   },
+  de: {
+    "es.a1.animales": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Tiere. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.articulos-genero": {
+      "explanation": "Wiederhole in Ruhe: Artikel und Genus (el/la, un/una). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.casa": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: das Zuhause. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.compras": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Einkaufen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.familia": {
+      "explanation": "Wiederhole in Ruhe: La familia. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.hora": {
+      "explanation": "Wiederhole in Ruhe: Uhrzeit (la hora): es la una / son las dos. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.imperativo": {
+      "explanation": "Wiederhole in Ruhe: Der Imperativ (bejaht). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.negacion": {
+      "explanation": "Wiederhole in Ruhe: La negación. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.numeros": {
+      "explanation": "Wiederhole in Ruhe: Kardinalzahlen (números cardinales) 0-100. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.plural": {
+      "explanation": "Wiederhole in Ruhe: Die Pluralbildung. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.posesivos": {
+      "explanation": "Wiederhole in Ruhe: Los posesivos. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.preguntas": {
+      "explanation": "Wiederhole in Ruhe: Fragebildung im Spanischen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.presente-indicativo": {
+      "explanation": "Wiederhole in Ruhe: Präsens (presente de indicativo) der regelmäßigen Verben. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.pronombres-personales": {
+      "explanation": "Wiederhole in Ruhe: Personalpronomen und Pro-Drop. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.saludos": {
+      "explanation": "Wiederhole in Ruhe: Begrüßungen und Vorstellung. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.ser-estar": {
+      "explanation": "Wiederhole in Ruhe: Ser vs. estar. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.tiempo-libre": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Freizeit. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a1.trabajo-cotidiano": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Arbeit. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.ayer-y-manana": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: ayer und mañana (Zeitausdrücke). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.comida": {
+      "explanation": "Wiederhole in Ruhe: Vocabulario: comida y restaurante. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.comparativo-superlativo": {
+      "explanation": "Wiederhole in Ruhe: Comparativo y superlativo (más...que, el/la más...de). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.dinero": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: das Geld. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.futuro-proximo": {
+      "explanation": "Wiederhole in Ruhe: Futuro próximo (ir a + infinitivo). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.hacer-planes": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: Pläne machen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.hay-que": {
+      "explanation": "Wiederhole in Ruhe: Expresiones impersonales (hay que, es necesario). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.medico": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: der Arztbesuch. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.por-telefono": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: am Telefon sprechen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.posicion-adjetivos": {
+      "explanation": "Wiederhole in Ruhe: Posición de los adjetivos. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.preposiciones-lugar-tiempo": {
+      "explanation": "Wiederhole in Ruhe: Präpositionen: Ort und Zeit (en, a, de, para, con, sobre, durante). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.preterito-indefinido": {
+      "explanation": "Wiederhole in Ruhe: Pretérito indefinido (pasado simple, regelmäßige Formen). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.problemas-cotidianos": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: Alltagsprobleme. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.pronombres-directos-indirectos": {
+      "explanation": "Wiederhole in Ruhe: Pronombres de objeto directo e indirecto (lo/la/los/las, le/les). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.transporte-direcciones": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: Verkehrsmittel und Wegbeschreibungen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.a2.verbos-modales": {
+      "explanation": "Wiederhole in Ruhe: Perífrasis modales (poder, deber, querer + infinitivo). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.colocacion-pronombres": {
+      "explanation": "Wiederhole in Ruhe: Position der unbetonten Objektpronomen (lo, la, le, se) und Enklise. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.condicional-simple": {
+      "explanation": "Wiederhole in Ruhe: Condicional simple: Bildung, unregelmäßige Stämme und Höflichkeitsgebrauch. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.conjunciones-tiempo": {
+      "explanation": "Wiederhole in Ruhe: Temporale Konjunktionen (cuando, mientras, en cuanto, tan pronto como) mit Subjuntivo bei Zukunftsbezug. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.desde-hace-durante": {
+      "explanation": "Wiederhole in Ruhe: Desde, desde hace und durante: Zeitpunkt vs. Dauer. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.futuro-simple": {
+      "explanation": "Wiederhole in Ruhe: Futuro simple (Bildung und unregelmäßige Stämme). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.imperfecto-indefinido": {
+      "explanation": "Wiederhole in Ruhe: Pretérito imperfecto vs. pretérito indefinido (Aspekt in der Vergangenheit). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.negaciones-avanzadas": {
+      "explanation": "Wiederhole in Ruhe: Erweiterte Verneinung: nunca, nada, nadie, ninguno, tampoco (doppelte Verneinung). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.oraciones-subordinadas": {
+      "explanation": "Wiederhole in Ruhe: Subordination (porque, aunque, cuando) und Einführung in den Subjuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.pedir-una-compensacion": {
+      "explanation": "Wiederhole in Ruhe: Subjuntivo nach Erwartungsausdrücken (espero que, es justo que). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.pronombres-indefinidos": {
+      "explanation": "Wiederhole in Ruhe: Pronombres indefinidos: alguien, algo, nadie, nada, alguno, ninguno. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.quejarse-en-el-hotel": {
+      "explanation": "Wiederhole in Ruhe: Pretérito imperfecto de subjuntivo nach si und ojalá (Höflichkeit und Hypothese). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.resolver-una-queja-en-el-hotel": {
+      "explanation": "Wiederhole in Ruhe: Pretérito perfecto compuesto vs. estar + participio (Vorgang vs. Zustand). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b1.trabajo": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz Berufsleben + ser (dauerhafte Berufsangabe) vs. estar (temporärer Arbeitszustand). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.causa-consecuencia": {
+      "explanation": "Wiederhole in Ruhe: Conectores de causa y consecuencia. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.condicional-compuesto": {
+      "explanation": "Wiederhole in Ruhe: Condicional compuesto (haber + participio). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.conectores-logicos": {
+      "explanation": "Wiederhole in Ruhe: Conectores lógicos de contraste y concesión. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.gerundio": {
+      "explanation": "Wiederhole in Ruhe: Gerundio (estar + gerundio). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.medio-ambiente": {
+      "explanation": "Wiederhole in Ruhe: Vocabulario: medio ambiente y sociedad. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.pluscuamperfecto": {
+      "explanation": "Wiederhole in Ruhe: Pretérito pluscuamperfecto. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.pronombres-demostrativos": {
+      "explanation": "Wiederhole in Ruhe: Pronombres demostrativos (este, ese, aquel). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.pronombres-posesivos-tonicos": {
+      "explanation": "Wiederhole in Ruhe: Pronombres posesivos tónicos (el mío, el tuyo...). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.pronombres-relativos": {
+      "explanation": "Wiederhole in Ruhe: Pronombres relativos (que, quien, cuyo, donde). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.b2.voz-pasiva": {
+      "explanation": "Wiederhole in Ruhe: Voz pasiva (ser + participio). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.espanol-de-negocios": {
+      "explanation": "Wiederhole in Ruhe: Registro profesional y fórmulas de negocios. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.estilo-indirecto": {
+      "explanation": "Wiederhole in Ruhe: Estilo indirecto (concordancia de tiempos). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.expresiones-idiomaticas": {
+      "explanation": "Wiederhole in Ruhe: Expresiones idiomáticas. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.futuro-perfecto": {
+      "explanation": "Wiederhole in Ruhe: El futuro perfecto (habré hablado). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.oraciones-hendidas": {
+      "explanation": "Wiederhole in Ruhe: Oraciones hendidas / enfáticas. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.pluscuamperfecto-subjuntivo": {
+      "explanation": "Wiederhole in Ruhe: Pretérito pluscuamperfecto de subjuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.subjuntivo-perfecto": {
+      "explanation": "Wiederhole in Ruhe: El pretérito perfecto de subjuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.subjuntivo-presente": {
+      "explanation": "Wiederhole in Ruhe: El modo subjuntivo (presente). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.vocabulario-academico": {
+      "explanation": "Wiederhole in Ruhe: Léxico y registro académico. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c1.voz-pasiva-refleja": {
+      "explanation": "Wiederhole in Ruhe: Pasiva refleja (Passiv mit \"se\"). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.diminutivos-aumentativos": {
+      "explanation": "Wiederhole in Ruhe: Diminutivos y aumentativos (además del tamaño). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.estilo-formal": {
+      "explanation": "Wiederhole in Ruhe: Estilo formal y nominalización (registro burocrático/académico). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.estilo-literario": {
+      "explanation": "Wiederhole in Ruhe: Estilo literario y prosa elevada. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.ironia-humor": {
+      "explanation": "Wiederhole in Ruhe: Ironía y humor en español. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.jerga-juvenil": {
+      "explanation": "Wiederhole in Ruhe: Jerga juvenil y anglicismos. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.juegos-de-palabras": {
+      "explanation": "Wiederhole in Ruhe: Juegos de palabras y dobles sentidos. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.muletillas-registro": {
+      "explanation": "Wiederhole in Ruhe: Muletillas coloquiales y registro (bueno, pues, o sea, vale, venga). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.refranes": {
+      "explanation": "Wiederhole in Ruhe: Refranes y dichos populares. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.retorica": {
+      "explanation": "Wiederhole in Ruhe: Figuras retóricas. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "es.c2.variantes-regionales": {
+      "explanation": "Wiederhole in Ruhe: Variedades regionales del español (España, México, Río de la Plata, Caribe). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.animals": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Tiere und unregelmäßige Pluralformen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.article.a-an-the": {
+      "explanation": "Wiederhole in Ruhe: Artikel (a/an/the). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.restaurant": {
+      "explanation": "Wiederhole in Ruhe: Essen bestellen und die Rechnung verlangen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.family": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Familie. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.freetime": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Freizeit. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.home": {
+      "explanation": "Wiederhole in Ruhe: there is' / 'there are' und Wortschatz: das Zuhause. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.numbers": {
+      "explanation": "Wiederhole in Ruhe: Kardinalzahlen (0-100). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.noun.plural": {
+      "explanation": "Wiederhole in Ruhe: Plural von Nomen (regelmäßig und unregelmäßig). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.possessive.forms": {
+      "explanation": "Wiederhole in Ruhe: Possessive ('s und Possessivadjektive). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.pron.endings": {
+      "explanation": "Wiederhole in Ruhe: Aussprache: die Endungen -ed und -s. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.pron.spanish-errors": {
+      "explanation": "Wiederhole in Ruhe: Aussprache: typische Fehler deutscher Sprecher. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.pron.vowels": {
+      "explanation": "Wiederhole in Ruhe: Aussprache: kurze und lange Vokale. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.pron.silent-e": {
+      "explanation": "Wiederhole in Ruhe: Aussprache: das stumme finale E (magic e). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.pron.th": {
+      "explanation": "Wiederhole in Ruhe: Aussprache: die zwei TH-Laute. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.shopping": {
+      "explanation": "Wiederhole in Ruhe: How much\" vs. \"How many\" und Redewendungen zum Einkaufen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.verb.simple-present": {
+      "explanation": "Wiederhole in Ruhe: Simple Present. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.verb.third-person-s": {
+      "explanation": "Wiederhole in Ruhe: Simple Present. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.time": {
+      "explanation": "Wiederhole in Ruhe: Uhrzeiten (telling time). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.verb.to-be": {
+      "explanation": "Wiederhole in Ruhe: Verb 'to be' (am/is/are). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Arbeit. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.adjective.comparative": {
+      "explanation": "Wiederhole in Ruhe: Komparativ und Superlativ. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.noun.countable": {
+      "explanation": "Wiederhole in Ruhe: Zählbare und unzählbare Substantive (much/many/a lot of). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.vocabulary.routine": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Tagesablauf. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.vocabulary.problems": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Alltagsprobleme. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.vocabulary.health": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Gesundheit und der Arztbesuch. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.vocabulary.plans": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Pläne machen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.verb.modal": {
+      "explanation": "Wiederhole in Ruhe: Modalverben (can, must, should, have to). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.vocabulary.money": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: das Geld. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.vocabulary.phone": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: am Telefon. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.verb.past-simple": {
+      "explanation": "Wiederhole in Ruhe: Past Simple (regelmäßige und unregelmäßige Verben). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.verb.past-irregular": {
+      "explanation": "Wiederhole in Ruhe: Past Simple (regelmäßige und unregelmäßige Verben). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.preposition.time-place": {
+      "explanation": "Wiederhole in Ruhe: Präpositionen für Zeit und Ort (in/on/at). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.wordorder.questions": {
+      "explanation": "Wiederhole in Ruhe: Fragebildung (do/does/did + Fragewörter). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.existential.there-is": {
+      "explanation": "Wiederhole in Ruhe: There is/are + some/any. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.quantifier.some-any": {
+      "explanation": "Wiederhole in Ruhe: There is/are + some/any. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.vocabulary.transport": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Verkehrsmittel und Wegbeschreibung. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.a2.vocabulary.time-expressions": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: yesterday and tomorrow. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.modal.would-polite": {
+      "explanation": "Wiederhole in Ruhe: would für höfliche Erwartungen und Bitten. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.vocabulary.complaints": {
+      "explanation": "Wiederhole in Ruhe: Present Perfect (Handlung) vs. Present Passive (resultierender Zustand). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.conditional.second": {
+      "explanation": "Wiederhole in Ruhe: First Conditional und Second Conditional. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.verb.future-forms": {
+      "explanation": "Wiederhole in Ruhe: Future Forms (will / going to / Present Continuous). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.verb.gerund-infinitive": {
+      "explanation": "Wiederhole in Ruhe: Gerund (-ing) vs. Infinitiv (to + Verb) nach Verben. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.verb.past-continuous": {
+      "explanation": "Wiederhole in Ruhe: Past Continuous vs. Simple Past. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.verb.present-perfect": {
+      "explanation": "Wiederhole in Ruhe: Present Perfect (have/has + Partizip Perfekt) vs. Simple Past. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.quantifier.few-little": {
+      "explanation": "Wiederhole in Ruhe: Quantifiers (few/a few, little/a little, many/much). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.question.tags": {
+      "explanation": "Wiederhole in Ruhe: Question Tags (isn't it?, don't you?, aren't you?). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.clause.relative": {
+      "explanation": "Wiederhole in Ruhe: Relative Clauses (who, which, that, whose). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.voice.perfect-vs-passive": {
+      "explanation": "Wiederhole in Ruhe: Present Perfect (Handlung) vs. Present Passive (resultierender Zustand). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.intensifier.so-such": {
+      "explanation": "Wiederhole in Ruhe: so vs. such (Intensivierer). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.verb.used-to": {
+      "explanation": "Wiederhole in Ruhe: Used to + Infinitiv (vergangene Gewohnheiten). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b1.vocabulary.work-travel": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Arbeit und Reisen (mit Present Simple/Continuous für Routinen). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.connector.discourse": {
+      "explanation": "Wiederhole in Ruhe: Advanced Discourse Connectors (however, moreover, consequently...). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.verb.causative": {
+      "explanation": "Wiederhole in Ruhe: Causative Verbs (have/get + Objekt + Past Participle). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.conditional.first": {
+      "explanation": "Wiederhole in Ruhe: First Conditional und Second Conditional. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.vocabulary.environment": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Umwelt und Gesellschaft (mit Passiv-Kollokationen). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.conditional.mixed": {
+      "explanation": "Wiederhole in Ruhe: Mixed Conditionals. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.modal.deduction-present": {
+      "explanation": "Wiederhole in Ruhe: Modals of Present Deduction (must / might / could / can not). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.voice.passive": {
+      "explanation": "Wiederhole in Ruhe: Passive Voice (be + Past Participle). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.reported.questions": {
+      "explanation": "Wiederhole in Ruhe: Reported Questions (indirekte Fragen). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.conditional.third": {
+      "explanation": "Wiederhole in Ruhe: Third Conditional. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.b2.verb.wish": {
+      "explanation": "Wiederhole in Ruhe: wish / if only (Wünsche und Bedauern). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.connector.academic": {
+      "explanation": "Wiederhole in Ruhe: Advanced academic linking words. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.vocabulary.business": {
+      "explanation": "Wiederhole in Ruhe: Business English vocabulary. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.structure.cleft": {
+      "explanation": "Wiederhole in Ruhe: Cleft Sentences (It-clefts und Wh-clefts). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.collocation.make-do": {
+      "explanation": "Wiederhole in Ruhe: Advanced collocations (make/do/take/have + noun). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.structure.ellipsis": {
+      "explanation": "Wiederhole in Ruhe: Ellipsis and substitution (so/neither, do so, one/ones). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.verb.subjunctive": {
+      "explanation": "Wiederhole in Ruhe: The mandative subjunctive in formal English. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.vocabulary.idioms": {
+      "explanation": "Wiederhole in Ruhe: Common idiomatic expressions. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.modal.deduction-past": {
+      "explanation": "Wiederhole in Ruhe: Modals of Deduction (must/might/could/cant + have + participle). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.clause.participle": {
+      "explanation": "Wiederhole in Ruhe: Participle clauses (reduced clauses with -ing/-ed). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c1.reported.speech": {
+      "explanation": "Wiederhole in Ruhe: Reported Speech (indirekte Rede). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.variety.british-american": {
+      "explanation": "Wiederhole in Ruhe: British English vs. American English. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.structure.inversion": {
+      "explanation": "Wiederhole in Ruhe: Inversion (emphatic structures). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.style.literary": {
+      "explanation": "Wiederhole in Ruhe: Literary style and elevated prose. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.style.nominalization": {
+      "explanation": "Wiederhole in Ruhe: Nominalization and academic noun phrases. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.verb.phrasal": {
+      "explanation": "Wiederhole in Ruhe: Advanced phrasal verbs and their register. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.vocabulary.proverbs": {
+      "explanation": "Wiederhole in Ruhe: English proverbs and idiomatic sayings. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.style.register": {
+      "explanation": "Wiederhole in Ruhe: Register (formal, neutral, informal, colloquial, slang). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.style.rhetoric": {
+      "explanation": "Wiederhole in Ruhe: Rhetorical devices (anaphora, tricolon, antithesis, chiasmus). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.style.understatement": {
+      "explanation": "Wiederhole in Ruhe: Understatement and litotes (British indirectness). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "en.c2.style.wordplay": {
+      "explanation": "Wiederhole in Ruhe: Humor, irony, sarcasm, and puns. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.animals": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: les animaux. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.article.gender": {
+      "explanation": "Wiederhole in Ruhe: Artikel und Genus (le/la/les, un/une). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.restaurant": {
+      "explanation": "Wiederhole in Ruhe: Essen bestellen und die Rechnung erbitten. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.shopping": {
+      "explanation": "Wiederhole in Ruhe: Einkaufssätze. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.family": {
+      "explanation": "Wiederhole in Ruhe: Familienwortschatz und Genus-Paare. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.time": {
+      "explanation": "Wiederhole in Ruhe: Uhrzeit (l’heure). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.verb.imperative": {
+      "explanation": "Wiederhole in Ruhe: Der Imperativ (tu / nous / vous). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.home": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: la maison. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.negation.ne-pas": {
+      "explanation": "Wiederhole in Ruhe: Verneinung (ne...pas). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.numbers": {
+      "explanation": "Wiederhole in Ruhe: Kardinalzahlen 0-100. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.noun.plural": {
+      "explanation": "Wiederhole in Ruhe: Le pluriel des noms (-s, -x, -aux). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.question.formation": {
+      "explanation": "Wiederhole in Ruhe: Fragebildung (Intonation, est-ce que, Inversion). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.possessive.adjectives": {
+      "explanation": "Wiederhole in Ruhe: Possessivbegleiter (mon/ma/mes, son/sa/ses...). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.verb.present-er": {
+      "explanation": "Wiederhole in Ruhe: Präsens (présent de l’indicatif). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.verb.etre-avoir": {
+      "explanation": "Wiederhole in Ruhe: Präsens (présent de l’indicatif). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.pronoun.subject": {
+      "explanation": "Wiederhole in Ruhe: Subjektpronomen (je/tu/il/elle/on/nous/vous/ils/elles). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.pron.nasales": {
+      "explanation": "Wiederhole in Ruhe: Aussprache: Nasalvokale. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.introduction.greetings": {
+      "explanation": "Wiederhole in Ruhe: Begrüßung und Vorstellung. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.freetime": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: le temps libre. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: le travail. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.vocabulary.money": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: das Geld. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.vocabulary.phone": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: au téléphone. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.vocabulary.health": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: chez le médecin. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.comparison": {
+      "explanation": "Wiederhole in Ruhe: Komparativ und Superlativ. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.vocabulary.plans": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: faire des projets. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.verb.futur-proche": {
+      "explanation": "Wiederhole in Ruhe: Futur proche (aller + Infinitiv). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.vocabulary.past-future": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: hier et demain. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.impersonal.il-faut": {
+      "explanation": "Wiederhole in Ruhe: Unpersönliche Ausdrücke (il faut, il y a, il est important de). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.vocabulary.food": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Essen und Restaurant. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.verb.passe-compose": {
+      "explanation": "Wiederhole in Ruhe: Passé composé (avoir/être + participe passé). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.adjective.position": {
+      "explanation": "Wiederhole in Ruhe: Position der Adjektive. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.preposition.place-time": {
+      "explanation": "Wiederhole in Ruhe: Präpositionen für Ort und Zeit (dans, sur, sous, devant, derrière, à/en/dans). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.vocabulary.problems": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: les problèmes quotidiens. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.pronoun.cod-coi": {
+      "explanation": "Wiederhole in Ruhe: Direkte (COD) und indirekte (COI) Objektpronomen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.vocabulary.transport": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: les transports et les directions. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.a2.verb.semi-modals": {
+      "explanation": "Wiederhole in Ruhe: Semi-Modalverben (vouloir, pouvoir, devoir) + il faut. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.verb.conditionnel": {
+      "explanation": "Wiederhole in Ruhe: Conditionnel présent. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.conjunction.time": {
+      "explanation": "Wiederhole in Ruhe: Conjonctions de temps (quand, lorsque, dès que) und concordance des temps. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.subjunctive.expectation": {
+      "explanation": "Wiederhole in Ruhe: Subjonctif nach einem Erwartungsausdruck. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.time.depuis-pendant": {
+      "explanation": "Wiederhole in Ruhe: Depuis / pendant / il y a / dans (expressions de temps). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.verb.futur-simple": {
+      "explanation": "Wiederhole in Ruhe: Futur simple. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.verb.imparfait": {
+      "explanation": "Wiederhole in Ruhe: Imparfait vs. Passé Composé. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.aspect.imparfait-vs-pc": {
+      "explanation": "Wiederhole in Ruhe: Imparfait vs. Passé Composé. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.negation.advanced": {
+      "explanation": "Wiederhole in Ruhe: Erweiterte Verneinung (ne...jamais/rien/personne/plus). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.pronoun.indefinite": {
+      "explanation": "Wiederhole in Ruhe: Pronoms indéfinis (quelqu'un, quelque chose, personne, rien). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.pronoun.y-en": {
+      "explanation": "Wiederhole in Ruhe: Pronoms adverbiaux y et en. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.aspect.action-vs-result": {
+      "explanation": "Wiederhole in Ruhe: Passé composé vs. présent-état (Handlung vs. Ergebnis). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.conditional.si-imparfait": {
+      "explanation": "Wiederhole in Ruhe: Imparfait nach « si » (Höflichkeit und Hypothese). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.clause.subordinate": {
+      "explanation": "Wiederhole in Ruhe: Subordination (parce que, bien que, quand) und Einführung in den Subjonctif. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.subjunctive.intro": {
+      "explanation": "Wiederhole in Ruhe: Subordination (parce que, bien que, quand) und Einführung in den Subjonctif. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Arbeit und Berufe (le travail, les métiers). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.connector.cause-consequence": {
+      "explanation": "Wiederhole in Ruhe: Connecteurs de cause et de conséquence. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.verb.conditionnel-passe": {
+      "explanation": "Wiederhole in Ruhe: Le conditionnel passé. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.connector.logical": {
+      "explanation": "Wiederhole in Ruhe: Connecteurs logiques (opposition, concession, addition, synthèse). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.vocabulary.environment": {
+      "explanation": "Wiederhole in Ruhe: Vocabulaire de l'environnement et de la société. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.verb.gerondif": {
+      "explanation": "Wiederhole in Ruhe: Le gérondif (en + participe présent). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.verb.plus-que-parfait": {
+      "explanation": "Wiederhole in Ruhe: Le plus-que-parfait. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.pronoun.demonstrative": {
+      "explanation": "Wiederhole in Ruhe: Les pronoms démonstratifs (celui, celle, ceux, celles). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.pronoun.possessive": {
+      "explanation": "Wiederhole in Ruhe: Les pronoms possessifs (le mien, le tien, le sien...). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.pronoun.relative": {
+      "explanation": "Wiederhole in Ruhe: Les pronoms relatifs (qui, que, dont, où). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.b2.voice.passive": {
+      "explanation": "Wiederhole in Ruhe: La voix passive (être + participe passé). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.pronoun.relative-complex": {
+      "explanation": "Wiederhole in Ruhe: Ce dont, ce à quoi (pronoms relatifs composés). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.speech.indirect": {
+      "explanation": "Wiederhole in Ruhe: Discours indirect au passé (concordance des temps). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.idiom.expressions": {
+      "explanation": "Wiederhole in Ruhe: Expressions idiomatiques (Redewendungen). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.vocabulary.business": {
+      "explanation": "Wiederhole in Ruhe: Vocabulaire du français des affaires. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.verb.futur-anterieur": {
+      "explanation": "Wiederhole in Ruhe: Le futur antérieur. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.emphasis.cleft": {
+      "explanation": "Wiederhole in Ruhe: La mise en relief (c'est...qui/que). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.verb.passe-simple": {
+      "explanation": "Wiederhole in Ruhe: Le passé simple. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.subjunctive.past": {
+      "explanation": "Wiederhole in Ruhe: Der subjonctif passé. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.subjunctive.full": {
+      "explanation": "Wiederhole in Ruhe: Der subjonctif présent. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c1.vocabulary.academic": {
+      "explanation": "Wiederhole in Ruhe: Vocabulaire académique et connecteurs logiques. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.lexicon.anglicisms": {
+      "explanation": "Wiederhole in Ruhe: Les anglicismes dans le français contemporain. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.register.slang": {
+      "explanation": "Wiederhole in Ruhe: Argot et verlan (Jugendumgangssprache). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.variety.francophonie": {
+      "explanation": "Wiederhole in Ruhe: Regionale Varianten des Französischen (francophonie). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.style.irony": {
+      "explanation": "Wiederhole in Ruhe: Ironie und Humor im Französischen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.style.wordplay": {
+      "explanation": "Wiederhole in Ruhe: Wortspiele (jeux de mots) und Homophone. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.idiom.proverbs": {
+      "explanation": "Wiederhole in Ruhe: Proverbes (Sprichwörter und Redewendungen). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.register.familiar": {
+      "explanation": "Wiederhole in Ruhe: Registre familier et particules discursives. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.style.rhetoric": {
+      "explanation": "Wiederhole in Ruhe: Figures de style (rhetorische Figuren). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.style.literary": {
+      "explanation": "Wiederhole in Ruhe: Literarischer Stil und gehobene Prosa. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "fr.c2.style.nominalisation": {
+      "explanation": "Wiederhole in Ruhe: Style soutenu et nominalisation. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.vocabulary.animals": {
+      "explanation": "Wiederhole in Ruhe: Vocabolario: gli animali. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.noun.plural": {
+      "explanation": "Wiederhole in Ruhe: Pluralbildung (-o/-i, -a/-e, -e/-i). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.article.definite": {
+      "explanation": "Wiederhole in Ruhe: Pluralbildung (-o/-i, -a/-e, -e/-i). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.article.indefinite": {
+      "explanation": "Wiederhole in Ruhe: Artikel und Genus (il/lo/la, un/uno/una). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.vocabulary.home": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: das Zuhause. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.vocabulary.family": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Familie (la famiglia). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.possessive.article": {
+      "explanation": "Wiederhole in Ruhe: Possessivadjektive (mio/tuo/suo) mit Artikel. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.question.words": {
+      "explanation": "Wiederhole in Ruhe: Fragebildung (domande): Intonation und Fragewörter. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.verb.imperative": {
+      "explanation": "Wiederhole in Ruhe: Der Imperativ. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Vocabolario: il lavoro. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.negation.non": {
+      "explanation": "Wiederhole in Ruhe: Verneinung (la negazione con non). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.number.cardinal": {
+      "explanation": "Wiederhole in Ruhe: Vocabolario: fare la spesa. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.time.telling": {
+      "explanation": "Wiederhole in Ruhe: Uhrzeit (che ora è / che ore sono). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.verb.present-regular": {
+      "explanation": "Wiederhole in Ruhe: Präsens (presente indicativo) der regelmäßigen Verben. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.verb.essere-avere": {
+      "explanation": "Wiederhole in Ruhe: Begrüßung und Vorstellung. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.pronoun.subject": {
+      "explanation": "Wiederhole in Ruhe: Personalpronomen (Subjekt): io, tu, lui/lei, noi, voi, loro. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.pronunciation.doppie": {
+      "explanation": "Wiederhole in Ruhe: Aussprache: doppelte Konsonanten. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.vocabulary.greetings": {
+      "explanation": "Wiederhole in Ruhe: Begrüßung und Vorstellung. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.vocabulary.shopping": {
+      "explanation": "Wiederhole in Ruhe: Vocabolario: fare la spesa. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a1.vocabulary.freetime": {
+      "explanation": "Wiederhole in Ruhe: Vocabolario: il tempo libero. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.vocabulary.phone": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: al telefono. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.impersonal.bisogna": {
+      "explanation": "Wiederhole in Ruhe: Espressioni impersonali (bisogna, ci vuole, è necessario). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.vocabulary.food": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Essen und Restaurant. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.comparative.superlative": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: i soldi. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.vocabulary.health": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: dal medico. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.vocabulary.plans": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: fare piani. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.verb.futuro-immediato": {
+      "explanation": "Wiederhole in Ruhe: Futuro immediato (presente + stare per). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.vocabulary.time-refs": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: ieri e domani. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.verb.passato-prossimo": {
+      "explanation": "Wiederhole in Ruhe: Passato prossimo (avere/essere + participio passato). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.adjective.position": {
+      "explanation": "Wiederhole in Ruhe: Posizione degli aggettivi. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.preposition.place-time": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: i trasporti e le indicazioni. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.vocabulary.problems": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: i problemi quotidiani. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.pronoun.direct-indirect": {
+      "explanation": "Wiederhole in Ruhe: Pronomi diretti e indiretti. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.vocabulary.money": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: i soldi. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.vocabulary.transport": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: i trasporti e le indicazioni. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.a2.verb.modal": {
+      "explanation": "Wiederhole in Ruhe: Verbi modali (dovere, potere, volere). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.subjunctive.intro": {
+      "explanation": "Wiederhole in Ruhe: Subordination (perché, sebbene, quando) und Einführung in den Congiuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.verb.condizionale": {
+      "explanation": "Wiederhole in Ruhe: Congiuntivo imperfetto nach se (periodo ipotetico). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.conjunction.time": {
+      "explanation": "Wiederhole in Ruhe: Zeitkonjunktionen (quando, appena, mentre, prima che). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.preposition.da-per": {
+      "explanation": "Wiederhole in Ruhe: Zeitangaben mit da und per (Dauer). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.verb.futuro-semplice": {
+      "explanation": "Wiederhole in Ruhe: Futuro semplice (Bildung, unregelmäßige Stämme, Vermutung). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.verb.imperfetto": {
+      "explanation": "Wiederhole in Ruhe: Imperfetto vs. Passato Prossimo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.subjunctive.imperfetto-se": {
+      "explanation": "Wiederhole in Ruhe: Congiuntivo imperfetto nach se (periodo ipotetico). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Arbeit und Berufe (il lavoro, i mestieri). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.negation.advanced": {
+      "explanation": "Wiederhole in Ruhe: Erweiterte Verneinung (non...mai, niente, nessuno, più). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.pronoun.ci-ne": {
+      "explanation": "Wiederhole in Ruhe: Pronominalpartikel ci und ne. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.pronoun.indefinite": {
+      "explanation": "Wiederhole in Ruhe: Unbestimmte Pronomen (qualcuno, qualcosa, nessuno, niente). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b1.verb.passive-state": {
+      "explanation": "Wiederhole in Ruhe: Passato prossimo passivo vs. Zustandsbeschreibung mit essere + Partizip. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.vocabulary.environment": {
+      "explanation": "Wiederhole in Ruhe: Vocabulario: medio ambiente y sociedad. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.connector.cause": {
+      "explanation": "Wiederhole in Ruhe: Conectores de causa y consecuencia. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.verb.condizionale-passato": {
+      "explanation": "Wiederhole in Ruhe: Condizionale passato. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.connector.logical": {
+      "explanation": "Wiederhole in Ruhe: Conectores lógicos avanzados. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.verb.gerundio": {
+      "explanation": "Wiederhole in Ruhe: Il gerundio (-ando/-endo). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.conditional.periodo-ipotetico": {
+      "explanation": "Wiederhole in Ruhe: Periodo ipotetico della realtà e della possibilità. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.pronoun.possessive": {
+      "explanation": "Wiederhole in Ruhe: Pronombres posesivos (il mio, il tuo, il suo...). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.pronoun.relative": {
+      "explanation": "Wiederhole in Ruhe: Pronomi relativi (che, cui, il quale). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.verb.trapassato": {
+      "explanation": "Wiederhole in Ruhe: Trapassato prossimo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.b2.verb.passive": {
+      "explanation": "Wiederhole in Ruhe: Voce passiva (essere + participio passato). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.subjunctive.passato": {
+      "explanation": "Wiederhole in Ruhe: Congiuntivo passato. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.subjunctive.trapassato": {
+      "explanation": "Wiederhole in Ruhe: Il congiuntivo trapassato. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.subjunctive.full": {
+      "explanation": "Wiederhole in Ruhe: Il modo congiuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.speech.indirect": {
+      "explanation": "Wiederhole in Ruhe: Discorso indiretto (concordanza dei tempi). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.emphasis.cleft": {
+      "explanation": "Wiederhole in Ruhe: Frase scissa / dislocazione (è... che). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.idiom.expressions": {
+      "explanation": "Wiederhole in Ruhe: Expresiones idiomáticas italianas. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.verb.futuro-anteriore": {
+      "explanation": "Wiederhole in Ruhe: Il futuro anteriore. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.vocabulary.business": {
+      "explanation": "Wiederhole in Ruhe: Vocabulario: italiano de negocios. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.verb.passato-remoto": {
+      "explanation": "Wiederhole in Ruhe: Passato remoto (tiempo literario/regional). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c1.vocabulary.academic": {
+      "explanation": "Wiederhole in Ruhe: Stile formale e nominalizzazione. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.style.wordplay": {
+      "explanation": "Wiederhole in Ruhe: Giochi di parole e doppi sensi (giochi di parole). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.style.irony": {
+      "explanation": "Wiederhole in Ruhe: Ironía y humor en italiano. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.lexicon.neologisms": {
+      "explanation": "Wiederhole in Ruhe: Neologismi e prestiti linguistici. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.register.colloquial": {
+      "explanation": "Wiederhole in Ruhe: Particelle colloquiali e registro (dai, boh, mah, insomma, appunto). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.idiom.proverbs": {
+      "explanation": "Wiederhole in Ruhe: Proverbi (refranes y dichos populares). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.style.rhetoric": {
+      "explanation": "Wiederhole in Ruhe: Figure retoriche (metafora, iperbole, anafora, antitesi, domanda retorica). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.register.slang": {
+      "explanation": "Wiederhole in Ruhe: Slang giovanile e anglicismi. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.style.nominalizzazione": {
+      "explanation": "Wiederhole in Ruhe: Stile formale e nominalizzazione. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.style.literary": {
+      "explanation": "Wiederhole in Ruhe: Estilo literario y prosa elevada. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "it.c2.variety.regional": {
+      "explanation": "Wiederhole in Ruhe: Variedades regionales del italiano (dialetti regionali). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.vocabulary.animals": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Tiere. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.noun.plural-ao": {
+      "explanation": "Wiederhole in Ruhe: Pluralbildung (Plural). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.article.definite": {
+      "explanation": "Wiederhole in Ruhe: Pluralbildung (Plural). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.article.indefinite": {
+      "explanation": "Wiederhole in Ruhe: Artigos e gênero (o/a, um/uma). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.vocabulary.home": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: das Haus. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.vocabulary.shopping": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: einkaufen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.number.cardinal": {
+      "explanation": "Wiederhole in Ruhe: Números cardinais. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.vocabulary.family": {
+      "explanation": "Wiederhole in Ruhe: Vocabulário da família. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.possessive.article": {
+      "explanation": "Wiederhole in Ruhe: Pronomes possessivos. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.time.telling": {
+      "explanation": "Wiederhole in Ruhe: As horas. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.verb.imperative": {
+      "explanation": "Wiederhole in Ruhe: Imperativ (Befehlsform). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.negation.nao": {
+      "explanation": "Wiederhole in Ruhe: Negação com \"não. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.question.words": {
+      "explanation": "Wiederhole in Ruhe: Formação de perguntas. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.verb.present-regular": {
+      "explanation": "Wiederhole in Ruhe: Presente do indicativo (verbos regulares -ar/-er/-ir). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.verb.ser-estar-ter": {
+      "explanation": "Wiederhole in Ruhe: Begrüßungen und Vorstellung. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.pronoun.subject": {
+      "explanation": "Wiederhole in Ruhe: Pronomes pessoais. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.pronunciation.nasal": {
+      "explanation": "Wiederhole in Ruhe: Aussprache: Nasalvokale. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.vocabulary.greetings": {
+      "explanation": "Wiederhole in Ruhe: Begrüßungen und Vorstellung. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.vocabulary.freetime": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Freizeit. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: die Arbeit. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.vocabulary.phone": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: Am Telefon. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.vocabulary.food": {
+      "explanation": "Wiederhole in Ruhe: Vocabulário de comida e restaurante. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.comparative.superlative": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: das Geld. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.vocabulary.money": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: das Geld. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.impersonal.e-preciso": {
+      "explanation": "Wiederhole in Ruhe: Expressões impessoais (é preciso, é necessário + infinitivo/que + subjuntivo). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.vocabulary.plans": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: Pläne machen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.verb.futuro-proximo": {
+      "explanation": "Wiederhole in Ruhe: Futuro próximo (ir + infinitivo). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.vocabulary.health": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: der Arzt. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.vocabulary.time-refs": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: gestern und morgen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.verb.preterito-perfeito": {
+      "explanation": "Wiederhole in Ruhe: Pretérito perfeito simples. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.verb.modal": {
+      "explanation": "Wiederhole in Ruhe: Perífrases modais (poder, dever, querer + infinitivo). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.adjective.position": {
+      "explanation": "Wiederhole in Ruhe: Posição dos adjetivos. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.preposition.contraction": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: Verkehrsmittel und Wegbeschreibungen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.vocabulary.problems": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: Probleme des Alltags. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.pronoun.direct-indirect": {
+      "explanation": "Wiederhole in Ruhe: Pronomes diretos e indiretos (o/a/os/as, lhe/lhes). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.a2.vocabulary.transport": {
+      "explanation": "Wiederhole in Ruhe: Vokabular: Verkehrsmittel und Wegbeschreibungen. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.pronoun.colocacao": {
+      "explanation": "Wiederhole in Ruhe: Colocação Pronominal (Próclise, Ênclise, Mesóclise). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.verb.condicional": {
+      "explanation": "Wiederhole in Ruhe: Pretérito imperfeito do conjuntivo nach se (höfliche Hypothese). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.conjunction.time": {
+      "explanation": "Wiederhole in Ruhe: Conjunções Temporais und Futuro do Conjuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.verb.futuro-simples": {
+      "explanation": "Wiederhole in Ruhe: Futuro Simples (Futuro do Presente). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.preposition.ha-desde": {
+      "explanation": "Wiederhole in Ruhe: Zeitausdrücke: há, desde, durante (im Vergleich zu seit/für). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.verb.imperfeito": {
+      "explanation": "Wiederhole in Ruhe: Pretérito Imperfeito vs. Pretérito Perfeito Simples. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.negation.advanced": {
+      "explanation": "Wiederhole in Ruhe: Erweiterte Verneinung: nunca, nada, ninguém, nenhum, tampouco. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.subjunctive.intro": {
+      "explanation": "Wiederhole in Ruhe: Conjuntivo nach Ausdrücken der Erwartung (espero que, é justo que). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.pronoun.indefinite": {
+      "explanation": "Wiederhole in Ruhe: Indefinitpronomen: alguém, algo, ninguém, nada. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.subjunctive.imperfeito-se": {
+      "explanation": "Wiederhole in Ruhe: Pretérito imperfeito do conjuntivo nach se (höfliche Hypothese). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.verb.passive-state": {
+      "explanation": "Wiederhole in Ruhe: Pretérito perfeito simples / passiva com ser vs. estar + particípio (ação vs. estado). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Wortschatz: Arbeit und Berufe (o trabalho, as profissões). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.connector.cause": {
+      "explanation": "Wiederhole in Ruhe: Conectores de causa e consequência. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.verb.condicional-passado": {
+      "explanation": "Wiederhole in Ruhe: Futuro do pretérito composto (condicional composto). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.connector.logical": {
+      "explanation": "Wiederhole in Ruhe: Conectores lógicos de contraste e concessão. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.verb.gerundio": {
+      "explanation": "Wiederhole in Ruhe: Gerúndio (estar a + infinitivo / estar + gerúndio). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.verb.mais-que-perfeito": {
+      "explanation": "Wiederhole in Ruhe: Pretérito mais-que-perfeito composto. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.vocabulary.environment": {
+      "explanation": "Wiederhole in Ruhe: Vocabulário: meio ambiente e sustentabilidade. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.pronoun.demonstrative": {
+      "explanation": "Wiederhole in Ruhe: Pronomes demonstrativos (este, esse, aquele). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.pronoun.possessive": {
+      "explanation": "Wiederhole in Ruhe: Pronomes possessivos substantivos (o meu, o teu...). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.pronoun.relative": {
+      "explanation": "Wiederhole in Ruhe: Pronomes relativos (que, quem, cujo, onde). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.b2.verb.passive": {
+      "explanation": "Wiederhole in Ruhe: Voz passiva (ser + particípio passado). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.speech.indirect": {
+      "explanation": "Wiederhole in Ruhe: Discurso indireto (concordância verbal/temporal). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.idiom.expressions": {
+      "explanation": "Wiederhole in Ruhe: Expressões idiomáticas. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.emphasis.cleft": {
+      "explanation": "Wiederhole in Ruhe: Frases clivadas (é que). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.subjunctive.futuro": {
+      "explanation": "Wiederhole in Ruhe: Futuro do conjuntivo (subjuntivo). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.verb.infinitivo-pessoal": {
+      "explanation": "Wiederhole in Ruhe: Infinitivo pessoal. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.verb.mais-que-perfeito-simples": {
+      "explanation": "Wiederhole in Ruhe: Pretérito mais-que-perfeito simples (registro literário). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.vocabulary.business": {
+      "explanation": "Wiederhole in Ruhe: Português dos negócios. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.subjunctive.imperfeito": {
+      "explanation": "Wiederhole in Ruhe: Pretérito imperfeito do conjuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.vocabulary.academic": {
+      "explanation": "Wiederhole in Ruhe: Vocabulário e registo acadêmico. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c1.verb.passive-se": {
+      "explanation": "Wiederhole in Ruhe: Voz passiva com se (passiva sintética). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.morphology.diminutive": {
+      "explanation": "Wiederhole in Ruhe: Diminutivos e aumentativos (-inho/-inha, -ão/-ona). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.style.nominalizacao": {
+      "explanation": "Wiederhole in Ruhe: Registo formal e nominalização. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.style.literary": {
+      "explanation": "Wiederhole in Ruhe: Estilo literário: mesóclise, futuro do conjuntivo, inversão. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.register.slang": {
+      "explanation": "Wiederhole in Ruhe: Gírias e estrangeirismos (calão juvenil). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.style.irony": {
+      "explanation": "Wiederhole in Ruhe: Ironia, sarcasmo e humor no registo coloquial. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.style.wordplay": {
+      "explanation": "Wiederhole in Ruhe: Jogos de palavras e trocadilhos. Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.idiom.proverbs": {
+      "explanation": "Wiederhole in Ruhe: Provérbios (ditados populares). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.register.colloquial": {
+      "explanation": "Wiederhole in Ruhe: Partículas coloquiais e registro (pois, então, lá, bem, olha, ora). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.style.rhetoric": {
+      "explanation": "Wiederhole in Ruhe: Figuras de retórica (metáfora, hipérbole, lítotes, anáfora). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "pt.c2.variety.regional": {
+      "explanation": "Wiederhole in Ruhe: Variedades regionais do português (PT-PT, PT-BR, África lusófona). Lies den Satz, denke an die Regel und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.pron.umlaute": {
+      "explanation": "Wiederhole in Ruhe: Los Umlaute (ä, ö, ü). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.pron.diptongos": {
+      "explanation": "Wiederhole in Ruhe: Diptongos (ei, ie, eu, au). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.pron.consonantes": {
+      "explanation": "Wiederhole in Ruhe: sch, ch, ck, st, sp. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.introduction.name": {
+      "explanation": "Wiederhole in Ruhe: Decir cómo te llamás. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.introduction.origin": {
+      "explanation": "Wiederhole in Ruhe: Decir de dónde sos. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.question.words": {
+      "explanation": "Wiederhole in Ruhe: Palabras interrogativas (W-Fragen). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.article.der-die-das": {
+      "explanation": "Wiederhole in Ruhe: Artículos der / die / das. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.article.der": {
+      "explanation": "Wiederhole in Ruhe: Artículo der (masculino). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.article.die": {
+      "explanation": "Wiederhole in Ruhe: Artículo die (femenino). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.article.das": {
+      "explanation": "Wiederhole in Ruhe: Artículo das (neutro). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.verb.present-regular": {
+      "explanation": "Wiederhole in Ruhe: Presente de verbos regulares. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.verb.present-irregular": {
+      "explanation": "Wiederhole in Ruhe: Verbos con cambio de vocal. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.numbers": {
+      "explanation": "Wiederhole in Ruhe: Números (0-100). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.time": {
+      "explanation": "Wiederhole in Ruhe: Decir la hora. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.wordorder.basic": {
+      "explanation": "Wiederhole in Ruhe: El verbo en segunda posición. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.wordorder.time-verb-subject": {
+      "explanation": "Wiederhole in Ruhe: Empezar por el tiempo (Heute trinke ich…). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.wordorder.questions": {
+      "explanation": "Wiederhole in Ruhe: Orden en las preguntas. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.verb.sein": {
+      "explanation": "Wiederhole in Ruhe: El verbo sein. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.verb.haben": {
+      "explanation": "Wiederhole in Ruhe: El verbo haben. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.pronoun.personal": {
+      "explanation": "Wiederhole in Ruhe: Pronombres personales. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.negation.nicht-kein": {
+      "explanation": "Wiederhole in Ruhe: Negar con nicht y kein. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.noun.plural": {
+      "explanation": "Wiederhole in Ruhe: Formar el plural. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.verb.imperative": {
+      "explanation": "Wiederhole in Ruhe: El imperativo. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.family": {
+      "explanation": "Wiederhole in Ruhe: La familia. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.food": {
+      "explanation": "Wiederhole in Ruhe: Comida y bebida. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.home": {
+      "explanation": "Wiederhole in Ruhe: La casa. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Trabajo y profesiones. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.shopping": {
+      "explanation": "Wiederhole in Ruhe: Compras. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.writing.about-me": {
+      "explanation": "Wiederhole in Ruhe: Escribir sobre vos. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.restaurant": {
+      "explanation": "Wiederhole in Ruhe: En el restaurante. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.transport": {
+      "explanation": "Wiederhole in Ruhe: Transporte y orientación. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.freetime": {
+      "explanation": "Wiederhole in Ruhe: Gustos y tiempo libre. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.vocabulary.animals": {
+      "explanation": "Wiederhole in Ruhe: Animales. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a1.preposition.place-time": {
+      "explanation": "Wiederhole in Ruhe: Preposiciones de lugar y tiempo. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.verb.perfekt": {
+      "explanation": "Wiederhole in Ruhe: Perfekt: elegir haben o sein. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.verb.participle": {
+      "explanation": "Wiederhole in Ruhe: Formar el participio (ge-…-t / ge-…-en). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.verb.modal": {
+      "explanation": "Wiederhole in Ruhe: Verbos modales (können, müssen, wollen…). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.wordorder.verb-final": {
+      "explanation": "Wiederhole in Ruhe: El segundo verbo, al final de la frase. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.verb.separable": {
+      "explanation": "Wiederhole in Ruhe: Verbos separables (trennbare Verben). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.adjective.comparative": {
+      "explanation": "Wiederhole in Ruhe: Comparativo y superlativo. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.case.akkusativ": {
+      "explanation": "Wiederhole in Ruhe: Akkusativ: el objeto directo. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.case.dativ": {
+      "explanation": "Wiederhole in Ruhe: Dativ: a quién le llega la acción. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.preposition.fixed": {
+      "explanation": "Wiederhole in Ruhe: Preposiciones fijas de Akkusativ y Dativ. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.preposition.wechsel": {
+      "explanation": "Wiederhole in Ruhe: Wechselpräpositionen: movimiento o posición. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.verb.reflexive": {
+      "explanation": "Wiederhole in Ruhe: Verbos reflexivos (sich + verbo). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.vocabulary.freetime": {
+      "explanation": "Wiederhole in Ruhe: Tiempo libre y hobbies. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.pronoun.akkusativ": {
+      "explanation": "Wiederhole in Ruhe: Pronombres en Akkusativ (mich, dich, ihn…). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.pronoun.possessive": {
+      "explanation": "Wiederhole in Ruhe: Posesivos (mein, dein, sein…). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.time.past-future": {
+      "explanation": "Wiederhole in Ruhe: Hablar del pasado y del futuro. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.vocabulary.phone": {
+      "explanation": "Wiederhole in Ruhe: Hablar por teléfono. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.vocabulary.health": {
+      "explanation": "Wiederhole in Ruhe: Salud y médico. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.vocabulary.money": {
+      "explanation": "Wiederhole in Ruhe: Dinero y pagos. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.vocabulary.problems": {
+      "explanation": "Wiederhole in Ruhe: Problemas cotidianos. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.a2.vocabulary.plans": {
+      "explanation": "Wiederhole in Ruhe: Hacer planes: invitar, aceptar, cancelar. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.wordorder.subordinate": {
+      "explanation": "Wiederhole in Ruhe: El verbo al final en la subordinada. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.conjunction.subordinating": {
+      "explanation": "Wiederhole in Ruhe: Elegir la conjunción (weil, dass, obwohl, wenn). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.verb.praeteritum": {
+      "explanation": "Wiederhole in Ruhe: Präteritum: el pasado narrativo. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.clause.relative": {
+      "explanation": "Wiederhole in Ruhe: Oraciones de relativo (der, die, das). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.clause.indirect-question": {
+      "explanation": "Wiederhole in Ruhe: Preguntas indirectas (ob, W-Wort). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.clause.final": {
+      "explanation": "Wiederhole in Ruhe: Oraciones finales (um…zu, damit). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.case.genitiv": {
+      "explanation": "Wiederhole in Ruhe: Genitiv: la posesión formal. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.adjective.declension": {
+      "explanation": "Wiederhole in Ruhe: Declinación del adjetivo. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.vocabulary.work": {
+      "explanation": "Wiederhole in Ruhe: Trabajo y profesión. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.verb.konjunktiv2": {
+      "explanation": "Wiederhole in Ruhe: Konjunktiv II de cortesía (wäre, hätte, könnte). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.verb.konjunktiv2-wuerde": {
+      "explanation": "Wiederhole in Ruhe: Konjunktiv II con würde + infinitivo. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.verb.perfekt-zustand": {
+      "explanation": "Wiederhole in Ruhe: Acción (Perfekt) frente a estado (sein + participio). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.vocabulary.complaints": {
+      "explanation": "Wiederhole in Ruhe: Reclamar y pedir una solución. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.adverb.direction": {
+      "explanation": "Wiederhole in Ruhe: Adverbios de dirección (hin, her, da-). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b1.verb.with-preposition": {
+      "explanation": "Wiederhole in Ruhe: Verbos con preposición fija (warten auf, denken an…). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b2.verb.futur": {
+      "explanation": "Wiederhole in Ruhe: Futur I y Futur II. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b2.clause.conditional-irreal": {
+      "explanation": "Wiederhole in Ruhe: Condicionales irreales (wenn + Konjunktiv II). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b2.voice.passive": {
+      "explanation": "Wiederhole in Ruhe: Voz pasiva con werden. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b2.voice.zustandspassiv": {
+      "explanation": "Wiederhole in Ruhe: Zustandspassiv frente a Vorgangspassiv. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b2.connector.discourse": {
+      "explanation": "Wiederhole in Ruhe: Conectores de discurso (deshalb, trotzdem, allerdings). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b2.conjunction.double": {
+      "explanation": "Wiederhole in Ruhe: Conjunciones dobles (sowohl…als auch, je…desto). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b2.preposition.genitiv": {
+      "explanation": "Wiederhole in Ruhe: Preposiciones con Genitiv (trotz, wegen, während). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.b2.vocabulary.economy": {
+      "explanation": "Wiederhole in Ruhe: Economía y sociedad. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.verb.konjunktiv1": {
+      "explanation": "Wiederhole in Ruhe: Konjunktiv I: el discurso indirecto. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.verb.modal-subjective": {
+      "explanation": "Wiederhole in Ruhe: Modales especulativos (er muss krank sein). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.construction.participial": {
+      "explanation": "Wiederhole in Ruhe: Construcciones de participio. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.construction.funktionsverb": {
+      "explanation": "Wiederhole in Ruhe: Funktionsverbgefüge (in Frage stellen…). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.style.nominal": {
+      "explanation": "Wiederhole in Ruhe: Estilo nominal frente a verbal. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.connector.causal": {
+      "explanation": "Wiederhole in Ruhe: Conectores causales (da, denn, zumal). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.wordformation.affixes": {
+      "explanation": "Wiederhole in Ruhe: Formación de palabras: prefijos y sufijos. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.preposition.academic": {
+      "explanation": "Wiederhole in Ruhe: Preposiciones de registro académico. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c1.vocabulary.academic": {
+      "explanation": "Wiederhole in Ruhe: Lenguaje académico y científico. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.particle.modal": {
+      "explanation": "Wiederhole in Ruhe: Partículas modales (doch, mal, ja, wohl). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.idiom.prepositional": {
+      "explanation": "Wiederhole in Ruhe: Idiomática con preposiciones. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.idiom.redewendungen": {
+      "explanation": "Wiederhole in Ruhe: Expresiones idiomáticas. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.idiom.sprichwoerter": {
+      "explanation": "Wiederhole in Ruhe: Refranes y proverbios. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.variety.regional": {
+      "explanation": "Wiederhole in Ruhe: Variedades regionales (Österreich, Schweiz). Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.variety.youth": {
+      "explanation": "Wiederhole in Ruhe: Jugendsprache y anglicismos. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.style.irony-register": {
+      "explanation": "Wiederhole in Ruhe: Ironía y registro. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.style.rhetoric": {
+      "explanation": "Wiederhole in Ruhe: Figuras retóricas. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    },
+    "de.c2.style.wordplay": {
+      "explanation": "Wiederhole in Ruhe: Humor y juegos de palabras. Lies den Satz und fülle die Lücke.",
+      "translations": []
+    }
+  },
+
 };
 
 export const REPAIR_TEMPLATES: RepairTemplate[] = [
@@ -10830,6 +12793,83 @@ export const REPAIR_TEMPLATES: RepairTemplate[] = [
       },
     ],
   },
+{"skillId": "es.a1.animales", "explanation": "Wiederhole in Ruhe: Wortschatz: die Tiere. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ un perro y un gato. (tener, ich-Form)", "answer": "Tengo"}, {"sentence": "Mi hermana tiene una ___. (weibliche Form von gato)", "answer": "gata"}, {"sentence": "Wie heißt „der Hund“ auf Spanisch? ___", "answer": "el perro"}, {"sentence": "Wie heißt „der Kater / die Katze (allgemein)“ auf Spanisch? ___", "answer": "el gato"}, {"sentence": "Wie heißt „der Vogel“ auf Spanisch? ___", "answer": "el pájaro"}, {"sentence": "Wie heißt „das Pferd“ auf Spanisch? ___", "answer": "el caballo"}, {"sentence": "Wie heißt „die Kuh“ auf Spanisch? ___", "answer": "la vaca"}, {"sentence": "Wie heißt „der Fisch“ auf Spanisch? ___", "answer": "el pez"}]},
+{"skillId": "es.a1.articulos-genero", "explanation": "Wiederhole in Ruhe: Artikel und Genus (el/la, un/una). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ mapa de España es muy grande.", "answer": "El"}, {"sentence": "___ mano derecha me duele.", "answer": "La"}, {"sentence": "Wie heißt „das Buch“ auf Spanisch? ___", "answer": "el libro"}, {"sentence": "Wie heißt „das Haus“ auf Spanisch? ___", "answer": "la casa"}, {"sentence": "Wie heißt „die Karte“ auf Spanisch? ___", "answer": "el mapa"}, {"sentence": "Wie heißt „die Hand“ auf Spanisch? ___", "answer": "la mano"}, {"sentence": "Wie heißt „das Problem“ auf Spanisch? ___", "answer": "el problema"}, {"sentence": "Wie heißt „der Tisch“ auf Spanisch? ___", "answer": "la mesa"}]},
+{"skillId": "es.a1.casa", "explanation": "Wiederhole in Ruhe: Wortschatz: das Zuhause. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ una mesa en la cocina.", "answer": "Hay"}, {"sentence": "Hay dos ___ en el salón.", "answer": "sillas"}, {"sentence": "Wie heißt „das Haus“ auf Spanisch? ___", "answer": "la casa"}, {"sentence": "Wie heißt „die Küche“ auf Spanisch? ___", "answer": "la cocina"}, {"sentence": "Wie heißt „das Schlafzimmer“ auf Spanisch? ___", "answer": "el dormitorio"}, {"sentence": "Wie heißt „das Badezimmer“ auf Spanisch? ___", "answer": "el baño"}, {"sentence": "Wie heißt „das Wohnzimmer“ auf Spanisch? ___", "answer": "el salón"}, {"sentence": "Wie heißt „das Bett“ auf Spanisch? ___", "answer": "la cama"}]},
+{"skillId": "es.a1.compras", "explanation": "Wiederhole in Ruhe: Wortschatz: Einkaufen. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¿___ cuesta esto? (wie viel)", "answer": "Cuánto"}, {"sentence": "___ comprar pan. (höflich: ich möchte kaufen)", "answer": "Quisiera"}, {"sentence": "Wie heißt „kaufen“ auf Spanisch? ___", "answer": "comprar"}, {"sentence": "Wie heißt „der Supermarkt“ auf Spanisch? ___", "answer": "el supermercado"}, {"sentence": "Wie heißt „das Geschäft“ auf Spanisch? ___", "answer": "la tienda"}, {"sentence": "Wie heißt „die Kasse“ auf Spanisch? ___", "answer": "la caja"}, {"sentence": "Wie heißt „der Preis“ auf Spanisch? ___", "answer": "el precio"}, {"sentence": "Wie heißt „das Geld“ auf Spanisch? ___", "answer": "el dinero"}]},
+{"skillId": "es.a1.familia", "explanation": "Wiederhole in Ruhe: La familia. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Mi ___ se llama Ana. (Mutter)", "answer": "madre"}, {"sentence": "Tengo dos ___: Pedro y Luis. (Brüder)", "answer": "hermanos"}, {"sentence": "Wie heißt „die Familie“ auf Spanisch? ___", "answer": "la familia"}, {"sentence": "Wie heißt „der Vater“ auf Spanisch? ___", "answer": "el padre"}, {"sentence": "Wie heißt „die Mutter“ auf Spanisch? ___", "answer": "la madre"}, {"sentence": "Wie heißt „die Eltern“ auf Spanisch? ___", "answer": "los padres"}, {"sentence": "Wie heißt „der Bruder / die Schwester“ auf Spanisch? ___", "answer": "el hermano / la hermana"}, {"sentence": "Wie heißt „der Sohn / die Tochter“ auf Spanisch? ___", "answer": "el hijo / la hija"}]},
+{"skillId": "es.a1.hora", "explanation": "Wiederhole in Ruhe: Uhrzeit (la hora): es la una / son las dos. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ la una de la tarde.", "answer": "Es"}, {"sentence": "___ las tres y media.", "answer": "Son"}, {"sentence": "Wie heißt „die Uhrzeit“ auf Spanisch? ___", "answer": "la hora"}, {"sentence": "Wie heißt „es ist ein Uhr“ auf Spanisch? ___", "answer": "es la una"}, {"sentence": "Wie heißt „es ist zwei Uhr“ auf Spanisch? ___", "answer": "son las dos"}, {"sentence": "Wie heißt „Viertel nach“ auf Spanisch? ___", "answer": "y cuarto"}, {"sentence": "Wie heißt „halb (30 Minuten nach)“ auf Spanisch? ___", "answer": "y media"}, {"sentence": "Wie heißt „Viertel vor“ auf Spanisch? ___", "answer": "menos cuarto"}]},
+{"skillId": "es.a1.imperativo", "explanation": "Wiederhole in Ruhe: Der Imperativ (bejaht). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¡___ despacio, por favor! (hablar, tú-Form)", "answer": "Habla"}, {"sentence": "Por favor, ___ la puerta. (abrir, usted-Form)", "answer": "abra"}, {"sentence": "Wie heißt „sprich! (tú)“ auf Spanisch? ___", "answer": "¡habla!"}, {"sentence": "Wie heißt „sprechen Sie! (usted)“ auf Spanisch? ___", "answer": "¡hable!"}, {"sentence": "Wie heißt „sprecht! (vosotros)“ auf Spanisch? ___", "answer": "¡hablad!"}, {"sentence": "Wie heißt „sprechen Sie! (ustedes)“ auf Spanisch? ___", "answer": "¡hablen!"}, {"sentence": "Wie heißt „iss! (tú)“ auf Spanisch? ___", "answer": "¡come!"}, {"sentence": "Wie heißt „öffnen Sie! (usted)“ auf Spanisch? ___", "answer": "¡abra!"}]},
+{"skillId": "es.a1.negacion", "explanation": "Wiederhole in Ruhe: La negación. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ hablo francés. (Verneinung)", "answer": "No"}, {"sentence": "No ___ un coche. (haben)", "answer": "tengo"}, {"sentence": "Wie heißt „nicht / kein (Verneinung)“ auf Spanisch? ___", "answer": "no"}, {"sentence": "Wie heißt „ja“ auf Spanisch? ___", "answer": "sí"}, {"sentence": "Wie heißt „sprechen“ auf Spanisch? ___", "answer": "hablar"}, {"sentence": "Wie heißt „haben“ auf Spanisch? ___", "answer": "tener"}, {"sentence": "Wie heißt „verstehen“ auf Spanisch? ___", "answer": "entender"}, {"sentence": "Wie heißt „müde“ auf Spanisch? ___", "answer": "cansado / cansada"}]},
+{"skillId": "es.a1.numeros", "explanation": "Wiederhole in Ruhe: Kardinalzahlen (números cardinales) 0-100. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Tengo ___ años. (16)", "answer": "dieciséis"}, {"sentence": "El libro cuesta ___ euros. (31)", "answer": "treinta y uno"}, {"sentence": "Wie heißt „sechzehn“ auf Spanisch? ___", "answer": "dieciséis"}, {"sentence": "Wie heißt „einundzwanzig“ auf Spanisch? ___", "answer": "veintiuno"}, {"sentence": "Wie heißt „dreißig“ auf Spanisch? ___", "answer": "treinta"}, {"sentence": "Wie heißt „einunddreißig“ auf Spanisch? ___", "answer": "treinta y uno"}, {"sentence": "Wie heißt „vierzig“ auf Spanisch? ___", "answer": "cuarenta"}, {"sentence": "Wie heißt „hundert“ auf Spanisch? ___", "answer": "cien"}]},
+{"skillId": "es.a1.plural", "explanation": "Wiederhole in Ruhe: Die Pluralbildung. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Hay tres libros y dos ___. (mesa, Plural)", "answer": "mesas"}, {"sentence": "En la clase hay muchos ___. (profesor, Plural)", "answer": "profesores"}, {"sentence": "Wie heißt „das Buch / die Bücher“ auf Spanisch? ___", "answer": "el libro / los libros"}, {"sentence": "Wie heißt „der Tisch / die Tische“ auf Spanisch? ___", "answer": "la mesa / las mesas"}, {"sentence": "Wie heißt „der Lehrer / die Lehrer“ auf Spanisch? ___", "answer": "el profesor / los profesores"}, {"sentence": "Wie heißt „die Stadt / die Städte“ auf Spanisch? ___", "answer": "la ciudad / las ciudades"}, {"sentence": "Wie heißt „das Papier / die Papiere“ auf Spanisch? ___", "answer": "el papel / los papeles"}, {"sentence": "Wie heißt „der Bleistift / die Bleistifte“ auf Spanisch? ___", "answer": "el lápiz / los lápices"}]},
+{"skillId": "es.a1.posesivos", "explanation": "Wiederhole in Ruhe: Los posesivos. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ madre se llama Ana. (meine)", "answer": "Mi"}, {"sentence": "Tengo dos ___ hermanos. (meine, Plural)", "answer": "mis"}, {"sentence": "Wie heißt „mein / meine“ auf Spanisch? ___", "answer": "mi / mis"}, {"sentence": "Wie heißt „dein / deine“ auf Spanisch? ___", "answer": "tu / tus"}, {"sentence": "Wie heißt „sein, ihr, Ihr (formell) / seine, ihre“ auf Spanisch? ___", "answer": "su / sus"}, {"sentence": "Wie heißt „unser / unsere“ auf Spanisch? ___", "answer": "nuestro / nuestra"}, {"sentence": "Wie heißt „euer / eure (Spanien)“ auf Spanisch? ___", "answer": "vuestro / vuestra"}, {"sentence": "Wie heißt „wohnen, leben“ auf Spanisch? ___", "answer": "vivir"}]},
+{"skillId": "es.a1.preguntas", "explanation": "Wiederhole in Ruhe: Fragebildung im Spanischen. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¿___ te llamas? (Wie heißt du?)", "answer": "Cómo"}, {"sentence": "¿___ vives, en Madrid o en Barcelona? (Wo wohnst du?)", "answer": "Dónde"}, {"sentence": "Wie heißt „was“ auf Spanisch? ___", "answer": "qué"}, {"sentence": "Wie heißt „wer“ auf Spanisch? ___", "answer": "quién"}, {"sentence": "Wie heißt „wann“ auf Spanisch? ___", "answer": "cuándo"}, {"sentence": "Wie heißt „wo“ auf Spanisch? ___", "answer": "dónde"}, {"sentence": "Wie heißt „wie“ auf Spanisch? ___", "answer": "cómo"}, {"sentence": "Wie heißt „warum“ auf Spanisch? ___", "answer": "por qué"}]},
+{"skillId": "es.a1.presente-indicativo", "explanation": "Wiederhole in Ruhe: Präsens (presente de indicativo) der regelmäßigen Verben. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Yo ___ español. (hablar)", "answer": "hablo"}, {"sentence": "Ella ___ en Madrid. (vivir)", "answer": "vive"}, {"sentence": "Wie heißt „sprechen“ auf Spanisch? ___", "answer": "hablar"}, {"sentence": "Wie heißt „essen“ auf Spanisch? ___", "answer": "comer"}, {"sentence": "Wie heißt „leben, wohnen“ auf Spanisch? ___", "answer": "vivir"}, {"sentence": "Wie heißt „Sie (formell)“ auf Spanisch? ___", "answer": "usted"}, {"sentence": "Wie heißt „Spanisch“ auf Spanisch? ___", "answer": "español"}, {"sentence": "Wie heißt „Madrid“ auf Spanisch? ___", "answer": "Madrid"}]},
+{"skillId": "es.a1.pronombres-personales", "explanation": "Wiederhole in Ruhe: Personalpronomen und Pro-Drop. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ vengo de Alemania. (ich, betont)", "answer": "Yo"}, {"sentence": "___ hablan español muy bien. (sie, Plural)", "answer": "Ellos"}, {"sentence": "Wie heißt „ich“ auf Spanisch? ___", "answer": "yo"}, {"sentence": "Wie heißt „du“ auf Spanisch? ___", "answer": "tú"}, {"sentence": "Wie heißt „er / sie“ auf Spanisch? ___", "answer": "él / ella"}, {"sentence": "Wie heißt „wir“ auf Spanisch? ___", "answer": "nosotros / nosotras"}, {"sentence": "Wie heißt „ihr (Spanien, informell)“ auf Spanisch? ___", "answer": "vosotros / vosotras"}, {"sentence": "Wie heißt „sie (Plural)“ auf Spanisch? ___", "answer": "ellos / ellas"}]},
+{"skillId": "es.a1.saludos", "explanation": "Wiederhole in Ruhe: Begrüßungen und Vorstellung. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___, ¿cómo está usted? (Guten Tag, wie geht es Ihnen? – am Vormittag)", "answer": "Buenos días"}, {"sentence": "Mucho ___, soy Miguel. (sehr erfreut, ich bin Miguel)", "answer": "gusto"}, {"sentence": "Wie heißt „guten Morgen / guten Tag“ auf Spanisch? ___", "answer": "buenos días"}, {"sentence": "Wie heißt „guten Nachmittag“ auf Spanisch? ___", "answer": "buenas tardes"}, {"sentence": "Wie heißt „guten Abend / gute Nacht“ auf Spanisch? ___", "answer": "buenas noches"}, {"sentence": "Wie heißt „hallo“ auf Spanisch? ___", "answer": "hola"}, {"sentence": "Wie heißt „sehr erfreut“ auf Spanisch? ___", "answer": "mucho gusto"}, {"sentence": "Wie heißt „ich heiße“ auf Spanisch? ___", "answer": "me llamo"}]},
+{"skillId": "es.a1.ser-estar", "explanation": "Wiederhole in Ruhe: Ser vs. estar. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Yo ___ de Alemania. (ser, Herkunft)", "answer": "soy"}, {"sentence": "El café ___ caliente ahora. (estar, temporärer Zustand)", "answer": "está"}, {"sentence": "Wie heißt „ich bin (ser)“ auf Spanisch? ___", "answer": "soy"}, {"sentence": "Wie heißt „ich bin (estar)“ auf Spanisch? ___", "answer": "estoy"}, {"sentence": "Wie heißt „er/sie/es ist (ser)“ auf Spanisch? ___", "answer": "es"}, {"sentence": "Wie heißt „er/sie/es ist (estar)“ auf Spanisch? ___", "answer": "está"}, {"sentence": "Wie heißt „woher“ auf Spanisch? ___", "answer": "de dónde"}, {"sentence": "Wie heißt „jetzt“ auf Spanisch? ___", "answer": "ahora"}]},
+{"skillId": "es.a1.tiempo-libre", "explanation": "Wiederhole in Ruhe: Wortschatz: die Freizeit. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Me ___ el fútbol. (gustar, Singular)", "answer": "gusta"}, {"sentence": "Me ___ los libros. (gustar, Plural)", "answer": "gustan"}, {"sentence": "Wie heißt „gefallen“ auf Spanisch? ___", "answer": "gustar"}, {"sentence": "Wie heißt „der Fußball“ auf Spanisch? ___", "answer": "el fútbol"}, {"sentence": "Wie heißt „lesen“ auf Spanisch? ___", "answer": "leer"}, {"sentence": "Wie heißt „schwimmen“ auf Spanisch? ___", "answer": "nadar"}, {"sentence": "Wie heißt „spielen“ auf Spanisch? ___", "answer": "jugar"}, {"sentence": "Wie heißt „die Musik“ auf Spanisch? ___", "answer": "la música"}]},
+{"skillId": "es.a1.trabajo-cotidiano", "explanation": "Wiederhole in Ruhe: Wortschatz: die Arbeit. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ en una oficina. (trabajar, ich-Form)", "answer": "Trabajo"}, {"sentence": "Mi madre es ___. (Ärztin)", "answer": "médica"}, {"sentence": "Wie heißt „arbeiten“ auf Spanisch? ___", "answer": "trabajar"}, {"sentence": "Wie heißt „der Lehrer / die Lehrerin“ auf Spanisch? ___", "answer": "el profesor / la profesora"}, {"sentence": "Wie heißt „der Arzt / die Ärztin“ auf Spanisch? ___", "answer": "el médico / la médica"}, {"sentence": "Wie heißt „der Kellner / die Kellnerin“ auf Spanisch? ___", "answer": "el camarero / la camarera"}, {"sentence": "Wie heißt „das Büro“ auf Spanisch? ___", "answer": "la oficina"}, {"sentence": "Wie heißt „die Firma“ auf Spanisch? ___", "answer": "la empresa"}]},
+{"skillId": "es.a2.ayer-y-manana", "explanation": "Wiederhole in Ruhe: Vokabular: ayer und mañana (Zeitausdrücke). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ fui al médico, hoy me siento mejor.", "answer": "Ayer"}, {"sentence": "Nos vemos ___, no hoy.", "answer": "mañana"}, {"sentence": "La fiesta es ___ mañana, no mañana.", "answer": "pasado"}, {"sentence": "Wie heißt „gestern“ auf Spanisch? ___", "answer": "ayer"}, {"sentence": "Wie heißt „vorgestern“ auf Spanisch? ___", "answer": "anteayer"}, {"sentence": "Wie heißt „heute“ auf Spanisch? ___", "answer": "hoy"}, {"sentence": "Wie heißt „morgen“ auf Spanisch? ___", "answer": "mañana"}, {"sentence": "Wie heißt „übermorgen“ auf Spanisch? ___", "answer": "pasado mañana"}]},
+{"skillId": "es.a2.comida", "explanation": "Wiederhole in Ruhe: Vocabulario: comida y restaurante. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___, ¿me trae la carta, por favor?", "answer": "Camarero"}, {"sentence": "De primero quiero una ensalada, y de ___ quiero pollo.", "answer": "segundo"}, {"sentence": "La ___, por favor. ¿Cuánto es?", "answer": "cuenta"}, {"sentence": "Wie heißt „die Speisekarte“ auf Spanisch? ___", "answer": "la carta"}, {"sentence": "Wie heißt „die Rechnung“ auf Spanisch? ___", "answer": "la cuenta"}, {"sentence": "Wie heißt „der Kellner / die Kellnerin“ auf Spanisch? ___", "answer": "el camarero / la camarera"}, {"sentence": "Wie heißt „als Vorspeise“ auf Spanisch? ___", "answer": "de primero"}, {"sentence": "Wie heißt „als Hauptgericht“ auf Spanisch? ___", "answer": "de segundo"}]},
+{"skillId": "es.a2.comparativo-superlativo", "explanation": "Wiederhole in Ruhe: Comparativo y superlativo (más...que, el/la más...de). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Mi hermano es ___ alto que yo.", "answer": "más"}, {"sentence": "Ana es la ___ inteligente de la clase.", "answer": "más"}, {"sentence": "Este libro es ___ que aquel.", "answer": "mejor"}, {"sentence": "Wie heißt „mehr...als“ auf Spanisch? ___", "answer": "más...que"}, {"sentence": "Wie heißt „weniger...als“ auf Spanisch? ___", "answer": "menos...que"}, {"sentence": "Wie heißt „so...wie“ auf Spanisch? ___", "answer": "tan...como"}, {"sentence": "Wie heißt „der/die meiste...von“ auf Spanisch? ___", "answer": "el/la más...de"}, {"sentence": "Wie heißt „besser“ auf Spanisch? ___", "answer": "mejor"}]},
+{"skillId": "es.a2.dinero", "explanation": "Wiederhole in Ruhe: Vokabular: das Geld. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¿Cuánto ___ este libro?", "answer": "cuesta"}, {"sentence": "Prefiero pagar en ___, no con tarjeta.", "answer": "efectivo"}, {"sentence": "La ___, por favor.", "answer": "cuenta"}, {"sentence": "Wie heißt „Wie viel kostet das?“ auf Spanisch? ___", "answer": "¿Cuánto cuesta?"}, {"sentence": "Wie heißt „bezahlen“ auf Spanisch? ___", "answer": "pagar"}, {"sentence": "Wie heißt „bar“ auf Spanisch? ___", "answer": "en efectivo"}, {"sentence": "Wie heißt „mit Karte“ auf Spanisch? ___", "answer": "con tarjeta"}, {"sentence": "Wie heißt „die Rechnung“ auf Spanisch? ___", "answer": "la cuenta"}]},
+{"skillId": "es.a2.futuro-proximo", "explanation": "Wiederhole in Ruhe: Futuro próximo (ir a + infinitivo). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Mañana ___ a estudiar español.", "answer": "voy"}, {"sentence": "Ellos van ___ comer en un restaurante.", "answer": "a"}, {"sentence": "Nosotros vamos a ___ (viajar) a España.", "answer": "viajar"}, {"sentence": "Wie heißt „ich werde (gleich)“ auf Spanisch? ___", "answer": "voy a"}, {"sentence": "Wie heißt „du wirst (gleich)“ auf Spanisch? ___", "answer": "vas a"}, {"sentence": "Wie heißt „er/sie wird (gleich)“ auf Spanisch? ___", "answer": "va a"}, {"sentence": "Wie heißt „wir werden (gleich)“ auf Spanisch? ___", "answer": "vamos a"}, {"sentence": "Wie heißt „sie werden (gleich)“ auf Spanisch? ___", "answer": "van a"}]},
+{"skillId": "es.a2.hacer-planes", "explanation": "Wiederhole in Ruhe: Vokabular: Pläne machen. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¿Te ___ ir al cine el viernes?", "answer": "apetece"}, {"sentence": "¿A qué hora ___ el sábado?", "answer": "quedamos"}, {"sentence": "Lo siento, no ___ el domingo.", "answer": "puedo"}, {"sentence": "Wie heißt „Hast du Lust auf...?“ auf Spanisch? ___", "answer": "¿Te apetece...?"}, {"sentence": "Wie heißt „sich verabreden“ auf Spanisch? ___", "answer": "quedar"}, {"sentence": "Wie heißt „sehr gerne“ auf Spanisch? ___", "answer": "con mucho gusto"}, {"sentence": "Wie heißt „es tut mir leid, ich kann nicht“ auf Spanisch? ___", "answer": "lo siento, no puedo"}, {"sentence": "Wie heißt „vielleicht“ auf Spanisch? ___", "answer": "quizás"}]},
+{"skillId": "es.a2.hay-que", "explanation": "Wiederhole in Ruhe: Expresiones impersonales (hay que, es necesario). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Hay ___ estudiar mucho para el examen.", "answer": "que"}, {"sentence": "___ necesario dormir ocho horas.", "answer": "Es"}, {"sentence": "Hay que ___ (comer) verduras todos los días.", "answer": "comer"}, {"sentence": "Wie heißt „man muss (unpersönlich)“ auf Spanisch? ___", "answer": "hay que"}, {"sentence": "Wie heißt „es ist notwendig“ auf Spanisch? ___", "answer": "es necesario"}, {"sentence": "Wie heißt „lernen, studieren“ auf Spanisch? ___", "answer": "estudiar"}, {"sentence": "Wie heißt „schlafen“ auf Spanisch? ___", "answer": "dormir"}, {"sentence": "Wie heißt „Gemüse“ auf Spanisch? ___", "answer": "verduras"}]},
+{"skillId": "es.a2.medico", "explanation": "Wiederhole in Ruhe: Vokabular: der Arztbesuch. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Me ___ la garganta desde ayer.", "answer": "duele"}, {"sentence": "Tengo ___ y necesito descansar.", "answer": "fiebre"}, {"sentence": "Necesito una ___ con el médico.", "answer": "cita"}, {"sentence": "Wie heißt „mir tut weh / mir tun weh“ auf Spanisch? ___", "answer": "me duele / me duelen"}, {"sentence": "Wie heißt „der Kopf“ auf Spanisch? ___", "answer": "la cabeza"}, {"sentence": "Wie heißt „der Hals“ auf Spanisch? ___", "answer": "la garganta"}, {"sentence": "Wie heißt „Fieber haben“ auf Spanisch? ___", "answer": "tener fiebre"}, {"sentence": "Wie heißt „ein Termin“ auf Spanisch? ___", "answer": "una cita"}]},
+{"skillId": "es.a2.por-telefono", "explanation": "Wiederhole in Ruhe: Vokabular: am Telefon sprechen. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¿Puedo ___ con el señor García?", "answer": "hablar"}, {"sentence": "Lo siento, no está. ¿Quiere dejar un ___?", "answer": "mensaje"}, {"sentence": "Un ___, por favor, le paso con ella.", "answer": "momento"}, {"sentence": "Wie heißt „Hallo? (am Telefon)“ auf Spanisch? ___", "answer": "¿Diga? / ¿Dígame?"}, {"sentence": "Wie heißt „anrufen“ auf Spanisch? ___", "answer": "llamar"}, {"sentence": "Wie heißt „auflegen“ auf Spanisch? ___", "answer": "colgar"}, {"sentence": "Wie heißt „die Nachricht“ auf Spanisch? ___", "answer": "el mensaje"}, {"sentence": "Wie heißt „die Nummer“ auf Spanisch? ___", "answer": "el número"}]},
+{"skillId": "es.a2.posicion-adjetivos", "explanation": "Wiederhole in Ruhe: Posición de los adjetivos. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Tengo un coche ___ (rojo).", "answer": "rojo"}, {"sentence": "Es un ___ amigo (langjährig, vor dem Substantiv verkürzt aus grande).", "answer": "gran"}, {"sentence": "Mi abuelo es un amigo ___ (viejo, nach dem Substantiv = alt an Jahren).", "answer": "viejo"}, {"sentence": "Wie heißt „das rote Auto“ auf Spanisch? ___", "answer": "el coche rojo"}, {"sentence": "Wie heißt „ein alter Freund (an Jahren)“ auf Spanisch? ___", "answer": "un amigo viejo"}, {"sentence": "Wie heißt „ein langjähriger Freund“ auf Spanisch? ___", "answer": "un viejo amigo"}, {"sentence": "Wie heißt „ein großartiger Mann“ auf Spanisch? ___", "answer": "un gran hombre"}, {"sentence": "Wie heißt „ein großes Haus“ auf Spanisch? ___", "answer": "una casa grande"}]},
+{"skillId": "es.a2.preposiciones-lugar-tiempo", "explanation": "Wiederhole in Ruhe: Präpositionen: Ort und Zeit (en, a, de, para, con, sobre, durante). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Este regalo es ___ ti.", "answer": "para"}, {"sentence": "Vamos ___ cine el sábado.", "answer": "al"}, {"sentence": "La reunión es ___ las tres.", "answer": "a"}, {"sentence": "Wie heißt „in / an“ auf Spanisch? ___", "answer": "en"}, {"sentence": "Wie heißt „zu / um“ auf Spanisch? ___", "answer": "a"}, {"sentence": "Wie heißt „von / aus“ auf Spanisch? ___", "answer": "de"}, {"sentence": "Wie heißt „für“ auf Spanisch? ___", "answer": "para"}, {"sentence": "Wie heißt „mit“ auf Spanisch? ___", "answer": "con"}]},
+{"skillId": "es.a2.preterito-indefinido", "explanation": "Wiederhole in Ruhe: Pretérito indefinido (pasado simple, regelmäßige Formen). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Ayer yo ___ (hablar) con mi profesora.", "answer": "hablé"}, {"sentence": "Ella ___ (comer) una manzana.", "answer": "comió"}, {"sentence": "Nosotros ___ (vivir) en Madrid dos años.", "answer": "vivimos"}, {"sentence": "Wie heißt „ich sprach“ auf Spanisch? ___", "answer": "hablé"}, {"sentence": "Wie heißt „du aßt“ auf Spanisch? ___", "answer": "comiste"}, {"sentence": "Wie heißt „er/sie/es lebte“ auf Spanisch? ___", "answer": "vivió"}, {"sentence": "Wie heißt „wir aßen“ auf Spanisch? ___", "answer": "comimos"}, {"sentence": "Wie heißt „sie sprachen“ auf Spanisch? ___", "answer": "hablaron"}]},
+{"skillId": "es.a2.problemas-cotidianos", "explanation": "Wiederhole in Ruhe: Vokabular: Alltagsprobleme. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Mi teléfono está ___, no funciona.", "answer": "roto"}, {"sentence": "He ___ las llaves de casa.", "answer": "perdido"}, {"sentence": "¿Me puede ___, por favor? Tengo un problema.", "answer": "ayudar"}, {"sentence": "Wie heißt „es ist kaputt“ auf Spanisch? ___", "answer": "está roto/a"}, {"sentence": "Wie heißt „es funktioniert nicht“ auf Spanisch? ___", "answer": "no funciona"}, {"sentence": "Wie heißt „verlieren“ auf Spanisch? ___", "answer": "perder"}, {"sentence": "Wie heißt „die Schlüssel“ auf Spanisch? ___", "answer": "las llaves"}, {"sentence": "Wie heißt „vergessen“ auf Spanisch? ___", "answer": "olvidar"}]},
+{"skillId": "es.a2.pronombres-directos-indirectos", "explanation": "Wiederhole in Ruhe: Pronombres de objeto directo e indirecto (lo/la/los/las, le/les). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Compro el libro. → ___ compro.", "answer": "Lo"}, {"sentence": "Escribo una carta a mi madre. → ___ escribo una carta.", "answer": "le"}, {"sentence": "Quiero comprar___ (el regalo, angehängt).", "answer": "lo"}, {"sentence": "Wie heißt „ihn/es (Akkusativ, maskulin)“ auf Spanisch? ___", "answer": "lo"}, {"sentence": "Wie heißt „sie/es (Akkusativ, feminin)“ auf Spanisch? ___", "answer": "la"}, {"sentence": "Wie heißt „sie (Akkusativ, Plural maskulin)“ auf Spanisch? ___", "answer": "los"}, {"sentence": "Wie heißt „sie (Akkusativ, Plural feminin)“ auf Spanisch? ___", "answer": "las"}, {"sentence": "Wie heißt „ihm/ihr (Dativ)“ auf Spanisch? ___", "answer": "le"}]},
+{"skillId": "es.a2.transporte-direcciones", "explanation": "Wiederhole in Ruhe: Vokabular: Verkehrsmittel und Wegbeschreibungen. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¿Dónde está la ___ de autobús?", "answer": "parada"}, {"sentence": "Gira ___ la derecha en la próxima calle.", "answer": "a"}, {"sentence": "El tren sale de la ___ central.", "answer": "estación"}, {"sentence": "Wie heißt „der Zug“ auf Spanisch? ___", "answer": "el tren"}, {"sentence": "Wie heißt „der Bus“ auf Spanisch? ___", "answer": "el autobús"}, {"sentence": "Wie heißt „die U-Bahn“ auf Spanisch? ___", "answer": "el metro"}, {"sentence": "Wie heißt „der Bahnhof“ auf Spanisch? ___", "answer": "la estación"}, {"sentence": "Wie heißt „die Haltestelle“ auf Spanisch? ___", "answer": "la parada"}]},
+{"skillId": "es.a2.verbos-modales", "explanation": "Wiederhole in Ruhe: Perífrasis modales (poder, deber, querer + infinitivo). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Yo ___ hablar español un poco.", "answer": "puedo"}, {"sentence": "Tú ___ estudiar más para el examen.", "answer": "debes"}, {"sentence": "Nosotros ___ ir al cine esta noche.", "answer": "queremos"}, {"sentence": "Wie heißt „können“ auf Spanisch? ___", "answer": "poder"}, {"sentence": "Wie heißt „müssen, sollen“ auf Spanisch? ___", "answer": "deber"}, {"sentence": "Wie heißt „wollen, möchten“ auf Spanisch? ___", "answer": "querer"}, {"sentence": "Wie heißt „ich kann“ auf Spanisch? ___", "answer": "puedo"}, {"sentence": "Wie heißt „ich muss“ auf Spanisch? ___", "answer": "debo"}]},
+{"skillId": "es.b1.colocacion-pronombres", "explanation": "Wiederhole in Ruhe: Position der unbetonten Objektpronomen (lo, la, le, se) und Enklise. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Quiero comprar el regalo. ___ compro mañana.", "answer": "Lo"}, {"sentence": "Le doy el regalo a María. → ___ doy.", "answer": "Se lo"}, {"sentence": "Wie heißt „ihn / sie, es (direktes Objektpronomen)“ auf Spanisch? ___", "answer": "lo / la"}, {"sentence": "Wie heißt „ihm, ihr / ihnen (indirektes Objektpronomen)“ auf Spanisch? ___", "answer": "le / les"}, {"sentence": "Wie heißt „ersetzt le/les vor lo/la/los/las“ auf Spanisch? ___", "answer": "se"}, {"sentence": "Wie heißt „sagen“ auf Spanisch? ___", "answer": "decir"}, {"sentence": "Wie heißt „wollen“ auf Spanisch? ___", "answer": "querer"}, {"sentence": "Wie heißt „das Geschenk“ auf Spanisch? ___", "answer": "el regalo"}]},
+{"skillId": "es.b1.condicional-simple", "explanation": "Wiederhole in Ruhe: Condicional simple: Bildung, unregelmäßige Stämme und Höflichkeitsgebrauch. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Me ___ una habitación tranquila. (gustar)", "answer": "gustaría"}, {"sentence": "¿___ ayudarme, por favor? (poder)", "answer": "Podrías"}, {"sentence": "Wie heißt „würde gefallen / hätte gerne (condicional von gustar)“ auf Spanisch? ___", "answer": "gustaría"}, {"sentence": "Wie heißt „hätte (condicional von tener)“ auf Spanisch? ___", "answer": "tendría"}, {"sentence": "Wie heißt „könnte (condicional von poder)“ auf Spanisch? ___", "answer": "podría"}, {"sentence": "Wie heißt „würde sagen (condicional von decir)“ auf Spanisch? ___", "answer": "diría"}, {"sentence": "Wie heißt „würde machen (condicional von hacer)“ auf Spanisch? ___", "answer": "haría"}, {"sentence": "Wie heißt „würde wissen (condicional von saber)“ auf Spanisch? ___", "answer": "sabría"}]},
+{"skillId": "es.b1.conjunciones-tiempo", "explanation": "Wiederhole in Ruhe: Temporale Konjunktionen (cuando, mientras, en cuanto, tan pronto como) mit Subjuntivo bei Zukunftsbezug. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Cuando ___ a casa, ceno.", "answer": "llego"}, {"sentence": "Cuando ___ a casa, cenaré.", "answer": "llegue"}, {"sentence": "Wie heißt „wenn / als“ auf Spanisch? ___", "answer": "cuando"}, {"sentence": "Wie heißt „während / solange“ auf Spanisch? ___", "answer": "mientras"}, {"sentence": "Wie heißt „sobald“ auf Spanisch? ___", "answer": "en cuanto"}, {"sentence": "Wie heißt „sobald wie möglich“ auf Spanisch? ___", "answer": "tan pronto como"}, {"sentence": "Wie heißt „ankommen“ auf Spanisch? ___", "answer": "llegar"}, {"sentence": "Wie heißt „zu Abend essen“ auf Spanisch? ___", "answer": "cenar"}]},
+{"skillId": "es.b1.desde-hace-durante", "explanation": "Wiederhole in Ruhe: Desde, desde hace und durante: Zeitpunkt vs. Dauer. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Vivo aquí ___ tres años.", "answer": "desde hace"}, {"sentence": "Trabajo en esta empresa ___ 2020.", "answer": "desde"}, {"sentence": "Viví en Roma ___ tres años, pero ya no vivo allí.", "answer": "durante"}, {"sentence": "Wie heißt „seit (fester Zeitpunkt)“ auf Spanisch? ___", "answer": "desde"}, {"sentence": "Wie heißt „seit (Dauer, die bis jetzt andauert) + Presente“ auf Spanisch? ___", "answer": "desde hace"}, {"sentence": "Wie heißt „während, für (Zeitspanne als Ganzes, jede Zeitform)“ auf Spanisch? ___", "answer": "durante"}, {"sentence": "Wie heißt „wohnen, leben“ auf Spanisch? ___", "answer": "vivir"}, {"sentence": "Wie heißt „arbeiten“ auf Spanisch? ___", "answer": "trabajar"}]},
+{"skillId": "es.b1.futuro-simple", "explanation": "Wiederhole in Ruhe: Futuro simple (Bildung und unregelmäßige Stämme). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Mañana ___ todo el día. (trabajar)", "answer": "trabajaré"}, {"sentence": "El año que viene, ellos ___ un nuevo coche. (tener)", "answer": "tendrán"}, {"sentence": "Wie heißt „morgen“ auf Spanisch? ___", "answer": "mañana"}, {"sentence": "Wie heißt „ich werde arbeiten“ auf Spanisch? ___", "answer": "trabajaré"}, {"sentence": "Wie heißt „sie werden haben“ auf Spanisch? ___", "answer": "tendrán"}, {"sentence": "Wie heißt „ich werde kommen“ auf Spanisch? ___", "answer": "vendré"}, {"sentence": "Wie heißt „ich werde machen“ auf Spanisch? ___", "answer": "haré"}, {"sentence": "Wie heißt „ich werde sagen“ auf Spanisch? ___", "answer": "diré"}]},
+{"skillId": "es.b1.imperfecto-indefinido", "explanation": "Wiederhole in Ruhe: Pretérito imperfecto vs. pretérito indefinido (Aspekt in der Vergangenheit). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Cuando ___ niño, vivía en Madrid.", "answer": "era"}, {"sentence": "Ayer ___ al cine con mis amigos.", "answer": "fui"}, {"sentence": "Wie heißt „war (Zustand, imperfecto von ser)“ auf Spanisch? ___", "answer": "era"}, {"sentence": "Wie heißt „ging / war (indefinido von ir/ser)“ auf Spanisch? ___", "answer": "fui"}, {"sentence": "Wie heißt „hatte (imperfecto)“ auf Spanisch? ___", "answer": "tenía"}, {"sentence": "Wie heißt „kam an (indefinido)“ auf Spanisch? ___", "answer": "llegué"}, {"sentence": "Wie heißt „während“ auf Spanisch? ___", "answer": "mientras"}, {"sentence": "Wie heißt „immer“ auf Spanisch? ___", "answer": "siempre"}]},
+{"skillId": "es.b1.negaciones-avanzadas", "explanation": "Wiederhole in Ruhe: Erweiterte Verneinung: nunca, nada, nadie, ninguno, tampoco (doppelte Verneinung). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "No he visto a ___ en la fiesta.", "answer": "nadie"}, {"sentence": "___ he estado en Japón.", "answer": "Nunca"}, {"sentence": "No tengo ___ problema con eso.", "answer": "ningún"}, {"sentence": "Wie heißt „nie, niemals“ auf Spanisch? ___", "answer": "nunca / jamás"}, {"sentence": "Wie heißt „nichts“ auf Spanisch? ___", "answer": "nada"}, {"sentence": "Wie heißt „niemand“ auf Spanisch? ___", "answer": "nadie"}, {"sentence": "Wie heißt „kein, keiner (passt sich in Genus und Numerus an)“ auf Spanisch? ___", "answer": "ninguno / ninguna"}, {"sentence": "Wie heißt „auch nicht“ auf Spanisch? ___", "answer": "tampoco"}]},
+{"skillId": "es.b1.oraciones-subordinadas", "explanation": "Wiederhole in Ruhe: Subordination (porque, aunque, cuando) und Einführung in den Subjuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Me quedo en casa ___ estoy enfermo.", "answer": "porque"}, {"sentence": "Aunque ___, salgo.", "answer": "llueva"}, {"sentence": "Wie heißt „weil“ auf Spanisch? ___", "answer": "porque"}, {"sentence": "Wie heißt „obwohl / auch wenn“ auf Spanisch? ___", "answer": "aunque"}, {"sentence": "Wie heißt „wenn / als“ auf Spanisch? ___", "answer": "cuando"}, {"sentence": "Wie heißt „dass“ auf Spanisch? ___", "answer": "que"}, {"sentence": "Wie heißt „dass er/sie/es sei / dass er/sie/es spreche (Subjuntivo)“ auf Spanisch? ___", "answer": "que esté / que hable"}, {"sentence": "Wie heißt „krank“ auf Spanisch? ___", "answer": "enfermo"}]},
+{"skillId": "es.b1.pedir-una-compensacion", "explanation": "Wiederhole in Ruhe: Subjuntivo nach Erwartungsausdrücken (espero que, es justo que). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Espero que me ___ el dinero del vuelo cancelado. (devolver, subjuntivo)", "answer": "devuelvan"}, {"sentence": "Es justo que la empresa ___ responsabilidad. (asumir, subjuntivo)", "answer": "asuma"}, {"sentence": "Wie heißt „ich hoffe, dass“ auf Spanisch? ___", "answer": "espero que"}, {"sentence": "Wie heißt „es ist gerecht, dass“ auf Spanisch? ___", "answer": "es justo que"}, {"sentence": "Wie heißt „die Entschädigung“ auf Spanisch? ___", "answer": "la compensación"}, {"sentence": "Wie heißt „die Entschädigung (formeller, z. B. Versicherung)“ auf Spanisch? ___", "answer": "la indemnización"}, {"sentence": "Wie heißt „zurückgeben“ auf Spanisch? ___", "answer": "devolver"}, {"sentence": "Wie heißt „die Verantwortung übernehmen“ auf Spanisch? ___", "answer": "asumir la responsabilidad"}]},
+{"skillId": "es.b1.pronombres-indefinidos", "explanation": "Wiederhole in Ruhe: Pronombres indefinidos: alguien, algo, nadie, nada, alguno, ninguno. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¿Hay ___ en la cocina?", "answer": "alguien"}, {"sentence": "No hay ___ solución para este problema.", "answer": "ninguna"}, {"sentence": "¿Necesitas ___ más antes de salir?", "answer": "algo"}, {"sentence": "Wie heißt „jemand (unveränderlich, für Personen)“ auf Spanisch? ___", "answer": "alguien"}, {"sentence": "Wie heißt „niemand (unveränderlich, für Personen)“ auf Spanisch? ___", "answer": "nadie"}, {"sentence": "Wie heißt „etwas (unveränderlich, für Sachen)“ auf Spanisch? ___", "answer": "algo"}, {"sentence": "Wie heißt „nichts (unveränderlich, für Sachen)“ auf Spanisch? ___", "answer": "nada"}, {"sentence": "Wie heißt „einige, mancher/manche (passt sich an)“ auf Spanisch? ___", "answer": "alguno / alguna / algunos / algunas"}]},
+{"skillId": "es.b1.quejarse-en-el-hotel", "explanation": "Wiederhole in Ruhe: Pretérito imperfecto de subjuntivo nach si und ojalá (Höflichkeit und Hypothese). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Si la ducha ___, estaría más contento.", "answer": "funcionara"}, {"sentence": "Ojalá ___ una habitación más tranquila.", "answer": "tuviera"}, {"sentence": "Wie heißt „wenn, falls“ auf Spanisch? ___", "answer": "si"}, {"sentence": "Wie heißt „ich wünschte, hoffentlich“ auf Spanisch? ___", "answer": "ojalá"}, {"sentence": "Wie heißt „wäre (pretérito imperfecto de subjuntivo von ser)“ auf Spanisch? ___", "answer": "fuera / fuese"}, {"sentence": "Wie heißt „könnte (pretérito imperfecto de subjuntivo von poder)“ auf Spanisch? ___", "answer": "pudiera / pudiese"}, {"sentence": "Wie heißt „gäbe (pretérito imperfecto de subjuntivo von haber)“ auf Spanisch? ___", "answer": "hubiera / hubiese"}, {"sentence": "Wie heißt „die Rezeption“ auf Spanisch? ___", "answer": "la recepción"}]},
+{"skillId": "es.b1.resolver-una-queja-en-el-hotel", "explanation": "Wiederhole in Ruhe: Pretérito perfecto compuesto vs. estar + participio (Vorgang vs. Zustand). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "El hotel ya ___ resuelto el problema de la ducha. (haber, presente)", "answer": "ha"}, {"sentence": "Ahora la queja ___ resuelta. (estar, Zustand)", "answer": "está"}, {"sentence": "Wie heißt „sie haben gelöst (Vorgang)“ auf Spanisch? ___", "answer": "han resuelto"}, {"sentence": "Wie heißt „ist gelöst (Zustand)“ auf Spanisch? ___", "answer": "está resuelto / resuelta"}, {"sentence": "Wie heißt „lösen“ auf Spanisch? ___", "answer": "solucionar"}, {"sentence": "Wie heißt „schon, bereits“ auf Spanisch? ___", "answer": "ya"}, {"sentence": "Wie heißt „endlich, schließlich“ auf Spanisch? ___", "answer": "finalmente"}, {"sentence": "Wie heißt „die Beschwerde“ auf Spanisch? ___", "answer": "la queja"}]},
+{"skillId": "es.b1.trabajo", "explanation": "Wiederhole in Ruhe: Wortschatz Berufsleben + ser (dauerhafte Berufsangabe) vs. estar (temporärer Arbeitszustand). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ ingeniera desde hace cinco años. (ser)", "answer": "Soy"}, {"sentence": "Mi hermano ___ en paro desde marzo.", "answer": "está"}, {"sentence": "Wie heißt „der Lebenslauf“ auf Spanisch? ___", "answer": "el currículum"}, {"sentence": "Wie heißt „das Vorstellungsgespräch“ auf Spanisch? ___", "answer": "la entrevista de trabajo"}, {"sentence": "Wie heißt „der Arbeitsvertrag“ auf Spanisch? ___", "answer": "el contrato"}, {"sentence": "Wie heißt „das Gehalt“ auf Spanisch? ___", "answer": "el sueldo"}, {"sentence": "Wie heißt „arbeitslos sein“ auf Spanisch? ___", "answer": "estar en paro"}, {"sentence": "Wie heißt „krankgeschrieben sein“ auf Spanisch? ___", "answer": "estar de baja"}]},
+{"skillId": "es.b2.causa-consecuencia", "explanation": "Wiederhole in Ruhe: Conectores de causa y consecuencia. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Me quedo en casa ___ estoy enfermo.", "answer": "porque"}, {"sentence": "Está lloviendo, ___ voy a llevar un paraguas.", "answer": "por eso"}, {"sentence": "Wie heißt „weil“ auf Spanisch? ___", "answer": "porque"}, {"sentence": "Wie heißt „da (ja) / zumal“ auf Spanisch? ___", "answer": "ya que"}, {"sentence": "Wie heißt „deshalb / also (formell)“ auf Spanisch? ___", "answer": "por tanto"}, {"sentence": "Wie heißt „deshalb / darum (alltäglich)“ auf Spanisch? ___", "answer": "por eso"}, {"sentence": "Wie heißt „da / angesichts dessen, dass“ auf Spanisch? ___", "answer": "puesto que"}, {"sentence": "Wie heißt „der Regenschirm“ auf Spanisch? ___", "answer": "paraguas"}]},
+{"skillId": "es.b2.condicional-compuesto", "explanation": "Wiederhole in Ruhe: Condicional compuesto (haber + participio). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Yo ___ estudiado más, si hubiera tenido tiempo.", "answer": "habría"}, {"sentence": "Si hubiera estudiado más, ___ aprobado el examen.", "answer": "habría"}, {"sentence": "Wie heißt „ich hätte gesprochen“ auf Spanisch? ___", "answer": "habría hablado"}, {"sentence": "Wie heißt „ich hätte studiert/gelernt“ auf Spanisch? ___", "answer": "habría estudiado"}, {"sentence": "Wie heißt „ich hätte bestanden“ auf Spanisch? ___", "answer": "habría aprobado"}, {"sentence": "Wie heißt „wenn ich gehabt hätte“ auf Spanisch? ___", "answer": "si hubiera tenido"}, {"sentence": "Wie heißt „die Zeit“ auf Spanisch? ___", "answer": "tiempo"}, {"sentence": "Wie heißt „die Prüfung“ auf Spanisch? ___", "answer": "examen"}]},
+{"skillId": "es.b2.conectores-logicos", "explanation": "Wiederhole in Ruhe: Conectores lógicos de contraste y concesión. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Estudié mucho; ___, suspendí el examen. (trotzdem, eigener Satz)", "answer": "sin embargo"}, {"sentence": "___ del tráfico, llegamos a tiempo. (trotz + Substantiv)", "answer": "A pesar"}, {"sentence": "Wie heißt „trotzdem, dennoch“ auf Spanisch? ___", "answer": "sin embargo"}, {"sentence": "Wie heißt „trotzdem, dennoch (formeller)“ auf Spanisch? ___", "answer": "no obstante"}, {"sentence": "Wie heißt „trotz“ auf Spanisch? ___", "answer": "a pesar de"}, {"sentence": "Wie heißt „obwohl, auch wenn“ auf Spanisch? ___", "answer": "aunque"}, {"sentence": "Wie heißt „trotz (Synonym zu a pesar de)“ auf Spanisch? ___", "answer": "pese a"}, {"sentence": "Wie heißt „dennoch, alles in allem“ auf Spanisch? ___", "answer": "con todo"}]},
+{"skillId": "es.b2.gerundio", "explanation": "Wiederhole in Ruhe: Gerundio (estar + gerundio). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Estoy ___ (leer) un libro muy interesante.", "answer": "leyendo"}, {"sentence": "Hablar → ___", "answer": "hablando"}, {"sentence": "Wie heißt „sprechend (Gerundio von hablar)“ auf Spanisch? ___", "answer": "hablando"}, {"sentence": "Wie heißt „essend (Gerundio von comer)“ auf Spanisch? ___", "answer": "comiendo"}, {"sentence": "Wie heißt „lesend (Gerundio von leer, unregelmäßig)“ auf Spanisch? ___", "answer": "leyendo"}, {"sentence": "Wie heißt „schlafend (Gerundio von dormir, mit Vokalwechsel)“ auf Spanisch? ___", "answer": "durmiendo"}, {"sentence": "Wie heißt „bittend/bestellend (Gerundio von pedir, mit Vokalwechsel)“ auf Spanisch? ___", "answer": "pidiendo"}, {"sentence": "Wie heißt „gerade etwas tun (Verlaufsform)“ auf Spanisch? ___", "answer": "estar + gerundio"}]},
+{"skillId": "es.b2.medio-ambiente", "explanation": "Wiederhole in Ruhe: Vocabulario: medio ambiente y sociedad. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Debemos reducir la ___ del aire en las ciudades. (die Verschmutzung)", "answer": "contaminación"}, {"sentence": "Es importante ___ el vidrio, el papel y el plástico. (recyceln, Infinitiv)", "answer": "reciclar"}, {"sentence": "Wie heißt „der Klimawandel“ auf Spanisch? ___", "answer": "el cambio climático"}, {"sentence": "Wie heißt „die Verschmutzung“ auf Spanisch? ___", "answer": "la contaminación"}, {"sentence": "Wie heißt „das Recycling“ auf Spanisch? ___", "answer": "el reciclaje"}, {"sentence": "Wie heißt „recyceln“ auf Spanisch? ___", "answer": "reciclar"}, {"sentence": "Wie heißt „die Nachhaltigkeit“ auf Spanisch? ___", "answer": "la sostenibilidad"}, {"sentence": "Wie heißt „nachhaltig“ auf Spanisch? ___", "answer": "sostenible"}]},
+{"skillId": "es.b2.pluscuamperfecto", "explanation": "Wiederhole in Ruhe: Pretérito pluscuamperfecto. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Cuando llegué, ella ya ___ salido.", "answer": "había"}, {"sentence": "Nosotros ya ___ cenado cuando él llamó.", "answer": "habíamos"}, {"sentence": "Wie heißt „ich hatte gesprochen“ auf Spanisch? ___", "answer": "había hablado"}, {"sentence": "Wie heißt „ich/er/sie war gegangen“ auf Spanisch? ___", "answer": "había salido"}, {"sentence": "Wie heißt „wir hatten zu Abend gegessen“ auf Spanisch? ___", "answer": "habíamos cenado"}, {"sentence": "Wie heißt „sie hatten gegessen“ auf Spanisch? ___", "answer": "habían comido"}, {"sentence": "Wie heißt „schon“ auf Spanisch? ___", "answer": "ya"}, {"sentence": "Wie heißt „als / wenn“ auf Spanisch? ___", "answer": "cuando"}]},
+{"skillId": "es.b2.pronombres-demostrativos", "explanation": "Wiederhole in Ruhe: Pronombres demostrativos (este, ese, aquel). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ libro que tengo en la mano es muy interesante.", "answer": "Este"}, {"sentence": "___ montaña a lo lejos es muy alta.", "answer": "Aquella"}, {"sentence": "Wie heißt „dieser/diese (nah beim Sprecher)“ auf Spanisch? ___", "answer": "este / esta"}, {"sentence": "Wie heißt „dieser/diese (nah beim Angesprochenen)“ auf Spanisch? ___", "answer": "ese / esa"}, {"sentence": "Wie heißt „jener/jene (weite Distanz)“ auf Spanisch? ___", "answer": "aquel / aquella"}, {"sentence": "Wie heißt „dies (neutral, beim Sprecher)“ auf Spanisch? ___", "answer": "esto"}, {"sentence": "Wie heißt „das (neutral, beim Angesprochenen)“ auf Spanisch? ___", "answer": "eso"}, {"sentence": "Wie heißt „jenes (neutral, weite Distanz)“ auf Spanisch? ___", "answer": "aquello"}]},
+{"skillId": "es.b2.pronombres-posesivos-tonicos", "explanation": "Wiederhole in Ruhe: Pronombres posesivos tónicos (el mío, el tuyo...). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Este coche es ___. (mío — substantivisch mit Artikel)", "answer": "el mío"}, {"sentence": "Esta casa no es tuya, es ___. (mía — substantivisch mit Artikel)", "answer": "la mía"}, {"sentence": "Wie heißt „meiner / meine (substantivisch)“ auf Spanisch? ___", "answer": "el mío / la mía"}, {"sentence": "Wie heißt „deiner / deine (substantivisch)“ auf Spanisch? ___", "answer": "el tuyo / la tuya"}, {"sentence": "Wie heißt „seiner/ihrer / seine/ihre (substantivisch, mehrdeutig)“ auf Spanisch? ___", "answer": "el suyo / la suya"}, {"sentence": "Wie heißt „unserer / unsere (substantivisch)“ auf Spanisch? ___", "answer": "el nuestro / la nuestra"}, {"sentence": "Wie heißt „eurer / eure (substantivisch)“ auf Spanisch? ___", "answer": "el vuestro / la vuestra"}, {"sentence": "Wie heißt „meine (Plural, substantivisch)“ auf Spanisch? ___", "answer": "los míos / las mías"}]},
+{"skillId": "es.b2.pronombres-relativos", "explanation": "Wiederhole in Ruhe: Pronombres relativos (que, quien, cuyo, donde). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "El libro ___ leí es muy interesante.", "answer": "que"}, {"sentence": "La persona con ___ hablé es mi profesora.", "answer": "quien"}, {"sentence": "Wie heißt „der/die/das (universell, Subjekt & Objekt)“ auf Spanisch? ___", "answer": "que"}, {"sentence": "Wie heißt „wer/den/dem (nur Personen, nach Präposition)“ auf Spanisch? ___", "answer": "quien / quienes"}, {"sentence": "Wie heißt „dessen/deren (kongruiert mit dem Besessenen)“ auf Spanisch? ___", "answer": "cuyo / cuya / cuyos / cuyas"}, {"sentence": "Wie heißt „wo“ auf Spanisch? ___", "answer": "donde"}, {"sentence": "Wie heißt „welcher/welche (formelle Variante)“ auf Spanisch? ___", "answer": "el cual / la cual"}, {"sentence": "Wie heißt „mit dem/der“ auf Spanisch? ___", "answer": "con quien"}]},
+{"skillId": "es.b2.voz-pasiva", "explanation": "Wiederhole in Ruhe: Voz pasiva (ser + participio). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "El almuerzo ___ preparado por el cocinero.", "answer": "es"}, {"sentence": "La carta es ___ (escribir).", "answer": "escrita"}, {"sentence": "Wie heißt „wird gebaut“ auf Spanisch? ___", "answer": "es construida"}, {"sentence": "Wie heißt „wurde gebaut“ auf Spanisch? ___", "answer": "fue construida"}, {"sentence": "Wie heißt „wird gebaut werden“ auf Spanisch? ___", "answer": "será construida"}, {"sentence": "Wie heißt „gelesen (maskulin)“ auf Spanisch? ___", "answer": "leído"}, {"sentence": "Wie heißt „gelesen (feminin)“ auf Spanisch? ___", "answer": "leída"}, {"sentence": "Wie heißt „von (Agent im Passiv)“ auf Spanisch? ___", "answer": "por"}]},
+{"skillId": "es.c1.espanol-de-negocios", "explanation": "Wiederhole in Ruhe: Registro profesional y fórmulas de negocios. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___ (Estimados señores): les escribo en relación con su oferta.", "answer": "Estimados señores"}, {"sentence": "Quedamos a la ___ (espera) de su respuesta.", "answer": "espera"}, {"sentence": "Wie heißt „sehr geehrte Damen und Herren“ auf Spanisch? ___", "answer": "estimados señores"}, {"sentence": "Wie heißt „auf etwas warten (formell)“ auf Spanisch? ___", "answer": "quedar a la espera de"}, {"sentence": "Wie heißt „zu einer Einigung kommen“ auf Spanisch? ___", "answer": "llegar a un acuerdo"}, {"sentence": "Wie heißt „der Kostenvoranschlag, das Budget“ auf Spanisch? ___", "answer": "el presupuesto"}, {"sentence": "Wie heißt „im Anhang, beigefügt“ auf Spanisch? ___", "answer": "adjunto"}, {"sentence": "Wie heißt „mit freundlichen Grüßen“ auf Spanisch? ___", "answer": "reciba un cordial saludo"}]},
+{"skillId": "es.c1.estilo-indirecto", "explanation": "Wiederhole in Ruhe: Estilo indirecto (concordancia de tiempos). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "María dijo: \"Estoy cansada.\" → María dijo que ___ cansada.", "answer": "estaba"}, {"sentence": "Juan dijo: \"Iré mañana.\" → Juan dijo que ___ al día siguiente.", "answer": "iría"}, {"sentence": "Wie heißt „indirekte Rede“ auf Spanisch? ___", "answer": "estilo indirecto"}, {"sentence": "Wie heißt „Zeitenfolge“ auf Spanisch? ___", "answer": "concordancia de tiempos"}, {"sentence": "Wie heißt „am folgenden Tag“ auf Spanisch? ___", "answer": "al día siguiente"}, {"sentence": "Wie heißt „am Vortag“ auf Spanisch? ___", "answer": "el día anterior"}, {"sentence": "Wie heißt „er/sie sagte, dass“ auf Spanisch? ___", "answer": "dijo que"}, {"sentence": "Wie heißt „hatte beendet (Plusquamperfekt)“ auf Spanisch? ___", "answer": "había terminado"}]},
+{"skillId": "es.c1.expresiones-idiomaticas", "explanation": "Wiederhole in Ruhe: Expresiones idiomáticas. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Ayer en la reunión metí la ___ y ofendí a mi jefe sin querer.", "answer": "pata"}, {"sentence": "No me tomes el ___, sé que estás bromeando.", "answer": "pelo"}, {"sentence": "Wie heißt „einen Fehler machen, ins Fettnäpfchen treten“ auf Spanisch? ___", "answer": "meter la pata"}, {"sentence": "Wie heißt „jemanden veräppeln, necken“ auf Spanisch? ___", "answer": "tomar el pelo"}, {"sentence": "Wie heißt „geistesabwesend sein“ auf Spanisch? ___", "answer": "estar en las nubes"}, {"sentence": "Wie heißt „ein Vermögen kosten“ auf Spanisch? ___", "answer": "costar un ojo de la cara"}, {"sentence": "Wie heißt „kein Blatt vor den Mund nehmen“ auf Spanisch? ___", "answer": "no tener pelos en la lengua"}, {"sentence": "Wie heißt „vermissen“ auf Spanisch? ___", "answer": "echar de menos"}]},
+{"skillId": "es.c1.futuro-perfecto", "explanation": "Wiederhole in Ruhe: El futuro perfecto (habré hablado). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Para las ocho, yo ___ (haber) terminado el informe.", "answer": "habré"}, {"sentence": "___ (haber) llegado ya — seguramente están en casa.", "answer": "Habrán"}, {"sentence": "Wie heißt „ich werde gesprochen haben“ auf Spanisch? ___", "answer": "habré hablado"}, {"sentence": "Wie heißt „er/sie wird angekommen sein“ auf Spanisch? ___", "answer": "habrá llegado"}, {"sentence": "Wie heißt „der Bericht“ auf Spanisch? ___", "answer": "el informe"}, {"sentence": "Wie heißt „sicherlich, bestimmt“ auf Spanisch? ___", "answer": "seguramente"}, {"sentence": "Wie heißt „bis dahin“ auf Spanisch? ___", "answer": "para entonces"}, {"sentence": "Wie heißt „das Partizip“ auf Spanisch? ___", "answer": "el participio"}]},
+{"skillId": "es.c1.oraciones-hendidas", "explanation": "Wiederhole in Ruhe: Oraciones hendidas / enfáticas. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Lo que me gusta ___ el chocolate.", "answer": "es"}, {"sentence": "Fue Juan ___ llamó ayer.", "answer": "quien"}, {"sentence": "Wie heißt „das, was“ auf Spanisch? ___", "answer": "lo que"}, {"sentence": "Wie heißt „...war es, der (Person)“ auf Spanisch? ___", "answer": "fue... quien"}, {"sentence": "Wie heißt „es ist so, dass“ auf Spanisch? ___", "answer": "es que"}, {"sentence": "Wie heißt „Spaltsatz, Fokussierungssatz“ auf Spanisch? ___", "answer": "oración hendida"}, {"sentence": "Wie heißt „destacar, enfatizar“ auf Spanisch? ___", "answer": "hervorheben"}, {"sentence": "Wie heißt „derjenige/diejenige, der/die“ auf Spanisch? ___", "answer": "el/la que"}]},
+{"skillId": "es.c1.pluscuamperfecto-subjuntivo", "explanation": "Wiederhole in Ruhe: Pretérito pluscuamperfecto de subjuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Si ___ (estudiar) más, habría aprobado el examen.", "answer": "hubiera estudiado"}, {"sentence": "Ojalá ___ (venir) tú a la fiesta.", "answer": "hubieras venido"}, {"sentence": "Wie heißt „ich hätte gesprochen“ auf Spanisch? ___", "answer": "hubiera hablado"}, {"sentence": "Wie heißt „ich hätte gesprochen (austauschbar)“ auf Spanisch? ___", "answer": "hubiese hablado"}, {"sentence": "Wie heißt „wenn ich gewusst hätte“ auf Spanisch? ___", "answer": "si hubiera sabido"}, {"sentence": "Wie heißt „hätte ich dich doch dabei gehabt“ auf Spanisch? ___", "answer": "ojalá hubieras venido"}, {"sentence": "Wie heißt „ich hätte bestanden (condicional perfecto)“ auf Spanisch? ___", "answer": "habría aprobado"}, {"sentence": "Wie heißt „irreal, nicht eingetreten“ auf Spanisch? ___", "answer": "irreal"}]},
+{"skillId": "es.c1.subjuntivo-perfecto", "explanation": "Wiederhole in Ruhe: El pretérito perfecto de subjuntivo. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Espero que ___ (terminar) el proyecto para mañana.", "answer": "hayas terminado"}, {"sentence": "Dudo que ellos ___ (llegar) todavía.", "answer": "hayan llegado"}, {"sentence": "Wie heißt „ich habe gesprochen (subjuntivo)“ auf Spanisch? ___", "answer": "haya hablado"}, {"sentence": "Wie heißt „ich hoffe, dass du... hast“ auf Spanisch? ___", "answer": "espero que hayas..."}, {"sentence": "Wie heißt „ich freue mich, dass“ auf Spanisch? ___", "answer": "me alegro de que"}, {"sentence": "Wie heißt „noch, bereits“ auf Spanisch? ___", "answer": "todavía"}, {"sentence": "Wie heißt „bezweifeln, dass“ auf Spanisch? ___", "answer": "dudar que"}, {"sentence": "Wie heißt „Partizip“ auf Spanisch? ___", "answer": "partizip (participio)"}]},
+{"skillId": "es.c1.subjuntivo-presente", "explanation": "Wiederhole in Ruhe: El modo subjuntivo (presente). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Quiero que tú ___ (venir) a la fiesta.", "answer": "vengas"}, {"sentence": "Es posible que ___ (llover) mañana.", "answer": "llueva"}, {"sentence": "Wie heißt „es ist möglich, dass (+ subjuntivo)“ auf Spanisch? ___", "answer": "es posible que"}, {"sentence": "Wie heißt „obwohl es regnet“ auf Spanisch? ___", "answer": "aunque llueva"}, {"sentence": "Wie heißt „recht haben“ auf Spanisch? ___", "answer": "tener razón"}, {"sentence": "Wie heißt „dass du kommst“ auf Spanisch? ___", "answer": "que vengas"}, {"sentence": "Wie heißt „bezweifeln, dass (+ subjuntivo)“ auf Spanisch? ___", "answer": "dudar que"}, {"sentence": "Wie heißt „hoffentlich (+ subjuntivo)“ auf Spanisch? ___", "answer": "ojalá"}]},
+{"skillId": "es.c1.vocabulario-academico", "explanation": "Wiederhole in Ruhe: Léxico y registro académico. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Los resultados, ___ (por consiguiente), confirman la hipótesis inicial.", "answer": "por consiguiente"}, {"sentence": "___ (cabe destacar) que este fenómeno no se había estudiado antes.", "answer": "Cabe destacar"}, {"sentence": "Wie heißt „folglich, daher“ auf Spanisch? ___", "answer": "por consiguiente"}, {"sentence": "Wie heißt „dennoch, jedoch (formell)“ auf Spanisch? ___", "answer": "no obstante"}, {"sentence": "Wie heißt „es sei hervorzuheben, dass“ auf Spanisch? ___", "answer": "cabe destacar que"}, {"sentence": "Wie heißt „was ... betrifft“ auf Spanisch? ___", "answer": "en cuanto a"}, {"sentence": "Wie heißt „letztendlich, im Endeffekt“ auf Spanisch? ___", "answer": "en última instancia"}, {"sentence": "Wie heißt „die Hypothese“ auf Spanisch? ___", "answer": "la hipótesis"}]},
+{"skillId": "es.c1.voz-pasiva-refleja", "explanation": "Wiederhole in Ruhe: Pasiva refleja (Passiv mit \"se\"). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Aquí ___ habla español e inglés. (unpersönlich, Singular-Verb)", "answer": "se"}, {"sentence": "Se ___ casas en esta calle. (venden, Plural, weil \"casas\" Plural ist)", "answer": "venden"}, {"sentence": "Wie heißt „wird verkauft / werden verkauft“ auf Spanisch? ___", "answer": "se vende / se venden"}, {"sentence": "Wie heißt „wird benötigt / gesucht“ auf Spanisch? ___", "answer": "se necesita"}, {"sentence": "Wie heißt „ist verboten“ auf Spanisch? ___", "answer": "se prohíbe"}, {"sentence": "Wie heißt „man sagt“ auf Spanisch? ___", "answer": "se dice"}, {"sentence": "Wie heißt „gesucht (Anzeigen-Formel)“ auf Spanisch? ___", "answer": "se busca"}, {"sentence": "Wie heißt „hier“ auf Spanisch? ___", "answer": "aquí"}]},
+{"skillId": "es.c2.diminutivos-aumentativos", "explanation": "Wiederhole in Ruhe: Diminutivos y aumentativos (además del tamaño). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Espera un moment___, ya vengo. (Höflichkeitsdiminutiv)", "answer": "ito"}, {"sentence": "Tiene un problem___ muy grave. (Augmentativ, Intensität)", "answer": "ón"}, {"sentence": "Wie heißt „Diminutivendung (Zuneigung, Höflichkeit, Kleinheit)“ auf Spanisch? ___", "answer": "-ito / -ita"}, {"sentence": "Wie heißt „Augmentativendung (Größe, Intensität, Charakterzug)“ auf Spanisch? ___", "answer": "-ón / -ona"}, {"sentence": "Wie heißt „ein kleiner Moment (höflich)“ auf Spanisch? ___", "answer": "un momentito"}, {"sentence": "Wie heißt „Söhnchen / Töchterchen (liebevoll)“ auf Spanisch? ___", "answer": "hijito / hijita"}, {"sentence": "Wie heißt „ein riesiges Problem“ auf Spanisch? ___", "answer": "un problemón"}, {"sentence": "Wie heißt „ein Heulsuse“ auf Spanisch? ___", "answer": "un llorón / una llorona"}]},
+{"skillId": "es.c2.estilo-formal", "explanation": "Wiederhole in Ruhe: Estilo formal y nominalización (registro burocrático/académico). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Se procedió a la ___ de decisiones respecto al presupuesto.", "answer": "toma"}, {"sentence": "La ___ del contrato tuvo lugar ayer por la tarde.", "answer": "firma"}, {"sentence": "Wie heißt „die Nominalisierung“ auf Spanisch? ___", "answer": "la nominalización"}, {"sentence": "Wie heißt „die Entscheidungsfindung“ auf Spanisch? ___", "answer": "la toma de decisiones"}, {"sentence": "Wie heißt „schreiten zu / vornehmen (formell)“ auf Spanisch? ___", "answer": "proceder a"}, {"sentence": "Wie heißt „das Reflexivpassiv (mit se)“ auf Spanisch? ___", "answer": "la voz pasiva refleja"}, {"sentence": "Wie heißt „durchführen (formell)“ auf Spanisch? ___", "answer": "llevar a cabo"}, {"sentence": "Wie heißt „stattfinden“ auf Spanisch? ___", "answer": "tener lugar"}]},
+{"skillId": "es.c2.estilo-literario", "explanation": "Wiederhole in Ruhe: Estilo literario y prosa elevada. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "La ___ nieve cubría todo el valle. (weiß, vorangestellt für poetischen Effekt)", "answer": "blanca"}, {"sentence": "___ conocer su opinión al respecto. (gehoben statt \"querría\", von querer)", "answer": "Quisiera"}, {"sentence": "Wie heißt „die gehobene Prosa“ auf Spanisch? ___", "answer": "la prosa elevada"}, {"sentence": "Wie heißt „hypotaktisch (verschachtelt)“ auf Spanisch? ___", "answer": "hipotáctico"}, {"sentence": "Wie heißt „parataktisch (kurze Hauptsätze)“ auf Spanisch? ___", "answer": "paratáctico"}, {"sentence": "Wie heißt „ich möchte gerne (gehoben)“ auf Spanisch? ___", "answer": "quisiera"}, {"sentence": "Wie heißt „das Geschenk (gehoben)“ auf Spanisch? ___", "answer": "el obsequio"}, {"sentence": "Wie heißt „die Wohnstätte, das Heim (gehoben)“ auf Spanisch? ___", "answer": "la morada"}]},
+{"skillId": "es.c2.ironia-humor", "explanation": "Wiederhole in Ruhe: Ironía y humor en español. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "¡Qué ___, ya perdimos el autobús otra vez!", "answer": "bien"}, {"sentence": "Qué ___, son las doce y sigues en pijama.", "answer": "madrugador"}, {"sentence": "Wie heißt „die Ironie“ auf Spanisch? ___", "answer": "la ironía"}, {"sentence": "Wie heißt „der Sarkasmus“ auf Spanisch? ___", "answer": "el sarcasmo"}, {"sentence": "Wie heißt „wie schön (ironisch, \"na toll\")“ auf Spanisch? ___", "answer": "qué bien (irónico)"}, {"sentence": "Wie heißt „Frühaufsteher(in)“ auf Spanisch? ___", "answer": "madrugador/a"}, {"sentence": "Wie heißt „na so eine Überraschung“ auf Spanisch? ___", "answer": "vaya, qué sorpresa"}, {"sentence": "Wie heißt „mit spöttischem, ironischem Unterton“ auf Spanisch? ___", "answer": "con retintín"}]},
+{"skillId": "es.c2.jerga-juvenil", "explanation": "Wiederhole in Ruhe: Jerga juvenil y anglicismos. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Esta fiesta está muy ___. (cool, toll)", "answer": "guay"}, {"sentence": "Voy a ___ la foto en Instagram. (posten, Infinitiv)", "answer": "postear"}, {"sentence": "Wie heißt „cool, toll“ auf Spanisch? ___", "answer": "guay"}, {"sentence": "Wie heißt „gefallen, cool sein (umgangssprachlich)“ auf Spanisch? ___", "answer": "molar"}, {"sentence": "Wie heißt „ausflippen, begeistert/überrascht sein“ auf Spanisch? ___", "answer": "flipar"}, {"sentence": "Wie heißt „posten“ auf Spanisch? ___", "answer": "postear"}, {"sentence": "Wie heißt „chatten“ auf Spanisch? ___", "answer": "chatear"}, {"sentence": "Wie heißt „ein Match haben (Dating-App)“ auf Spanisch? ___", "answer": "hacer match"}]},
+{"skillId": "es.c2.juegos-de-palabras", "explanation": "Wiederhole in Ruhe: Juegos de palabras y dobles sentidos. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Se comporta como el que no quiere la ___, pero en realidad lo está buscando.", "answer": "cosa"}, {"sentence": "Wie heißt „das Wortspiel“ auf Spanisch? ___", "answer": "el juego de palabras"}, {"sentence": "Wie heißt „die Doppeldeutigkeit“ auf Spanisch? ___", "answer": "el doble sentido"}, {"sentence": "Wie heißt „der Witz“ auf Spanisch? ___", "answer": "el chiste"}, {"sentence": "Wie heißt „das Homophon“ auf Spanisch? ___", "answer": "el homófono"}, {"sentence": "Wie heißt „beiläufig, wie zufällig (aber absichtlich)“ auf Spanisch? ___", "answer": "como el que no quiere la cosa"}, {"sentence": "Wie heißt „das Wortspiel durch Umstellung (Chiasmus-artig)“ auf Spanisch? ___", "answer": "el retruécano"}, {"sentence": "Wie heißt „zweideutiger Wortwitz (v. a. Mexiko)“ auf Spanisch? ___", "answer": "el albur"}]},
+{"skillId": "es.c2.muletillas-registro", "explanation": "Wiederhole in Ruhe: Muletillas coloquiales y registro (bueno, pues, o sea, vale, venga). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "___, no sé qué decirte ahora mismo.", "answer": "Pues"}, {"sentence": "Nos vemos a las cinco? ___, perfecto.", "answer": "Vale"}, {"sentence": "Wie heißt „na ja / also (Denkpause, Füllwort)“ auf Spanisch? ___", "answer": "pues"}, {"sentence": "Wie heißt „also / ich meine (Umformulierung)“ auf Spanisch? ___", "answer": "o sea"}, {"sentence": "Wie heißt „okay / einverstanden“ auf Spanisch? ___", "answer": "vale"}, {"sentence": "Wie heißt „los / na dann (antreibend, abschließend)“ auf Spanisch? ___", "answer": "venga"}, {"sentence": "Wie heißt „na gut / also (Themenwechsel, Resignation)“ auf Spanisch? ___", "answer": "bueno"}, {"sentence": "Wie heißt „mal sehen / also (Überlegungspause)“ auf Spanisch? ___", "answer": "a ver"}]},
+{"skillId": "es.c2.refranes", "explanation": "Wiederhole in Ruhe: Refranes y dichos populares. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "A quien madruga, Dios le ___.", "answer": "ayuda"}, {"sentence": "No es oro todo lo que ___.", "answer": "reluce"}, {"sentence": "Wie heißt „wer früh aufsteht, dem hilft Gott“ auf Spanisch? ___", "answer": "A quien madruga, Dios le ayuda"}, {"sentence": "Wie heißt „es ist nicht alles Gold, was glänzt“ auf Spanisch? ___", "answer": "No es oro todo lo que reluce"}, {"sentence": "Wie heißt „in einen geschlossenen Mund kommen keine Fliegen“ auf Spanisch? ___", "answer": "En boca cerrada no entran moscas"}, {"sentence": "Wie heißt „Hunde, die bellen, beißen nicht“ auf Spanisch? ___", "answer": "Perro que ladra no muerde"}, {"sentence": "Wie heißt „besser spät als nie“ auf Spanisch? ___", "answer": "Más vale tarde que nunca"}, {"sentence": "Wie heißt „das Sprichwort“ auf Spanisch? ___", "answer": "el refrán"}]},
+{"skillId": "es.c2.retorica", "explanation": "Wiederhole in Ruhe: Figuras retóricas. Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "Eres mi sol. → Das ist eine ___ (kein \"como\" nötig).", "answer": "metáfora"}, {"sentence": "Te lo he dicho un millón de veces. → Das ist eine bewusste Übertreibung, eine ___.", "answer": "hipérbole"}, {"sentence": "Wie heißt „die Metapher“ auf Spanisch? ___", "answer": "la metáfora"}, {"sentence": "Wie heißt „die Hyperbel, Übertreibung“ auf Spanisch? ___", "answer": "la hipérbole"}, {"sentence": "Wie heißt „die Anapher (Wiederholung am Satzanfang)“ auf Spanisch? ___", "answer": "la anáfora"}, {"sentence": "Wie heißt „die Ironie“ auf Spanisch? ___", "answer": "la ironía"}, {"sentence": "Wie heißt „der Vergleich“ auf Spanisch? ___", "answer": "el símil / la comparación"}, {"sentence": "Wie heißt „die Personifikation“ auf Spanisch? ___", "answer": "la personificación"}]},
+{"skillId": "es.c2.variantes-regionales", "explanation": "Wiederhole in Ruhe: Variedades regionales del español (España, México, Río de la Plata, Caribe). Lies den Satz, denke an die Regel und fülle die Lücke.", "variations": [{"sentence": "En España se dice \"___\", pero en México se suele decir \"carro\".", "answer": "coche"}, {"sentence": "En Argentina se usa \"___ tenés\" en lugar de \"tú tienes\".", "answer": "vos"}, {"sentence": "Wie heißt „ihr (informell, nur Spanien)“ auf Spanisch? ___", "answer": "vosotros"}, {"sentence": "Wie heißt „Sie/ihr (formell in Spanien, universell in Lateinamerika)“ auf Spanisch? ___", "answer": "ustedes"}, {"sentence": "Wie heißt „die Verwendung von vos statt tú“ auf Spanisch? ___", "answer": "el voseo"}, {"sentence": "Wie heißt „die Aussprache von c/z als s“ auf Spanisch? ___", "answer": "el seseo"}, {"sentence": "Wie heißt „die Aussprache von c/z als th-Laut (Zentralspanien)“ auf Spanisch? ___", "answer": "el ceceo"}, {"sentence": "Wie heißt „das Auto (Lateinamerika / Spanien)“ auf Spanisch? ___", "answer": "el carro / el coche"}]},
 ];
 
 /**
@@ -10862,6 +12902,7 @@ export function repairTemplateFor(
 ): RepairTemplate | null {
   const base = REPAIR_TEMPLATES.find((t) => t.skillId === skillId) ?? null;
   if (!base) return null;
+  if (skillId.startsWith('es.')) return userLang === 'de' ? base : null;
   if (userLang === DEFAULT_GLOSS_LANG) return base;
 
   const gloss = REPAIR_GLOSSES[userLang]?.[skillId];

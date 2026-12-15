@@ -54,11 +54,12 @@ describe('simplificación Fase 1 (menos caminos, mismo contenido)', () => {
     expect(html).toContain('data-badges-toggle');
   });
 
-  it('el conteo de lecciones es exacto: 400 en español, 484 en total', () => {
+  it('el conteo de lecciones es exacto: 400 en español, 386 en Deutsch, 870 en total', () => {
     const readme = read('README.md');
     expect(readme).toContain('400 lecciones');
     expect(readme).not.toContain('484 lecciones** en 5 cursos con la interfaz en español');
-    expect(readme).toContain('484 en total');
+    expect(readme).toContain('870 lecciones');
+    expect(readme).toContain('386 con explicaciones en Deutsch');
     // La página de idioma no puede decir 81 si el curso tiene 91.
     const aleman = read('dist/es/de/index.html');
     expect(aleman).toContain('91 lecciones');

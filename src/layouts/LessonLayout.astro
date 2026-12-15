@@ -77,7 +77,15 @@ const {
 const levelMeta = LEVEL_MAP[level];
 const premiumLesson = isPremiumLesson(level, order);
 const lockTxt =
-  userLang === 'en'
+  userLang === 'de'
+    ? {
+        title: 'Diese Lektion ist Premium',
+        body: 'A1 und A2 sind vollständig kostenlos, B1 enthält eine kostenlose Probe. Der Rest von B1 sowie B2, C1 und C2 gehören zu Frasuna Premium (4,99 €/Monat oder 39,99 €/Jahr).',
+        beta: 'Wir sind in der Beta und berechnen noch nichts: Schalte die kostenlose Vorschau in diesem Browser frei.',
+        unlock: 'Kostenlose Beta-Vorschau freischalten',
+        view: 'Frasuna Premium ansehen',
+      }
+    : userLang === 'en'
     ? {
         title: 'This lesson is Premium',
         body: 'A1 and A2 are fully free and B1 has a free sample. The rest of B1 and levels B2, C1 and C2 are part of Frasuna Premium (€4.99/month or €39.99/year).',
@@ -169,10 +177,10 @@ const restPath = `/${level}/${path.split('/').pop()}`;
       </div>
     </header>
 
-    <ol class="lesson-steps" aria-label={userLang === 'en' ? 'Lesson steps' : 'Pasos de la lección'}>
-      <li><strong>1</strong> {userLang === 'en' ? 'Read the idea' : 'Lee la idea'}</li>
-      <li><strong>2</strong> {userLang === 'en' ? 'Listen and repeat' : 'Escucha y repite'}</li>
-      <li><strong>3</strong> {userLang === 'en' ? 'Practice' : 'Practica'}</li>
+    <ol class="lesson-steps" aria-label={userLang === 'en' ? 'Lesson steps' : userLang === 'de' ? 'Schritte der Lektion' : 'Pasos de la lección'}>
+      <li><strong>1</strong> {userLang === 'en' ? 'Read the idea' : userLang === 'de' ? 'Idee lesen' : 'Lee la idea'}</li>
+      <li><strong>2</strong> {userLang === 'en' ? 'Listen and repeat' : userLang === 'de' ? 'Hören und nachsprechen' : 'Escucha y repite'}</li>
+      <li><strong>3</strong> {userLang === 'en' ? 'Practice' : userLang === 'de' ? 'Üben' : 'Practica'}</li>
     </ol>
 
     <div class="fun-fact card texture-noise">
@@ -183,7 +191,7 @@ const restPath = `/${level}/${path.split('/').pop()}`;
 
     {
       premiumLesson && (
-        <section class="premium-lock card" data-premium-lock aria-label="Contenido Premium">
+        <section class="premium-lock card" data-premium-lock aria-label={userLang === 'de' ? 'Premium-Inhalt' : userLang === 'en' ? 'Premium content' : 'Contenido Premium'}>
           <span class="eyebrow">🔒 Frasuna Premium · Beta</span>
           <h2>{lockTxt.title}</h2>
           <p>{lockTxt.body}</p>
@@ -192,7 +200,7 @@ const restPath = `/${level}/${path.split('/').pop()}`;
             <button class="btn btn-primary" type="button" data-beta-unlock>
               {lockTxt.unlock}
             </button>
-            <a class="btn btn-ghost" href="/premium/">
+            <a class="btn btn-ghost" href={userLang === 'de' ? '/de/premium/' : '/premium/'}>
               {lockTxt.view}
             </a>
           </div>
@@ -210,7 +218,7 @@ const restPath = `/${level}/${path.split('/').pop()}`;
       data-content-toggle
       aria-expanded="false"
     >
-      {userLang === 'en' ? 'Read full explanation' : 'Ver explicación completa'}
+      {userLang === 'en' ? 'Read full explanation' : userLang === 'de' ? 'Vollständige Erklärung lesen' : 'Ver explicación completa'}
     </button>
     <script is:inline define:vars={{ userLang }}>
       (() => {
@@ -230,9 +238,13 @@ const restPath = `/${level}/${path.split('/').pop()}`;
               ? open
                 ? 'Hide explanation'
                 : 'Read full explanation'
-              : open
-                ? 'Ocultar explicación'
-                : 'Ver explicación completa';
+              : userLang === 'de'
+                ? open
+                  ? 'Erklärung ausblenden'
+                  : 'Vollständige Erklärung lesen'
+                : open
+                  ? 'Ocultar explicación'
+                  : 'Ver explicación completa';
         });
       })();
     </script>

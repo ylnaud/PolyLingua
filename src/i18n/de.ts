@@ -188,6 +188,154 @@ export const de: Dictionary = {
       2: 'Regionale Varietäten, Humor und Rhetorik',
       3: 'Idiomatischer Gebrauch und Nuancen bei Präpositionen',
     },
+    'en-a1': {
+      1: 'Aussprache von Anfang an',
+      2: 'Die Grundlagen der Grammatik',
+      3: 'Wortschatz für den Alltag',
+      4: 'Alltagssituationen',
+    },
+    'fr-a1': {
+      1: 'Wesentliche Grammatik',
+      2: 'Wortschatz und Gespräche',
+      3: 'Grammatik und Aussprache für Fortgeschrittene',
+      4: 'Alltagssituationen',
+    },
+    'it-a1': {
+      1: 'Wesentliche Grammatik',
+      2: 'Wortschatz und Gespräche',
+      3: 'Grammatik und Aussprache für Fortgeschrittene',
+    },
+    'pt-a1': {
+      1: 'Wesentliche Grammatik',
+      2: 'Wortschatz und Gespräche',
+      3: 'Grammatik und Aussprache für Fortgeschrittene',
+    },
+    'en-a2': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Englisch für den Alltag',
+    },
+    'fr-a2': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Sich im Alltag ausdrücken',
+    },
+    'it-a2': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Sich im Alltag ausdrücken',
+    },
+    'pt-a2': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Sich im Alltag ausdrücken',
+    },
+    'en-b1': {
+      1: 'Zusammengesetzte Zeiten und fortgeschrittene Strukturen',
+      2: 'Angewandte Grammatik und Berufswortschatz',
+      3: 'Indefinitpronomen und Zeitdauer',
+    },
+    'fr-b1': {
+      1: 'Nebensätze, Zeiten und Pronomen',
+      2: 'Angewandte Grammatik und Berufswortschatz',
+      3: 'Indefinitpronomen und Zeitdauer',
+    },
+    'it-b1': {
+      1: 'Nebensätze, Zeiten und Pronomen',
+      2: 'Angewandte Grammatik und Berufswortschatz',
+      3: 'Indefinitpronomen und Zeitdauer',
+    },
+    'pt-b1': {
+      1: 'Nebensätze, Zeiten und Pronomen',
+      2: 'Angewandte Grammatik und Berufswortschatz',
+      3: 'Indefinitpronomen und Zeitdauer',
+    },
+    'en-b2': {
+      1: 'Bedingungssätze, Passiv und indirekte Rede',
+      2: 'Fortgeschrittene Konnektoren und Themenwortschatz',
+      3: 'Wünsche, Bedauern und modale Schlussfolgerungen',
+    },
+    'fr-b2': {
+      1: 'Passiv, Relativsätze und Bedingung in der Vergangenheit',
+      2: 'Fortgeschrittene Konnektoren und Themenwortschatz',
+      3: 'Plusquamperfekt und Demonstrativpronomen',
+    },
+    'it-b2': {
+      1: 'Passiv, Relativsätze und Bedingung in der Vergangenheit',
+      2: 'Fortgeschrittene Konnektoren und Themenwortschatz',
+      3: 'Zusammengesetzte Vergangenheit und Hypothesen',
+    },
+    'pt-b2': {
+      1: 'Passiv, Relativsätze und zusammengesetzte Bedingung',
+      2: 'Fortgeschrittene Konnektoren und Themenwortschatz',
+      3: 'Zusammengesetzte Vergangenheit und Demonstrativpronomen',
+    },
+    'en-c1': {
+      1: 'Indirekte Rede, Modalverben und Spaltsätze',
+      2: 'Kollokationen, Konnektoren und Geschäftswortschatz',
+      3: 'Partizipialsätze und formeller Konjunktiv',
+    },
+    'fr-c1': {
+      1: 'Subjonctif, indirekte Rede und Hervorhebung',
+      2: 'Idiomatische Ausdrücke und Fachwortschatz',
+      3: 'Zusammengesetzte Relativpronomen und Futur II',
+    },
+    'it-c1': {
+      1: 'Congiuntivo, indirekte Rede und Satzstellung',
+      2: 'Idiomatische Ausdrücke und Fachwortschatz',
+      3: 'Zusammengesetzter Konjunktiv und Futur II',
+    },
+    'pt-c1': {
+      1: 'Futur-Konjunktiv, indirekte Rede und Spaltsätze',
+      2: 'Idiomatische Ausdrücke und Fachwortschatz',
+      3: 'Passiv mit se und persönlicher Infinitiv',
+    },
+    'en-c2': {
+      1: 'Inversion, Phrasal Verbs und Register',
+      2: 'Rhetorik, Humor und literarischer Stil',
+      3: 'Nominalisierung und britische Feinheiten',
+    },
+    'fr-c2': {
+      1: 'Register, formeller Stil und Ironie',
+      2: 'Frankofonie, Wortspiele und Rhetorik',
+      3: 'Argot, Verlan und Anglizismen',
+    },
+    'it-c2': {
+      1: 'Register, formeller Stil und Ironie',
+      2: 'Regionale Varietäten, Wortspiele und Rhetorik',
+      3: 'Slang, Anglizismen und Neologismen',
+    },
+    'pt-c2': {
+      1: 'Register, formeller Stil und Ironie',
+      2: 'Regionale Varietäten, Wortspiele und Rhetorik',
+      3: 'Umgangssprache, Fremdwörter und Diminutive',
+    },
+    'es-a1': {
+      1: 'Aussprache und erste Sätze',
+      2: 'Die Grundlagen der Grammatik',
+      3: 'Wortschatz für den Alltag',
+      4: 'Alltagssituationen',
+    },
+    'es-a2': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Sich im Alltag ausdrücken',
+    },
+    'es-b1': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Sich im Alltag ausdrücken',
+      3: 'Fortgeschrittene Strukturen',
+    },
+    'es-b2': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Sich im Alltag ausdrücken',
+      3: 'Fortgeschrittene Strukturen',
+    },
+    'es-c1': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Sich im Alltag ausdrücken',
+      3: 'Fortgeschrittene Strukturen',
+    },
+    'es-c2': {
+      1: 'Wichtige grammatische Strukturen',
+      2: 'Sich im Alltag ausdrücken',
+      3: 'Fortgeschrittene Strukturen',
+    },
   },
   skillNames: {
     // ── A1 ────────────────────────────────────────────────────────

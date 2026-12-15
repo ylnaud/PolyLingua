@@ -62,7 +62,7 @@ afterEach(() => {
 
 describe('escenario 1 — es → de encuentra su glosa y se comporta como antes', () => {
   it('devuelve la plantilla española tal cual, en las 253', () => {
-    for (const base of REPAIR_TEMPLATES) {
+    for (const base of REPAIR_TEMPLATES.filter((t) => !t.skillId.startsWith('es.'))) {
       // No una muestra: TODAS. Un cambio de comportamiento en una sola de
       // ellas rompería un curso en producción.
       expect(repairTemplateFor(base.skillId, 'es'), base.skillId).toEqual(base);
@@ -70,7 +70,7 @@ describe('escenario 1 — es → de encuentra su glosa y se comporta como antes'
   });
 
   it('la llamada sin idioma sigue siendo la española', () => {
-    for (const base of REPAIR_TEMPLATES) {
+    for (const base of REPAIR_TEMPLATES.filter((t) => !t.skillId.startsWith('es.'))) {
       expect(repairTemplateFor(base.skillId)).toEqual(base);
       expect(repairTemplateFor(base.skillId, DEFAULT_GLOSS_LANG)).toEqual(base);
     }

@@ -31,3 +31,12 @@ describe('claridad para personas nuevas', () => {
     expect(html).toContain('otra página');
   });
 });
+describe('explicación completa tras navegación SPA', () => {
+  it('el script se reejecuta y el botón controla la región', () => {
+    const html = read('dist/es/de/a1/articulos-der-die-das/index.html');
+    expect(html).toContain('data-astro-rerun');
+    expect(html).toContain('aria-controls="lesson-explanation"');
+    expect(html).toContain('id="lesson-explanation"');
+    expect(html).toContain('Ver explicación completa');
+  });
+});

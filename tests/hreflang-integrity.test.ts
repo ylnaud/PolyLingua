@@ -55,16 +55,16 @@ describe('U-08 — integridad de hreflang', () => {
 
 describe('U-08 — forma fija de USER_LANGUAGES', () => {
   it('son exactamente tres, en este orden, con este estado de activación', () => {
-    expect(USER_LANGUAGES.map((l) => l.id)).toEqual(['es', 'de', 'en']);
-    expect(USER_LANGUAGES.map((l) => l.active)).toEqual([true, false, true]);
+    expect(USER_LANGUAGES.map((l) => l.id)).toEqual(['es', 'en', 'de']);
+    expect(USER_LANGUAGES.map((l) => l.active)).toEqual([true, true, true]);
   });
 
   it('es es el primer idioma activo (varias páginas usan ACTIVE_USER_LANGUAGES[0] como default)', () => {
     expect(ACTIVE_USER_LANGUAGES[0]?.id).toBe('es');
   });
 
-  it('exactamente dos idiomas activos hoy: es y en', () => {
-    expect(ACTIVE_USER_LANGUAGES.map((l) => l.id)).toEqual(['es', 'en']);
+  it('exactamente tres idiomas activos hoy: es, en y de', () => {
+    expect(ACTIVE_USER_LANGUAGES.map((l) => l.id)).toEqual(['es', 'en', 'de']);
   });
 });
 
@@ -79,14 +79,11 @@ describe('U-08 — el selector en el DOM construido', () => {
     ['silo inglés (en/de)', join(DIST, 'en', 'de', 'index.html')],
   ];
 
-  it.each(casos)(
-    '%s tiene exactamente 3 .lang-option (2 habilitados + 1 deshabilitado)',
-    (_, file) => {
-      const html = readFileSync(file, 'utf-8');
-      const total = (html.match(/class="lang-option/g) ?? []).length;
-      const deshabilitados = (html.match(/class="lang-option disabled"/g) ?? []).length;
-      expect(total).toBe(3);
-      expect(deshabilitados).toBe(1);
-    },
-  );
+  it.each(casos)('%s tiene exactamente 3 .lang-option habilitados', (_, file) => {
+    const html = readFileSync(file, 'utf-8');
+    const total = (html.match(/class="lang-option/g) ?? []).length;
+    const deshabilitados = (html.match(/class="lang-option disabled"/g) ?? []).length;
+    expect(total).toBe(3);
+    expect(deshabilitados).toBe(0);
+  });
 });

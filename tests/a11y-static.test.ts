@@ -57,7 +57,11 @@ describe('U-13 — accesibilidad estática', () => {
       if (esRedireccion(html)) continue;
       totalReales += 1;
       const rel = file.replace(DIST, '').replace(/\\/g, '/');
-      const esperado = rel.startsWith('/en/') ? 'en-US' : 'es-ES';
+      const esperado = rel.startsWith('/en/')
+        ? 'en-US'
+        : rel.startsWith('/de/')
+          ? 'de-DE'
+          : 'es-ES';
       const m = html.match(/<html lang="([^"]*)"/);
       if (!m || m[1] !== esperado) {
         malos.push(`${rel} → lang="${m?.[1] ?? 'AUSENTE'}" (esperado "${esperado}")`);

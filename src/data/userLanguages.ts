@@ -52,8 +52,8 @@ export interface UserLanguageMeta {
 
 export const USER_LANGUAGES: UserLanguageMeta[] = [
   { id: 'es', name: 'Español', flag: '🇪🇸', bcp47: 'es-ES', active: true },
-  { id: 'de', name: 'Deutsch', flag: '🇩🇪', bcp47: 'de-DE', active: false },
   { id: 'en', name: 'English', flag: '🇬🇧', bcp47: 'en-US', active: true },
+  { id: 'de', name: 'Deutsch', flag: '🇩🇪', bcp47: 'de-DE', active: true },
 ];
 
 export const ACTIVE_USER_LANGUAGES = USER_LANGUAGES.filter((l) => l.active);

@@ -1,5 +1,6 @@
 import type { UserLanguageId } from '../data/userLanguages';
 import { en, es, type Dictionary } from './dictionary';
+import { de } from './de';
 
 // Un diccionario por UserLanguageId. Hoy existen `es` y `en`, los dos idiomas
 // de interfaz activos (ver src/data/userLanguages.ts). Hubo uno en alemán y se
@@ -11,6 +12,7 @@ import { en, es, type Dictionary } from './dictionary';
 const dictionaries: Partial<Record<UserLanguageId, Dictionary>> = {
   es,
   en,
+  de,
 };
 
 // Si el userLang pedido todavía no tiene diccionario propio, cae a `es`

@@ -1,0 +1,831 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { CANTA_SONGS } from '../../../data/cantaAleman';
+---
+
+<BaseLayout
+  title="Canta Alemán dentro de Frasuna"
+  description="Aprende alemán con canciones dentro de Frasuna: guía en español frase por frase, escucha normal o lenta y ejercicios que repiten tus errores."
+  path="/es/de/canta-aleman"
+  siloContext={{
+    userLang: 'es',
+    targetLang: 'de',
+    restPath: '/canta-aleman',
+    breadcrumbs: [
+      { name: 'Idiomas', href: '/es/' },
+      { name: 'Alemán', href: '/es/de/' },
+      { name: 'Canta Alemán', href: '/es/de/canta-aleman/' },
+    ],
+  }}
+>
+  <main class="container canta-page">
+    <header class="canta-hero card">
+      <p class="eyebrow">🎵 Alemán con canciones</p>
+      <h1>Canta Alemán</h1>
+      <p>
+        Primero entiendes cada frase en español. Después practicas con huecos, elección, orden y
+        dictado. Si fallas, el ejercicio vuelve hasta que lo aciertes dos veces seguidas.
+      </p>
+      <p class="canta-note">
+        Tu avance suma XP, racha, meta y retos de Frasuna. La app independiente de Canta Alemán
+        sigue disponible; este es su modo dentro de Frasuna.
+      </p>
+    </header>
+
+    <section aria-labelledby="canta-songs-title">
+      <h2 id="canta-songs-title">Elige una canción</h2>
+      <div class="song-grid">
+        {
+          CANTA_SONGS.map((song) => (
+            <button type="button" class="song-card card" data-song={song.title}>
+              <span aria-hidden="true">🎵</span>
+              <strong>{song.title}</strong>
+              <small data-song-status>Guía en español + ejercicios</small>
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="card paste-card" aria-labelledby="paste-title">
+      <h2 id="paste-title">O pega tu texto en alemán</h2>
+      <label for="custom-title">Título (opcional)</label>
+      <input id="custom-title" data-custom-title type="text" autocomplete="off" />
+      <label for="custom-text">Texto o letra en alemán</label>
+      <textarea
+        id="custom-text"
+        data-custom-text
+        rows="8"
+        placeholder="Ich stehe wieder auf. Mein Herz gibt niemals auf."></textarea>
+      <div class="paste-actions">
+        <label>
+          Dificultad
+          <select data-difficulty>
+            <option value="facil">Fácil</option>
+            <option value="normal" selected>Normal</option>
+            <option value="dificil">Difícil</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary" data-custom-start>Crear mi guía</button>
+      </div>
+      <p class="hint">
+        El texto se trabaja en tu móvil, sin IA. Solo si pulsas el botón de una frase desconocida se
+        envía esa frase a MyMemory; nunca se envía toda la canción automáticamente.
+      </p>
+      <p data-custom-status role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card guide-card" data-guide hidden aria-labelledby="guide-title">
+      <p class="eyebrow">1 · Guía en español</p>
+      <h2 id="guide-title" data-guide-title tabindex="-1"></h2>
+      <p data-guide-idea></p>
+      <div class="guide-actions">
+        <button type="button" class="btn btn-ghost" data-listen-all>▶ Escuchar guía</button>
+        <button type="button" class="btn btn-ghost" data-listen-all-slow>🐢 Escuchar lento</button>
+      </div>
+      <ol class="phrase-list" data-phrase-list></ol>
+      <section aria-labelledby="vocab-title">
+        <h3 id="vocab-title">Palabras clave</h3>
+        <div class="vocab-grid" data-vocab></div>
+      </section>
+      <button type="button" class="btn btn-primary start-exercises" data-start-exercises>
+        Ya lo entiendo, empezar ejercicios
+      </button>
+    </section>
+
+    <section class="card exercise-card" data-exercise hidden aria-labelledby="exercise-title">
+      <p class="eyebrow">2 · Ejercicios</p>
+      <h2 id="exercise-title" data-exercise-title tabindex="-1">Practica la canción</h2>
+      <div
+        class="exercise-bar"
+        role="progressbar"
+        aria-label="Progreso de la canción"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        data-exercise-bar
+      >
+        <span data-exercise-fill></span>
+      </div>
+      <p data-exercise-progress></p>
+      <p class="exercise-kind" data-exercise-kind></p>
+      <div class="exercise-prompt" data-exercise-prompt lang="de"></div>
+      <p data-exercise-meaning></p>
+      <div class="exercise-tools">
+        <button type="button" class="btn btn-ghost" data-exercise-listen>▶ Escuchar</button>
+        <button type="button" class="btn btn-ghost" data-exercise-listen-slow>🐢 Lento</button>
+      </div>
+      <div class="choice-grid" data-choice-grid></div>
+      <div class="order-answer" data-order-answer aria-live="polite"></div>
+      <label class="answer-label" data-answer-label>
+        Tu respuesta
+        <input data-answer type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      </label>
+      <p class="feedback" data-feedback role="status" aria-live="polite"></p>
+      <div class="exercise-actions">
+        <button type="button" class="btn btn-ghost" data-clear-order hidden>Borrar orden</button>
+        <button type="button" class="btn btn-primary" data-check>Comprobar</button>
+        <button type="button" class="btn btn-primary" data-next hidden>Siguiente</button>
+      </div>
+    </section>
+
+    <section class="card complete-card" data-complete hidden aria-labelledby="complete-title">
+      <p class="complete-medal" aria-hidden="true">🏆</p>
+      <h2 id="complete-title" tabindex="-1">¡Canción completada!</h2>
+      <p data-complete-text></p>
+      <div class="exercise-actions">
+        <button type="button" class="btn btn-primary" data-repeat-song>Repetir canción</button>
+        <a class="btn btn-ghost" href="/logros/">Ver logros y retos</a>
+        <a class="btn btn-ghost" href="/es/de/">Volver a Alemán</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  import { CANTA_SONGS } from '../../../data/cantaAleman';
+  import {
+    answerCurrent,
+    createSession,
+    fetchMyMemoryTranslation,
+    generateExercises,
+    generalIdea,
+    keyVocabulary,
+    localMeaning,
+    normalizeAnswer,
+    normalizePhrase,
+    pronouncePhrase,
+    splitPhrases,
+    uniquePhrases,
+    wordsOf,
+    type CantaExercise,
+    type CantaSession,
+  } from '../../../lib/cantaAleman';
+
+  const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector);
+  const readJson = <T,>(key: string, fallback: T): T => {
+    try {
+      const value = localStorage.getItem(key);
+      return value ? (JSON.parse(value) as T) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const writeJson = (key: string, value: unknown) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+  };
+
+  const MEANINGS_KEY = 'polylingua-canta-significados';
+  const CACHE_KEY = 'polylingua-canta-mymemory-cache';
+  const COMPLETED_KEY = 'polylingua-canta-completadas';
+  const CUSTOM_KEY = 'polylingua-canta-texto-propio';
+
+  let currentTitle = '';
+  let currentPhrases: string[] = [];
+  let currentMeanings: Record<string, string> = {};
+  let session: CantaSession | null = null;
+  let answered = false;
+  let selectedOrder: string[] = [];
+  let firstTry = new Set<string>();
+  let firstTryCorrect = 0;
+
+  function speak(text: string, slow = false) {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'de-DE';
+    utterance.rate = slow ? 0.62 : 0.95;
+    const voice = speechSynthesis
+      .getVoices()
+      .find((item) => item.lang?.toLowerCase().startsWith('de'));
+    if (voice) utterance.voice = voice;
+    speechSynthesis.speak(utterance);
+  }
+
+  function meaningFor(phrase: string): string | null {
+    return localMeaning(
+      phrase,
+      currentMeanings,
+      readJson<Record<string, string>>(MEANINGS_KEY, {}),
+    );
+  }
+
+  function renderSongStatus() {
+    const completed = readJson<string[]>(COMPLETED_KEY, []);
+    document.querySelectorAll<HTMLButtonElement>('[data-song]').forEach((button) => {
+      const status = button.querySelector('[data-song-status]');
+      if (status) {
+        status.textContent = completed.includes(button.dataset.song ?? '')
+          ? '✅ Completada · puedes repetirla'
+          : 'Guía en español + ejercicios';
+      }
+    });
+  }
+
+  function openGuide(title: string, text: string, meanings: Record<string, string> = {}) {
+    currentTitle = title;
+    currentPhrases = uniquePhrases(splitPhrases(text)).map((phrase) => phrase.text);
+    currentMeanings = Object.fromEntries(
+      Object.entries(meanings).map(([phrase, meaning]) => [normalizePhrase(phrase), meaning]),
+    );
+    const guide = $('[data-guide]');
+    const exercise = $('[data-exercise]');
+    const complete = $('[data-complete]');
+    if (!guide || !exercise || !complete) return;
+    exercise.hidden = true;
+    complete.hidden = true;
+    guide.hidden = false;
+    const heading = $('[data-guide-title]');
+    if (heading) heading.textContent = title;
+    const known = currentPhrases.filter((phrase) => meaningFor(phrase)).length;
+    const idea = $('[data-guide-idea]');
+    if (idea) idea.textContent = generalIdea(currentPhrases, known);
+
+    const list = $('[data-phrase-list]');
+    if (list) {
+      list.innerHTML = '';
+      for (const phrase of currentPhrases) {
+        const item = document.createElement('li');
+        const german = document.createElement('p');
+        german.lang = 'de';
+        german.className = 'phrase-de';
+        german.textContent = phrase;
+        const pron = document.createElement('p');
+        pron.className = 'phrase-pron';
+        pron.textContent = pronouncePhrase(phrase);
+        item.append(german, pron);
+        const meaning = meaningFor(phrase);
+        if (meaning) {
+          const spanish = document.createElement('p');
+          spanish.className = 'phrase-es';
+          spanish.textContent = meaning;
+          item.appendChild(spanish);
+        } else {
+          const label = document.createElement('label');
+          label.textContent = 'Significado en español';
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.autocomplete = 'off';
+          label.appendChild(input);
+          const actions = document.createElement('div');
+          actions.className = 'phrase-actions';
+          const save = document.createElement('button');
+          save.type = 'button';
+          save.className = 'btn btn-ghost';
+          save.textContent = 'Guardar significado';
+          const memory = document.createElement('button');
+          memory.type = 'button';
+          memory.className = 'btn btn-ghost';
+          memory.textContent = 'Buscar traducción (MyMemory)';
+          memory.setAttribute('aria-label', `Buscar traducción en MyMemory para: ${phrase}`);
+          const status = document.createElement('p');
+          status.setAttribute('role', 'status');
+          status.setAttribute('aria-live', 'polite');
+          save.addEventListener('click', () => {
+            const value = input.value.trim();
+            if (!value) {
+              status.textContent = 'Escribe primero el significado.';
+              return;
+            }
+            const saved = readJson<Record<string, string>>(MEANINGS_KEY, {});
+            saved[normalizePhrase(phrase)] = value;
+            writeJson(MEANINGS_KEY, saved);
+            status.textContent = '✅ Significado guardado en este móvil.';
+            openGuide(currentTitle, currentPhrases.join('\n'), currentMeanings);
+          });
+          memory.addEventListener('click', async () => {
+            const key = normalizePhrase(phrase);
+            const cache = readJson<Record<string, string>>(CACHE_KEY, {});
+            if (cache[key]) {
+              input.value = cache[key];
+              status.textContent = 'Sugerencia guardada. Revísala y pulsa «Guardar significado».';
+              return;
+            }
+            memory.disabled = true;
+            memory.textContent = 'Buscando solo esta frase…';
+            const result = await fetchMyMemoryTranslation(phrase);
+            memory.disabled = false;
+            memory.textContent = 'Buscar traducción (MyMemory)';
+            if (result.ok) {
+              input.value = result.suggestion;
+              cache[key] = result.suggestion;
+              writeJson(CACHE_KEY, cache);
+              status.textContent =
+                'Sugerencia de MyMemory. Revísala, edítala si quieres y pulsa «Guardar significado».';
+            } else {
+              status.textContent = result.message;
+            }
+          });
+          actions.append(save, memory);
+          const note = document.createElement('p');
+          note.className = 'hint';
+          note.textContent =
+            'Opcional y sin IA: solo si pulsas MyMemory se envía solo esta frase, no toda la canción.';
+          item.append(label, actions, note, status);
+        }
+        const listen = document.createElement('div');
+        listen.className = 'phrase-actions';
+        const normal = document.createElement('button');
+        normal.type = 'button';
+        normal.className = 'btn btn-ghost';
+        normal.textContent = '▶ Escuchar';
+        normal.setAttribute('aria-label', `Escuchar en alemán: ${phrase}`);
+        normal.addEventListener('click', () => speak(phrase));
+        const slow = document.createElement('button');
+        slow.type = 'button';
+        slow.className = 'btn btn-ghost';
+        slow.textContent = '🐢 Lento';
+        slow.setAttribute('aria-label', `Escuchar lento en alemán: ${phrase}`);
+        slow.addEventListener('click', () => speak(phrase, true));
+        listen.append(normal, slow);
+        item.appendChild(listen);
+        list.appendChild(item);
+      }
+    }
+
+    const vocab = $('[data-vocab]');
+    if (vocab) {
+      vocab.innerHTML = '';
+      for (const item of keyVocabulary(currentPhrases)) {
+        const chip = document.createElement('div');
+        chip.className = 'vocab-chip';
+        const word = document.createElement('strong');
+        word.lang = 'de';
+        word.textContent = item.word;
+        const detail = document.createElement('span');
+        detail.textContent = `${item.pron}${item.meaning ? ` · ${item.meaning}` : ''}`;
+        chip.append(word, detail);
+        vocab.appendChild(chip);
+      }
+    }
+    heading?.focus();
+    guide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function currentExercise(): CantaExercise | null {
+    return session?.queue[0]?.ex ?? null;
+  }
+
+  function exercisePrompt(exercise: CantaExercise): string {
+    if (exercise.type === 'fill' || exercise.type === 'choice') {
+      const words = wordsOf(exercise.phrase);
+      return words
+        .map((word, index) => (index === exercise.targetIndex ? '_____' : word))
+        .join(' ');
+    }
+    if (exercise.type === 'order') return 'Toca las palabras en el orden correcto.';
+    return 'Escucha y escribe la frase completa en alemán.';
+  }
+
+  function renderExercise() {
+    const exercise = currentExercise();
+    const section = $('[data-exercise]');
+    if (!exercise || !session || !section) return;
+    answered = false;
+    selectedOrder = [];
+    section.hidden = false;
+    const pct = session.total ? Math.round((session.mastered / session.total) * 100) : 0;
+    $('[data-exercise-bar]')?.setAttribute('aria-valuenow', String(pct));
+    const fill = $<HTMLElement>('[data-exercise-fill]');
+    if (fill) fill.style.width = `${pct}%`;
+    const progress = $('[data-exercise-progress]');
+    if (progress) {
+      progress.textContent = `${session.mastered} de ${session.total} ejercicios dominados · cada uno necesita 2 aciertos seguidos`;
+    }
+    const kind = $('[data-exercise-kind]');
+    if (kind) {
+      kind.textContent = {
+        fill: 'Completa el hueco',
+        choice: 'Elige la palabra correcta',
+        order: 'Ordena la frase',
+        dictation: 'Dictado',
+      }[exercise.type];
+    }
+    const prompt = $('[data-exercise-prompt]');
+    if (prompt) prompt.textContent = exercisePrompt(exercise);
+    const meaning = $('[data-exercise-meaning]');
+    if (meaning) meaning.textContent = meaningFor(exercise.phrase) ?? '';
+    const feedback = $('[data-feedback]');
+    if (feedback) feedback.textContent = '';
+    const input = $<HTMLInputElement>('[data-answer]');
+    if (input) input.value = '';
+    const label = $('[data-answer-label]');
+    if (label) label.hidden = exercise.type === 'choice' || exercise.type === 'order';
+    const check = $<HTMLButtonElement>('[data-check]');
+    if (check) check.hidden = exercise.type === 'choice';
+    const next = $<HTMLButtonElement>('[data-next]');
+    if (next) next.hidden = true;
+    const clear = $<HTMLButtonElement>('[data-clear-order]');
+    if (clear) clear.hidden = exercise.type !== 'order';
+    const orderAnswer = $('[data-order-answer]');
+    if (orderAnswer) orderAnswer.textContent = exercise.type === 'order' ? 'Tu frase: ' : '';
+
+    const choices = $('[data-choice-grid]');
+    if (choices) {
+      choices.innerHTML = '';
+      const options =
+        exercise.type === 'choice'
+          ? (exercise.options ?? [])
+          : exercise.type === 'order'
+            ? (exercise.shuffled ?? [])
+            : [];
+      for (const option of options) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'choice-button';
+        button.lang = 'de';
+        button.textContent = option;
+        button.addEventListener('click', () => {
+          if (answered) return;
+          if (exercise.type === 'choice') {
+            checkAnswer(option);
+          } else {
+            selectedOrder.push(option);
+            button.disabled = true;
+            if (orderAnswer) orderAnswer.textContent = `Tu frase: ${selectedOrder.join(' ')}`;
+          }
+        });
+        choices.appendChild(button);
+      }
+    }
+    if (exercise.type === 'dictation') speak(exercise.phrase, true);
+    if (label && !label.hidden) input?.focus();
+  }
+
+  function expectedAnswer(exercise: CantaExercise): string {
+    if (exercise.type === 'order') return (exercise.words ?? []).join(' ');
+    return exercise.target ?? exercise.phrase;
+  }
+
+  function checkAnswer(value?: string) {
+    const exercise = currentExercise();
+    if (!exercise || !session || answered) return;
+    const input = $<HTMLInputElement>('[data-answer]');
+    const answer =
+      value ?? (exercise.type === 'order' ? selectedOrder.join(' ') : (input?.value ?? ''));
+    if (!answer.trim()) {
+      const feedback = $('[data-feedback]');
+      if (feedback) feedback.textContent = 'Escribe o elige una respuesta primero.';
+      return;
+    }
+    answered = true;
+    const correct = normalizeAnswer(answer) === normalizeAnswer(expectedAnswer(exercise));
+    if (!firstTry.has(exercise.id)) {
+      firstTry.add(exercise.id);
+      if (correct) firstTryCorrect += 1;
+    }
+    const result = answerCurrent(session, correct);
+    const feedback = $('[data-feedback]');
+    if (feedback) {
+      feedback.textContent = correct
+        ? result.masteredNow
+          ? '✅ ¡Dominado! Dos aciertos seguidos.'
+          : '✅ Correcto. Volverá una vez más para confirmarlo.'
+        : `❌ Casi. La respuesta es «${expectedAnswer(exercise)}». Este ejercicio volverá para practicarlo.`;
+    }
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-choice-grid] button')
+      .forEach((button) => (button.disabled = true));
+    const check = $<HTMLButtonElement>('[data-check]');
+    if (check) check.hidden = true;
+    const next = $<HTMLButtonElement>('[data-next]');
+    if (next) {
+      next.hidden = false;
+      next.textContent = result.done ? 'Ver mi premio' : 'Siguiente';
+      next.focus();
+    }
+  }
+
+  function completeSong() {
+    if (!session) return;
+    const completed = readJson<string[]>(COMPLETED_KEY, []);
+    if (!completed.includes(currentTitle)) {
+      completed.push(currentTitle);
+      writeJson(COMPLETED_KEY, completed);
+    }
+    renderSongStatus();
+    const section = $('[data-exercise]');
+    if (section) section.hidden = true;
+    const complete = $('[data-complete]');
+    if (complete) complete.hidden = false;
+    const text = $('[data-complete-text]');
+    if (text) {
+      text.textContent = `Completaste «${currentTitle}»: ${session.total} ejercicios dominados. Tu XP, racha, meta y retos de Frasuna ya se actualizaron.`;
+    }
+    document.dispatchEvent(
+      new CustomEvent('practice-complete', {
+        detail: {
+          score: firstTryCorrect,
+          total: session.total,
+          minutes: 8,
+          sessionType: 'canta-aleman',
+          lessonId: `canta-aleman/${normalizePhrase(currentTitle).replace(/\s+/g, '-')}`,
+        },
+      }),
+    );
+    $('#complete-title')?.focus();
+    complete?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function startExercises() {
+    const difficulty = $<HTMLSelectElement>('[data-difficulty]')?.value as
+      'facil' | 'normal' | 'dificil' | undefined;
+    const exercises = generateExercises(currentPhrases, difficulty ?? 'normal');
+    if (!exercises.length) return;
+    session = createSession(exercises);
+    firstTry = new Set();
+    firstTryCorrect = 0;
+    const guide = $('[data-guide]');
+    if (guide) guide.hidden = true;
+    const title = $('[data-exercise-title]');
+    if (title) title.textContent = `Practica: ${currentTitle}`;
+    renderExercise();
+    title?.focus();
+    $('[data-exercise]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function initCanta() {
+    renderSongStatus();
+    document.querySelectorAll<HTMLButtonElement>('[data-song]').forEach((button) => {
+      if (button.dataset.initialized) return;
+      button.dataset.initialized = 'true';
+      button.addEventListener('click', () => {
+        const song = CANTA_SONGS.find((item) => item.title === button.dataset.song);
+        if (song) openGuide(song.title, song.text, song.meanings);
+      });
+    });
+    const custom = readJson<{ title: string; text: string }>(CUSTOM_KEY, { title: '', text: '' });
+    const titleInput = $<HTMLInputElement>('[data-custom-title]');
+    const textInput = $<HTMLTextAreaElement>('[data-custom-text]');
+    if (titleInput && !titleInput.value) titleInput.value = custom.title;
+    if (textInput && !textInput.value) textInput.value = custom.text;
+    const customStart = $<HTMLButtonElement>('[data-custom-start]');
+    if (customStart && !customStart.dataset.initialized) {
+      customStart.dataset.initialized = 'true';
+      customStart.addEventListener('click', () => {
+        const text = textInput?.value.trim() ?? '';
+        const status = $('[data-custom-status]');
+        if (splitPhrases(text).length < 1) {
+          if (status) status.textContent = 'Pega primero un texto en alemán.';
+          return;
+        }
+        const title = titleInput?.value.trim() || 'Mi texto en alemán';
+        writeJson(CUSTOM_KEY, { title, text });
+        if (status) status.textContent = '';
+        openGuide(title, text);
+      });
+    }
+    const bind = (selector: string, handler: () => void) => {
+      const element = $<HTMLButtonElement>(selector);
+      if (!element || element.dataset.initialized) return;
+      element.dataset.initialized = 'true';
+      element.addEventListener('click', handler);
+    };
+    bind('[data-listen-all]', () => speak(currentPhrases.join(' ')));
+    bind('[data-listen-all-slow]', () => speak(currentPhrases.join(' '), true));
+    bind('[data-start-exercises]', startExercises);
+    bind('[data-exercise-listen]', () => {
+      const exercise = currentExercise();
+      if (exercise) speak(exercise.phrase);
+    });
+    bind('[data-exercise-listen-slow]', () => {
+      const exercise = currentExercise();
+      if (exercise) speak(exercise.phrase, true);
+    });
+    bind('[data-check]', () => checkAnswer());
+    bind('[data-clear-order]', renderExercise);
+    bind('[data-next]', () => {
+      if (!session || session.queue.length === 0) completeSong();
+      else renderExercise();
+    });
+    bind('[data-repeat-song]', startExercises);
+    const input = $<HTMLInputElement>('[data-answer]');
+    if (input && !input.dataset.initialized) {
+      input.dataset.initialized = 'true';
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          checkAnswer();
+        }
+      });
+    }
+  }
+
+  initCanta();
+  document.addEventListener('astro:page-load', initCanta);
+</script>
+
+<style>
+  .canta-page {
+    max-width: 880px;
+    padding-block: 2rem 4rem;
+  }
+  .canta-hero,
+  .paste-card,
+  .guide-card,
+  .exercise-card,
+  .complete-card {
+    padding: 1.4rem;
+    margin-bottom: 1.4rem;
+  }
+  .canta-hero h1 {
+    margin: 0.2rem 0 0.7rem;
+    font-size: clamp(2rem, 7vw, 3.4rem);
+  }
+  .canta-note,
+  .hint {
+    color: var(--text-muted);
+  }
+  .song-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.4rem;
+  }
+  .song-card {
+    display: grid;
+    gap: 0.35rem;
+    text-align: left;
+    padding: 1.1rem;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    min-height: 112px;
+  }
+  .song-card span {
+    font-size: 1.7rem;
+  }
+  .song-card small {
+    color: var(--text-muted);
+  }
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 700;
+    margin-top: 0.9rem;
+  }
+  input,
+  textarea,
+  select {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    color: var(--text);
+    padding: 0.8rem;
+    font: inherit;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .paste-actions,
+  .guide-actions,
+  .phrase-actions,
+  .exercise-tools,
+  .exercise-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    align-items: end;
+    margin-top: 1rem;
+  }
+  .paste-actions label {
+    min-width: 180px;
+  }
+  .btn {
+    min-height: 52px;
+    justify-content: center;
+  }
+  .phrase-list {
+    display: grid;
+    gap: 0.8rem;
+    padding-left: 1.4rem;
+  }
+  .phrase-list li {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+  }
+  .phrase-de {
+    font-size: 1.2rem;
+    font-weight: 850;
+    margin: 0;
+  }
+  .phrase-pron {
+    color: var(--text-muted);
+    margin: 0.25rem 0;
+  }
+  .phrase-es {
+    margin: 0.35rem 0;
+    font-size: 1.05rem;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.65rem;
+  }
+  .vocab-chip {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem;
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+  .vocab-chip span {
+    color: var(--text-muted);
+  }
+  .start-exercises {
+    width: 100%;
+    margin-top: 1.2rem;
+    font-size: 1.05rem;
+  }
+  .exercise-bar {
+    height: 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    overflow: hidden;
+  }
+  .exercise-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.35s ease;
+  }
+  .exercise-kind {
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .exercise-prompt {
+    font-size: clamp(1.35rem, 5vw, 2rem);
+    font-weight: 900;
+    line-height: 1.35;
+    margin: 1rem 0;
+  }
+  .choice-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+  .choice-button {
+    min-height: 52px;
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font: inherit;
+    font-weight: 850;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgb(0 0 0 / 0.18);
+  }
+  .choice-button:disabled {
+    opacity: 0.45;
+  }
+  .order-answer {
+    min-height: 1.6em;
+    font-weight: 800;
+    margin-top: 0.8rem;
+  }
+  .feedback {
+    min-height: 1.6em;
+    font-weight: 850;
+    font-size: 1.05rem;
+  }
+  .complete-card {
+    text-align: center;
+  }
+  .complete-medal {
+    font-size: 3.5rem;
+    margin: 0;
+  }
+  @media (max-width: 620px) {
+    .song-grid {
+      grid-template-columns: 1fr;
+    }
+    .paste-actions .btn,
+    .exercise-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .exercise-bar span {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .song-card,
+    .phrase-list li,
+    .vocab-chip,
+    .choice-button {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+  }
+</style>

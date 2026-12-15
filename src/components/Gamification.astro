@@ -3,36 +3,173 @@ interface Props {
   panel?: boolean;
   userLang?: string;
 }
-const { panel = false, userLang = "es" } = Astro.props;
+const { panel = false, userLang = 'es' } = Astro.props;
+const uiLang = userLang === 'de' ? 'de' : userLang === 'en' ? 'en' : 'es';
+const L = {
+  es: {
+    progress: 'Tu progreso',
+    achievements: 'Mis logros →',
+    achievementsHref: '/logros/',
+    level: 'Nivel',
+    streak: '0 días',
+    levelProgress: 'Progreso al siguiente nivel',
+    mission: '{L.mission}',
+    challenges: 'Retos y premios',
+    today: 'Reto de hoy',
+    todayDo: 'Completa 2 sesiones',
+    todayProgress: 'Progreso del reto de hoy',
+    todayStatus: '0/2 · Premio: Cofre diario +15 XP',
+    week: 'Reto de la semana',
+    weekDo: 'Completa 5 sesiones',
+    weekProgress: 'Progreso del reto de la semana',
+    weekStatus: '0/5 · Premio: Cofre semanal +50 XP y protector de racha',
+    close: 'Cerrar aviso',
+    reward: 'Premio conseguido',
+    rewardEyebrow: '¡Premio conseguido!',
+    done: '¡Lo lograste!',
+    see: 'Ver mis premios',
+    keep: 'Seguir aprendiendo',
+  },
+  en: {
+    progress: 'Your progress',
+    achievements: 'My achievements →',
+    achievementsHref: '/logros/',
+    level: 'Level',
+    streak: '0 days',
+    levelProgress: 'Progress to the next level',
+    mission: 'Today’s mission: earn 30 XP by practising a lesson.',
+    challenges: 'Challenges and rewards',
+    today: 'Today’s challenge',
+    todayDo: 'Complete 2 sessions',
+    todayProgress: 'Today’s challenge progress',
+    todayStatus: '0/2 · Reward: Daily chest +15 XP',
+    week: 'This week’s challenge',
+    weekDo: 'Complete 5 sessions',
+    weekProgress: 'Weekly challenge progress',
+    weekStatus: '0/5 · Reward: Weekly chest +50 XP and a streak shield',
+    close: 'Close notice',
+    reward: 'Reward earned',
+    rewardEyebrow: 'Reward earned!',
+    done: 'You did it!',
+    see: 'See my rewards',
+    keep: 'Keep learning',
+  },
+  de: {
+    progress: 'Dein Fortschritt',
+    achievements: 'Meine Erfolge →',
+    achievementsHref: '/de/logros/',
+    level: 'Level',
+    streak: '0 Tage',
+    levelProgress: 'Fortschritt zum nächsten Level',
+    mission: 'Deine Aufgabe heute: Sammle 30 XP mit einer Lektion.',
+    challenges: 'Aufgaben und Belohnungen',
+    today: 'Aufgabe für heute',
+    todayDo: 'Schließe 2 Einheiten ab',
+    todayProgress: 'Fortschritt der heutigen Aufgabe',
+    todayStatus: '0/2 · Belohnung: Tageskiste +15 XP',
+    week: 'Aufgabe für diese Woche',
+    weekDo: 'Schließe 5 Einheiten ab',
+    weekProgress: 'Fortschritt der Wochenaufgabe',
+    weekStatus: '0/5 · Belohnung: Wochenkiste +50 XP und ein Serien-Schutz',
+    close: 'Hinweis schließen',
+    reward: 'Belohnung erhalten',
+    rewardEyebrow: 'Belohnung erhalten!',
+    done: 'Geschafft!',
+    see: 'Meine Belohnungen ansehen',
+    keep: 'Weiter lernen',
+  },
+}[uiLang];
 ---
 
 {
   panel && (
-    <section class="card gamification-panel" data-gamification-panel aria-label="Tu progreso">
+    <section class="card gamification-panel" data-gamification-panel aria-label={L.progress}>
       <div class="gp-head">
-        <span class="eyebrow">⭐ Tu progreso</span>
-        <a href="/logros/">Mis logros →</a>
+        <span class="eyebrow">⭐ {L.progress}</span>
+        <a href={L.achievementsHref}>{L.achievements}</a>
       </div>
       <p class="gp-level">
-        Nivel <strong data-gp-level>1</strong> · <span data-gp-xp>0 XP</span> · 🔥{' '}
-        <span data-gp-streak>0 días</span>
+        {L.level} <strong data-gp-level>1</strong> · <span data-gp-xp>0 XP</span> · 🔥{' '}
+        <span data-gp-streak>{L.streak}</span>
       </p>
-      <div class="gp-bar" role="progressbar" aria-label="Progreso al siguiente nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-gp-bar>
+      <div
+        class="gp-bar"
+        role="progressbar"
+        aria-label={L.levelProgress}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        data-gp-bar
+      >
         <span data-gp-fill />
       </div>
       <p class="gp-mission" data-gp-mission>
-        Misión de hoy: gana 30 XP practicando una lección.
+        {L.mission}
       </p>
       <p class="gp-next" data-gp-next />
+      <section class="gp-challenges" aria-label={L.challenges}>
+        <h3>🎁 {L.challenges}</h3>
+        <div class="gp-challenge-grid">
+          <article class="gp-challenge" data-challenge="daily">
+            <strong>{L.today}</strong>
+            <span>{L.todayDo}</span>
+            <div
+              class="gp-bar"
+              role="progressbar"
+              aria-label={L.todayProgress}
+              aria-valuemin="0"
+              aria-valuemax="2"
+              aria-valuenow="0"
+              data-challenge-bar
+            >
+              <span data-challenge-fill />
+            </div>
+            <small data-challenge-status>{L.todayStatus}</small>
+          </article>
+          <article class="gp-challenge" data-challenge="weekly">
+            <strong>{L.week}</strong>
+            <span>{L.weekDo}</span>
+            <div
+              class="gp-bar"
+              role="progressbar"
+              aria-label={L.weekProgress}
+              aria-valuemin="0"
+              aria-valuemax="5"
+              aria-valuenow="0"
+              data-challenge-bar
+            >
+              <span data-challenge-fill />
+            </div>
+            <small data-challenge-status>{L.weekStatus}</small>
+          </article>
+        </div>
+        <p class="gp-rewards" data-gp-rewards />
+        <p class="gp-streak-note" data-gp-streak-note />
+      </section>
     </section>
   )
 }
 
 <div class="gamification-toast" data-gamification-toast role="status" aria-live="polite" hidden>
   <span data-gt-emoji aria-hidden="true">⭐</span>
-  <span data-gt-text />
-  <button type="button" data-gt-close aria-label={userLang === "en" ? "Close notice" : "Cerrar aviso"}>✕</button>
+  <span data-gt-text></span>
+  <button type="button" data-gt-close aria-label={L.close}>✕</button>
 </div>
+
+<dialog class="celebration" data-celebration aria-label={L.reward}>
+  <div class="celebration-card">
+    <div class="celebration-medal" data-celebration-medal aria-hidden="true">🏆</div>
+    <p class="celebration-eyebrow">{L.rewardEyebrow}</p>
+    <h2>{L.done}</h2>
+    <ul class="celebration-list" data-celebration-list aria-live="polite"></ul>
+    <p class="celebration-xp" data-celebration-xp></p>
+    <p class="celebration-next" data-celebration-next></p>
+    <div class="celebration-actions">
+      <a class="btn btn-primary" href={L.achievementsHref}>{L.see}</a>
+      <button type="button" class="btn btn-ghost" data-celebration-close>{L.keep}</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
   import {
@@ -43,9 +180,142 @@ const { panel = false, userLang = "es" } = Astro.props;
     emptyGamification,
     levelForXp,
     xpForSession,
+    challengeStatuses,
+    claimCompletedChallenges,
+    nextAchievement,
     type GamificationState,
   } from '../lib/gamification';
 
+  const uiLang = document.documentElement.lang.startsWith('de')
+    ? 'de'
+    : document.documentElement.lang.startsWith('en')
+      ? 'en'
+      : 'es';
+  const C = {
+    es: {
+      nextKeep: 'Siguiente objetivo: mantén tu racha y completa el reto de hoy.',
+      almost: 'Te falta poco',
+      remaining: 'Te faltan',
+      xpPath: 'XP para tu camino',
+      saved: 'Tu premio quedó guardado en Logros.',
+      streak: (n: number) => `${n} día${n === 1 ? '' : 's'} de racha`,
+      dailyDone: '🎉 Meta diaria cumplida. ¡Buen trabajo!',
+      mission: (left: number, goal: number, w: number, wg: number) =>
+        `Misión de hoy: gana ${left} XP más (meta ${goal} XP). Semana: ${w}/${wg} sesiones.`,
+      opened: 'abierto',
+      missing: (n: number) =>
+        `Te ${n === 1 ? 'falta' : 'faltan'} ${n} sesión${n === 1 ? '' : 'es'}`,
+      reward: 'Premio',
+      shield: 'y protector de racha',
+      chests: 'Cofres abiertos',
+      shields: 'Protectores de racha',
+      shieldNote: '🛡️ Tu protector cuidará tu racha cuando practiques hoy.',
+      returnNote: '🌱 Si vuelves hoy, empiezas una racha nueva sin perder tu XP ni tus premios.',
+      care: '🔥 Practica hoy para cuidar tu racha.',
+      start: '🌱 Completa una sesión hoy y empieza tu racha.',
+      dailyChallenge: (xp: number) => `Reto de hoy completado. Premio: +${xp} XP.`,
+      weeklyChallenge: (xp: number) =>
+        `Reto semanal completado. Premio: +${xp} XP y un protector de racha.`,
+      dailyGoal: 'Meta diaria cumplida',
+      earned: (xp: number) => `Ganaste ${xp} XP hoy.`,
+      level: (n: number) => `Nivel ${n}`,
+      levelDetail: 'Subiste de nivel en tu camino.',
+      dailyGoalToast: 'Meta diaria',
+    },
+    en: {
+      nextKeep: 'Next goal: keep your streak and complete today’s challenge.',
+      almost: 'Almost there',
+      remaining: 'You need',
+      xpPath: 'XP for your journey',
+      saved: 'Your reward is saved in Achievements.',
+      streak: (n: number) => `${n} day${n === 1 ? '' : 's'} streak`,
+      dailyDone: '🎉 Daily goal complete. Great work!',
+      mission: (left: number, goal: number, w: number, wg: number) =>
+        `Today’s mission: earn ${left} more XP (goal ${goal} XP). Week: ${w}/${wg} sessions.`,
+      opened: 'opened',
+      missing: (n: number) => `${n} session${n === 1 ? '' : 's'} to go`,
+      reward: 'Reward',
+      shield: 'and a streak shield',
+      chests: 'Chests opened',
+      shields: 'Streak shields',
+      shieldNote: '🛡️ Your shield will protect your streak when you practise today.',
+      returnNote: '🌱 Come back today to start a new streak without losing XP or rewards.',
+      care: '🔥 Practise today to protect your streak.',
+      start: '🌱 Complete one session today and start your streak.',
+      dailyChallenge: (xp: number) => `Today’s challenge complete. Reward: +${xp} XP.`,
+      weeklyChallenge: (xp: number) =>
+        `Weekly challenge complete. Reward: +${xp} XP and a streak shield.`,
+      dailyGoal: 'Daily goal complete',
+      earned: (xp: number) => `You earned ${xp} XP today.`,
+      level: (n: number) => `Level ${n}`,
+      levelDetail: 'You moved up on your journey.',
+      dailyGoalToast: 'Daily goal',
+    },
+    de: {
+      nextKeep: 'Nächstes Ziel: Halte deine Serie und schaffe die heutige Aufgabe.',
+      almost: 'Fast geschafft',
+      remaining: 'Dir fehlen noch',
+      xpPath: 'XP für deinen Weg',
+      saved: 'Deine Belohnung ist bei deinen Erfolgen gespeichert.',
+      streak: (n: number) => `${n} Tag${n === 1 ? '' : 'e'} Serie`,
+      dailyDone: '🎉 Tagesziel geschafft. Gut gemacht!',
+      mission: (left: number, goal: number, w: number, wg: number) =>
+        `Deine Aufgabe heute: Sammle noch ${left} XP (Ziel ${goal} XP). Woche: ${w}/${wg} Einheiten.`,
+      opened: 'geöffnet',
+      missing: (n: number) => `Noch ${n} Einheit${n === 1 ? '' : 'en'}`,
+      reward: 'Belohnung',
+      shield: 'und ein Serien-Schutz',
+      chests: 'Geöffnete Kisten',
+      shields: 'Serien-Schutz',
+      shieldNote: '🛡️ Dein Schutz bewahrt deine Serie, wenn du heute übst.',
+      returnNote:
+        '🌱 Komm heute zurück und beginne eine neue Serie, ohne XP oder Belohnungen zu verlieren.',
+      care: '🔥 Übe heute, um deine Serie zu bewahren.',
+      start: '🌱 Schließe heute eine Einheit ab und beginne deine Serie.',
+      dailyChallenge: (xp: number) => `Heutige Aufgabe geschafft. Belohnung: +${xp} XP.`,
+      weeklyChallenge: (xp: number) =>
+        `Wochenaufgabe geschafft. Belohnung: +${xp} XP und ein Serien-Schutz.`,
+      dailyGoal: 'Tagesziel geschafft',
+      earned: (xp: number) => `Du hast heute ${xp} XP gesammelt.`,
+      level: (n: number) => `Level ${n}`,
+      levelDetail: 'Du bist auf deinem Weg ein Level aufgestiegen.',
+      dailyGoalToast: 'Tagesziel',
+    },
+  }[uiLang];
+  const achievementNames: Record<string, Record<string, [string, string]>> = {
+    en: {
+      'exercises-10': ['First steps', 'Complete 10 exercises.'],
+      'exercises-50': ['Getting going', 'Complete 50 exercises.'],
+      'exercises-100': ['100 exercises', 'Complete 100 exercises.'],
+      'xp-500': ['500 XP', 'Collect 500 XP.'],
+      'daily-goal': ['Daily goal', 'Earn 30 XP in one day.'],
+      'weekly-5': ['Weekly mission', 'Complete 5 sessions this week.'],
+      'a1-complete': ['A1 complete', 'Pass an A1 level exam.'],
+      'lessons-10': ['10 lessons', 'Complete 10 lessons.'],
+    },
+    de: {
+      'exercises-10': ['Erste Schritte', 'Schließe 10 Übungen ab.'],
+      'exercises-50': ['Du kommst in Fahrt', 'Schließe 50 Übungen ab.'],
+      'exercises-100': ['100 Übungen', 'Schließe 100 Übungen ab.'],
+      'xp-500': ['500 XP', 'Sammle 500 XP.'],
+      'daily-goal': ['Tagesziel', 'Sammle 30 XP an einem Tag.'],
+      'weekly-5': ['Wochenaufgabe', 'Schließe diese Woche 5 Einheiten ab.'],
+      'a1-complete': ['A1 geschafft', 'Bestehe eine A1-Prüfung.'],
+      'lessons-10': ['10 Lektionen', 'Schließe 10 Lektionen ab.'],
+    },
+  };
+  const rewardName = (id: string, fallback: string) =>
+    uiLang === 'es'
+      ? fallback
+      : id === 'daily'
+        ? uiLang === 'de'
+          ? 'Tageskiste'
+          : 'Daily chest'
+        : uiLang === 'de'
+          ? 'Wochenkiste'
+          : 'Weekly chest';
+  const achievementText = (a: { id: string; name: string; hint: string }) =>
+    achievementNames[uiLang]?.[a.id] ?? [a.name, a.hint];
   const read = (k: string) => {
     try {
       return localStorage.getItem(k);
@@ -99,7 +369,12 @@ const { panel = false, userLang = "es" } = Astro.props;
       lessons = keys.filter((k) => k.startsWith('polylingua-lesson-done-')).length;
       a1Passed = keys.some((k) => k.startsWith('polylingua-level-passed-') && k.includes('-a1'));
     } catch {}
-    return { lessons, streak: Number(read('polylingua-streak-count') ?? '0') || 0, a1Passed };
+    return {
+      lessons,
+      streak: Number(read('polylingua-streak-count') ?? '0') || 0,
+      a1Passed,
+      streakLastDate: read('polylingua-streak-last-date') ?? '',
+    };
   }
 
   let toastTimer: number | undefined;
@@ -114,12 +389,150 @@ const { panel = false, userLang = "es" } = Astro.props;
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => (el.hidden = true), 6000);
   }
-  document
-    .querySelector('[data-gt-close]')
-    ?.addEventListener('click', () => {
-      const el = document.querySelector<HTMLElement>('[data-gamification-toast]');
-      if (el) el.hidden = true;
-    });
+  document.querySelector('[data-gt-close]')?.addEventListener('click', () => {
+    const el = document.querySelector<HTMLElement>('[data-gamification-toast]');
+    if (el) el.hidden = true;
+  });
+
+  type CelebrationItem = { emoji: string; title: string; detail: string };
+  let pendingCelebrations: CelebrationItem[] = [];
+  let pendingXp = 0;
+  let celebrationTimer: number | undefined;
+  let returnFocus: HTMLElement | null = null;
+
+  function nextObjectiveText(state: GamificationState) {
+    const next = nextAchievement(state, context());
+    if (!next) return C.nextKeep;
+    const unit =
+      next.achievement.id.includes('xp') || next.achievement.id === 'daily-goal' ? ' XP' : '';
+    return `${C.almost}: ${next.achievement.emoji} ${achievementText(next.achievement)[0]}. ${C.remaining} ${next.remaining}${unit}.`;
+  }
+
+  function celebrate(items: CelebrationItem[], xp = 0) {
+    if (items.length === 0) return;
+    for (const item of items) {
+      if (!pendingCelebrations.some((p) => p.title === item.title)) pendingCelebrations.push(item);
+    }
+    pendingXp = Math.max(pendingXp, xp);
+    window.clearTimeout(celebrationTimer);
+    celebrationTimer = window.setTimeout(showCelebration, 120);
+  }
+
+  function showCelebration() {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-celebration]');
+    const list = dialog?.querySelector('[data-celebration-list]');
+    if (!dialog || !list || pendingCelebrations.length === 0) return;
+    if (!dialog.open) returnFocus = document.activeElement as HTMLElement | null;
+    list.innerHTML = '';
+    for (const item of pendingCelebrations) {
+      const li = document.createElement('li');
+      const medal = document.createElement('span');
+      medal.setAttribute('aria-hidden', 'true');
+      medal.textContent = item.emoji;
+      const text = document.createElement('span');
+      const strong = document.createElement('strong');
+      strong.textContent = item.title;
+      const detail = document.createElement('small');
+      detail.textContent = item.detail;
+      text.append(strong, detail);
+      li.append(medal, text);
+      list.appendChild(li);
+    }
+    const medal = dialog.querySelector('[data-celebration-medal]');
+    if (medal) medal.textContent = pendingCelebrations[0].emoji;
+    const xp = dialog.querySelector('[data-celebration-xp]');
+    if (xp) xp.textContent = pendingXp > 0 ? `+${pendingXp} ${C.xpPath}` : C.saved;
+    const next = dialog.querySelector('[data-celebration-next]');
+    if (next) next.textContent = nextObjectiveText(load());
+    pendingCelebrations = [];
+    pendingXp = 0;
+    if (!dialog.open && typeof dialog.showModal === 'function') dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>('[data-celebration-close]')?.focus();
+  }
+
+  document.querySelector('[data-celebration-close]')?.addEventListener('click', () => {
+    document.querySelector<HTMLDialogElement>('[data-celebration]')?.close();
+  });
+  document.querySelector('[data-celebration]')?.addEventListener('close', () => {
+    returnFocus?.focus?.();
+    returnFocus = null;
+  });
+
+  const externalAchievements: Record<string, Record<string, CelebrationItem>> = {
+    es: {
+      combo: {
+        emoji: '💥',
+        title: 'Racha de combo',
+        detail: 'Encadenaste 5 respuestas correctas.',
+      },
+      perfect: {
+        emoji: '💯',
+        title: 'Perfeccionista',
+        detail: 'Acertaste todos los ejercicios de una lección.',
+      },
+      marathon: { emoji: '⚡', title: 'Maratón', detail: 'Completaste 3 lecciones en un día.' },
+      'practice-libre': {
+        emoji: '🎲',
+        title: 'Explorador libre',
+        detail: 'Completaste 5 sesiones de práctica libre.',
+      },
+      'level-passed': {
+        emoji: '🏆',
+        title: 'Nivel superado',
+        detail: 'Aprobaste un examen de nivel.',
+      },
+    },
+    en: {
+      combo: {
+        emoji: '💥',
+        title: 'Combo streak',
+        detail: 'You answered 5 questions correctly in a row.',
+      },
+      perfect: {
+        emoji: '💯',
+        title: 'Perfect lesson',
+        detail: 'You got every exercise in a lesson right.',
+      },
+      marathon: { emoji: '⚡', title: 'Marathon', detail: 'You completed 3 lessons in one day.' },
+      'practice-libre': {
+        emoji: '🎲',
+        title: 'Free explorer',
+        detail: 'You completed 5 free-practice sessions.',
+      },
+      'level-passed': { emoji: '🏆', title: 'Level passed', detail: 'You passed a level exam.' },
+    },
+    de: {
+      combo: {
+        emoji: '💥',
+        title: 'Combo-Serie',
+        detail: 'Du hast 5 Antworten hintereinander richtig beantwortet.',
+      },
+      perfect: {
+        emoji: '💯',
+        title: 'Perfekte Lektion',
+        detail: 'Du hast alle Übungen einer Lektion richtig beantwortet.',
+      },
+      marathon: {
+        emoji: '⚡',
+        title: 'Marathon',
+        detail: 'Du hast 3 Lektionen an einem Tag abgeschlossen.',
+      },
+      'practice-libre': {
+        emoji: '🎲',
+        title: 'Freie Entdeckung',
+        detail: 'Du hast 5 freie Übungseinheiten abgeschlossen.',
+      },
+      'level-passed': {
+        emoji: '🏆',
+        title: 'Level geschafft',
+        detail: 'Du hast eine Level-Prüfung bestanden.',
+      },
+    },
+  };
+  document.addEventListener('polylingua-achievement', ((e: CustomEvent) => {
+    const item = externalAchievements[uiLang][String(e.detail?.id ?? '')];
+    if (item) celebrate([item]);
+  }) as EventListener);
 
   function render(state: GamificationState) {
     const { level, intoLevel, needed } = levelForXp(state.xp);
@@ -132,7 +545,7 @@ const { panel = false, userLang = "es" } = Astro.props;
       set('[data-gp-level]', String(level));
       set('[data-gp-xp]', `${state.xp} XP`);
       const streak = context().streak;
-      set('[data-gp-streak]', `${streak} día${streak === 1 ? '' : 's'} de racha`);
+      set('[data-gp-streak]', C.streak(streak));
       const bar = panel.querySelector('[data-gp-bar]');
       bar?.setAttribute('aria-valuenow', String(pct));
       const fill = panel.querySelector<HTMLElement>('[data-gp-fill]');
@@ -141,11 +554,47 @@ const { panel = false, userLang = "es" } = Astro.props;
       set(
         '[data-gp-mission]',
         dailyLeft === 0
-          ? '🎉 Meta diaria cumplida. ¡Buen trabajo!'
-          : `Misión de hoy: gana ${dailyLeft} XP más (meta ${DAILY_XP_GOAL} XP). Semana: ${state.weeklySessions}/${WEEKLY_SESSION_GOAL} sesiones.`,
+          ? C.dailyDone
+          : C.mission(dailyLeft, DAILY_XP_GOAL, state.weeklySessions, WEEKLY_SESSION_GOAL),
       );
-      const next = ACHIEVEMENTS.find((a) => !state.unlocked.includes(a.id));
-      set('[data-gp-next]', next ? `Siguiente logro: ${next.emoji} ${next.name} — ${next.hint}` : '🏆 ¡Todos los logros de XP conseguidos!');
+      set('[data-gp-next]', nextObjectiveText(state));
+      for (const challenge of challengeStatuses(state)) {
+        const card = panel.querySelector(`[data-challenge="${challenge.id}"]`);
+        if (!card) continue;
+        const bar = card.querySelector('[data-challenge-bar]');
+        bar?.setAttribute('aria-valuenow', String(challenge.current));
+        bar?.setAttribute('aria-valuemax', String(challenge.target));
+        const fill = card.querySelector<HTMLElement>('[data-challenge-fill]');
+        if (fill) fill.style.width = `${Math.round((challenge.current / challenge.target) * 100)}%`;
+        const status = card.querySelector('[data-challenge-status]');
+        if (status) {
+          status.textContent = challenge.rewarded
+            ? `✅ ${rewardName(challenge.id, challenge.rewardName)} ${C.opened} · +${challenge.rewardXp} XP`
+            : `${challenge.current}/${challenge.target} · ${C.missing(challenge.target - challenge.current)} · ${C.reward}: ${rewardName(challenge.id, challenge.rewardName)} +${challenge.rewardXp} XP${challenge.id === 'weekly' ? ` ${C.shield}` : ''}`;
+        }
+      }
+      set(
+        '[data-gp-rewards]',
+        `🎁 ${C.chests}: ${state.rewards.length} · 🛡️ ${C.shields}: ${state.streakFreezes}`,
+      );
+      const ctx = context();
+      const gap = ctx.streakLastDate
+        ? Math.round(
+            (Date.parse(`${todayStr()}T12:00:00Z`) -
+              Date.parse(`${ctx.streakLastDate}T12:00:00Z`)) /
+              86400000,
+          )
+        : 0;
+      set(
+        '[data-gp-streak-note]',
+        gap > 1 && ctx.streak > 0
+          ? state.streakFreezes >= gap - 1
+            ? C.shieldNote
+            : C.returnNote
+          : streak > 0
+            ? C.care
+            : C.start,
+      );
     });
   }
 
@@ -178,26 +627,61 @@ const { panel = false, userLang = "es" } = Astro.props;
     }
     const gained = xpForSession(score, total);
     const beforeLevel = levelForXp(state.xp).level;
+    const beforeDailyXp = state.dailyXp;
     state.xp += gained;
     state.exercises += total;
     state.sessions += 1;
     state.dailyXp += gained;
     state.dailySessions += 1;
     state.weeklySessions += 1;
+    const claimed = claimCompletedChallenges(state);
+    const bonusXp = claimed.reduce((sum, c) => sum + c.rewardXp, 0);
     const ctx = context();
-    const newly = ACHIEVEMENTS.filter(
-      (a) => !state.unlocked.includes(a.id) && a.test(state, ctx),
-    );
+    const newly = ACHIEVEMENTS.filter((a) => !state.unlocked.includes(a.id) && a.test(state, ctx));
     state.unlocked.push(...newly.map((a) => a.id));
     save(state);
     render(state);
     const afterLevel = levelForXp(state.xp).level;
-    if (newly.length > 0) {
-      toast(newly[0].emoji, `¡Logro desbloqueado: ${newly[0].name}! +${gained} XP`);
-    } else if (afterLevel > beforeLevel) {
-      toast('⭐', `¡Nivel ${afterLevel}! Ganaste ${gained} XP.`);
+    const celebrations: CelebrationItem[] = newly.map((a) => ({
+      emoji: a.emoji,
+      title: achievementText(a)[0],
+      detail: achievementText(a)[1],
+    }));
+    for (const challenge of claimed) {
+      celebrations.push({
+        emoji: challenge.id === 'daily' ? '🎁' : '🏆',
+        title: rewardName(challenge.id, challenge.rewardName),
+        detail:
+          challenge.id === 'daily'
+            ? C.dailyChallenge(challenge.rewardXp)
+            : C.weeklyChallenge(challenge.rewardXp),
+      });
+    }
+    if (
+      beforeDailyXp < DAILY_XP_GOAL &&
+      state.dailyXp >= DAILY_XP_GOAL &&
+      !newly.some((a) => a.id === 'daily-goal')
+    ) {
+      celebrations.push({
+        emoji: '🎯',
+        title: C.dailyGoal,
+        detail: C.earned(DAILY_XP_GOAL),
+      });
+    }
+    if (afterLevel > beforeLevel) {
+      celebrations.push({
+        emoji: '⭐',
+        title: C.level(afterLevel),
+        detail: C.levelDetail,
+      });
+    }
+    if (celebrations.length > 0) {
+      celebrate(celebrations, gained + bonusXp);
     } else if (gained > 0) {
-      toast('⭐', `+${gained} XP · Meta diaria: ${Math.min(state.dailyXp, DAILY_XP_GOAL)}/${DAILY_XP_GOAL}`);
+      toast(
+        '⭐',
+        `+${gained} XP · ${C.dailyGoalToast}: ${Math.min(state.dailyXp, DAILY_XP_GOAL)}/${DAILY_XP_GOAL}`,
+      );
     }
   }) as EventListener);
 </script>
@@ -262,5 +746,183 @@ const { panel = false, userLang = "es" } = Astro.props;
     color: inherit;
     cursor: pointer;
     font-size: 1rem;
+  }
+
+  .gp-challenges {
+    margin-top: 1rem;
+  }
+  .gp-challenges h3 {
+    margin: 0 0 0.7rem;
+    font-size: 1.05rem;
+  }
+  .gp-challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .gp-challenge {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.08);
+  }
+  .gp-challenge span,
+  .gp-challenge small {
+    color: var(--text-muted);
+  }
+  .gp-rewards,
+  .gp-streak-note {
+    margin: 0.75rem 0 0;
+    font-weight: 700;
+  }
+  .celebration {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: min(92vw, 520px);
+    width: 100%;
+  }
+  .celebration::backdrop {
+    background: rgb(3 7 18 / 0.72);
+  }
+  .celebration-card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: #fff;
+    border: 2px solid rgb(255 255 255 / 0.35);
+    border-radius: 28px;
+    padding: 1.6rem;
+    background:
+      radial-gradient(circle at 15% 0%, rgb(34 211 238 / 0.75), transparent 38%),
+      radial-gradient(circle at 90% 15%, rgb(232 121 249 / 0.7), transparent 36%),
+      linear-gradient(155deg, #0f172a, #1e3a8a 55%, #581c87);
+    box-shadow: 0 28px 70px rgb(0 0 0 / 0.5);
+  }
+  .celebration-medal {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 0.8rem;
+    display: grid;
+    place-items: center;
+    font-size: 3rem;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fde68a, #f59e0b);
+    box-shadow:
+      0 14px 30px rgb(0 0 0 / 0.35),
+      inset 0 2px 3px rgb(255 255 255 / 0.8);
+    animation: celebration-pop 0.65s ease both;
+  }
+  @keyframes celebration-pop {
+    0% {
+      transform: scale(0.65) rotate(-6deg);
+    }
+    65% {
+      transform: scale(1.1) rotate(3deg);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  .celebration-eyebrow {
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #bae6fd;
+  }
+  .celebration h2 {
+    margin: 0.3rem 0 1rem;
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    color: #fff;
+  }
+  .celebration-list {
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+  .celebration-list li {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.85rem;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.28);
+  }
+  .celebration-list li > span:first-child {
+    font-size: 1.8rem;
+  }
+  .celebration-list strong,
+  .celebration-list small {
+    display: block;
+  }
+  .celebration-list small {
+    color: #e0e7ff;
+    margin-top: 0.15rem;
+  }
+  .celebration-xp {
+    font-size: 1.25rem;
+    font-weight: 950;
+    color: #fde68a;
+    margin: 1rem 0 0.35rem;
+  }
+  .celebration-next {
+    color: #e0f2fe;
+    margin: 0 0 1.2rem;
+  }
+  .celebration-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+  .celebration-actions .btn {
+    min-height: 52px;
+    justify-content: center;
+  }
+  .celebration-actions .btn-ghost {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.55);
+    background: rgb(255 255 255 / 0.12);
+  }
+  @media (max-width: 560px) {
+    .gp-challenge-grid {
+      grid-template-columns: 1fr;
+    }
+    .celebration-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .celebration-medal {
+      animation: none;
+    }
+    .gp-bar span {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .celebration-card,
+    .celebration-list li,
+    .celebration-medal {
+      background: Canvas;
+      color: CanvasText;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+    .celebration h2,
+    .celebration-eyebrow,
+    .celebration-xp,
+    .celebration-next,
+    .celebration-list small {
+      color: CanvasText;
+    }
   }
 </style>

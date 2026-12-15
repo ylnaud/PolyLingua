@@ -23,3 +23,52 @@ describe('gamificación Frasuna', () => {
     expect(byId['daily-goal']).toBe(true);
   });
 });
+
+import {
+  challengeStatuses,
+  claimCompletedChallenges,
+  nextAchievement,
+  streakAfterPractice,
+} from '../src/lib/gamification';
+
+describe('retos, premios y retorno amable', () => {
+  it('reto diario y semanal se premian una sola vez', () => {
+    const s = {
+      ...emptyGamification(),
+      dailyDate: '2026-12-15',
+      dailySessions: 2,
+      weekKey: '2026-12-14',
+      weeklySessions: 5,
+    };
+    expect(challengeStatuses(s).map((c) => c.complete)).toEqual([true, true]);
+    const claimed = claimCompletedChallenges(s);
+    expect(claimed.map((c) => c.rewardName)).toEqual(['Cofre diario', 'Cofre semanal']);
+    expect(s.xp).toBe(65);
+    expect(s.rewards).toEqual(['daily:2026-12-15', 'weekly:2026-12-14']);
+    expect(s.streakFreezes).toBe(1);
+    expect(claimCompletedChallenges(s)).toEqual([]);
+    expect(s.xp).toBe(65);
+  });
+
+  it('muestra el logro más cercano para el aviso de te falta poco', () => {
+    const s = { ...emptyGamification(), exercises: 49, unlocked: ['exercises-10'] };
+    const next = nextAchievement(s, { lessons: 0, streak: 0, a1Passed: false });
+    expect(next?.achievement.id).toBe('exercises-50');
+    expect(next?.remaining).toBe(1);
+  });
+
+  it('protector ganado cubre un día perdido y sin protector se vuelve sin castigo', () => {
+    expect(streakAfterPractice(6, '2026-12-13', '2026-12-15', 1)).toEqual({
+      count: 7,
+      freezes: 0,
+      freezesUsed: 1,
+      restarted: false,
+    });
+    expect(streakAfterPractice(6, '2026-12-13', '2026-12-15', 0)).toEqual({
+      count: 1,
+      freezes: 0,
+      freezesUsed: 0,
+      restarted: true,
+    });
+  });
+});

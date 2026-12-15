@@ -168,10 +168,14 @@ const structuredData = {
   <section class="canta container" aria-labelledby="canta-title">
     <p class="canta-line">
       <strong id="canta-title">🎵 ¿Aprendes alemán con canciones?</strong>
-      Canta Alemán es otra app, separada de Frasuna:
-      <a href="https://canta-aleman.thyronemiguelvegasantana-c6e.workers.dev/"
-        >probar Canta Alemán →</a
-      >
+      Ahora Canta Alemán vive también dentro de Frasuna, con tu mismo XP y tus retos:
+      <a href="/es/de/canta-aleman/">abrir Canta Alemán →</a>
+      <span>
+        La app independiente sigue disponible en
+        <a href="https://canta-aleman.thyronemiguelvegasantana-c6e.workers.dev/"
+          >su enlace de siempre (otra página) ↗</a
+        >.
+      </span>
     </p>
   </section>
 
@@ -183,7 +187,17 @@ const structuredData = {
       {
         faqs.map((item) => (
           <details class="card faq-item">
-            <summary>{item.q}</summary>
+            <summary>
+              <>
+                <span>{item.q}</span>
+                <span class="faq-action">
+                  <>
+                    <span class="when-closed">👆 Toca para abrir ⌄</span>
+                    <span class="when-open">Toca para cerrar ⌃</span>
+                  </>
+                </span>
+              </>
+            </summary>
             <p>{item.a}</p>
           </details>
         ))
@@ -455,6 +469,36 @@ const structuredData = {
     .hero-stat-num {
       font-size: 1.35rem;
     }
+  }
+  .faq-item > summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 56px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-item > summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item > summary:focus-visible {
+    outline: 3px solid var(--focus, var(--accent));
+    outline-offset: 3px;
+  }
+  .faq-action {
+    margin-left: auto;
+    white-space: nowrap;
+    font-weight: 900;
+    font-size: 0.88rem;
+  }
+  .faq-item .when-open {
+    display: none;
+  }
+  .faq-item[open] .when-closed {
+    display: none;
+  }
+  .faq-item[open] .when-open {
+    display: inline;
   }
 </style>
 

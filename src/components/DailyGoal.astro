@@ -156,7 +156,8 @@ const t = getDictionary((userLang ?? ACTIVE_USER_LANGUAGES[0].id) as never).widg
 </style>
 
 <script>
-  import { today, yesterday, read, write } from '../lib/storage';
+  import { today, read, write } from '../lib/storage';
+  import { GAMIFICATION_KEY, emptyGamification, streakAfterPractice } from '../lib/gamification';
 
   type Progress = { minutes: number; lessons: number };
 
@@ -192,13 +193,26 @@ const t = getDictionary((userLang ?? ACTIVE_USER_LANGUAGES[0].id) as never).widg
     write('polylingua-progress-minutes', String(prev.minutes + minutes));
     write('polylingua-progress-lessons', String(prev.lessons + 1));
 
-    const lastActive = read('polylingua-streak-last-date');
+    const lastActive = read('polylingua-streak-last-date') ?? '';
     if (lastActive !== t) {
-      const count = lastActive === yesterday(t) ? getStreak() + 1 : 1;
-      write('polylingua-streak-count', String(count));
+      let gamification = emptyGamification();
+      try {
+        gamification = { ...gamification, ...JSON.parse(read(GAMIFICATION_KEY) ?? '{}') };
+      } catch {}
+      const result = streakAfterPractice(
+        getStreak(),
+        lastActive,
+        t,
+        gamification.streakFreezes ?? 0,
+      );
+      if (result.freezesUsed > 0) {
+        gamification.streakFreezes = result.freezes;
+        write(GAMIFICATION_KEY, JSON.stringify(gamification));
+      }
+      write('polylingua-streak-count', String(result.count));
       write('polylingua-streak-last-date', t);
       const prev = Number(read('polylingua-streak-max') ?? '0');
-      if (count > prev) write('polylingua-streak-max', String(count));
+      if (result.count > prev) write('polylingua-streak-max', String(result.count));
     }
   }
 

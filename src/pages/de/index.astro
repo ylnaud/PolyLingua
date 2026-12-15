@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gamification from '../../components/Gamification.astro';
+const alternates = [
+  { hreflang: 'es-ES', href: '/es/' },
+  { hreflang: 'en-US', href: '/en/' },
+  { hreflang: 'de-DE', href: '/de/' },
+  {
+    hreflang: 'x-default',
+    href: '/es/',
+  },
+];
+---
+
+<BaseLayout
+  title="Sprachen lernen mit Frasuna"
+  description="Frasuna auf Deutsch: Wähle einen Sprachkurs von A1 bis C2, übe mit Liedern, sammle XP und behalte deine Lernserie im Blick."
+  path="/de/"
+  userLang="de"
+  alternates={alternates}
+>
+  <section class="container hero">
+    <span class="eyebrow">Frasuna auf Deutsch</span>
+    <h1>Sprachen lernen, Schritt für Schritt.</h1>
+    <p>
+      Die Bedienung von Frasuna ist jetzt auf Deutsch. Die ausführlichen Erklärungen in den Kursen
+      gibt es zurzeit auf Spanisch und, für Deutsch als Lernsprache, auch auf Englisch. Das steht
+      bei jedem Kurs dabei, damit du nicht raten musst.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#kurse">Kurs auswählen →</a>
+      <a class="btn btn-ghost" href="/de/canta-aleman/">🎵 Mit Liedern üben</a>
+    </div>
+  </section>
+  <section class="container"><Gamification panel userLang="de" /></section>
+  <section class="container" id="kurse">
+    <h2>Welchen Kurs möchtest du öffnen?</h2>
+    <p class="muted">Tippe auf eine Karte. Die Erklärungssprache steht direkt darunter.</p>
+    <div class="grid">
+      <a class="card course" href="/es/de/"
+        ><strong>🇩🇪 Deutsch lernen</strong><span>Erklärungen auf Spanisch · A1–C2</span><b
+          >Öffnen →</b
+        ></a
+      >
+      <a class="card course" href="/en/de/"
+        ><strong>🇩🇪 Deutsch lernen</strong><span>Erklärungen auf Englisch · A1–C2</span><b
+          >Öffnen →</b
+        ></a
+      >
+      <a class="card course" href="/es/en/"
+        ><strong>🇬🇧 Englisch lernen</strong><span>Erklärungen auf Spanisch · A1–C2</span><b
+          >Öffnen →</b
+        ></a
+      >
+      <a class="card course" href="/es/fr/"
+        ><strong>🇫🇷 Französisch lernen</strong><span>Erklärungen auf Spanisch · A1–C2</span><b
+          >Öffnen →</b
+        ></a
+      >
+      <a class="card course" href="/es/it/"
+        ><strong>🇮🇹 Italienisch lernen</strong><span>Erklärungen auf Spanisch · A1–C2</span><b
+          >Öffnen →</b
+        ></a
+      >
+      <a class="card course" href="/es/pt/"
+        ><strong>🇵🇹 Portugiesisch lernen</strong><span>Erklärungen auf Spanisch · A1–C2</span><b
+          >Öffnen →</b
+        ></a
+      >
+    </div>
+  </section>
+  <section class="container grid">
+    <a class="card course" href="/de/logros/"
+      ><strong>🏆 Erfolge und Belohnungen</strong><span
+        >XP, Aufgaben, Kisten und dein Serien-Schutz.</span
+      ><b>Ansehen →</b></a
+    >
+    <a class="card course" href="/de/repasar/"
+      ><strong>🔁 Wiederholen</strong><span
+        >Übe die Wörter und Themen, bei denen du Fehler gemacht hast.</span
+      ><b>Starten →</b></a
+    >
+    <a class="card course" href="/de/premium/"
+      ><strong>⭐ Premium</strong><span>Beta-Vorschau. Zurzeit wird nichts berechnet.</span><b
+        >Mehr erfahren →</b
+      ></a
+    >
+  </section>
+</BaseLayout>
+<style>
+  .hero {
+    padding-block: 3rem 1rem;
+    max-width: 820px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 1.05;
+  }
+  .hero p,
+  .muted {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .actions .btn {
+    min-height: 52px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    padding-block: 1rem 2rem;
+  }
+  .course {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    min-height: 132px;
+  }
+  .course strong {
+    font-size: 1.15rem;
+  }
+  .course span {
+    color: var(--text-muted);
+  }
+  .course b {
+    margin-top: auto;
+  }
+  .course:focus-visible {
+    outline: 3px solid var(--focus, var(--accent));
+    outline-offset: 3px;
+  }
+</style>

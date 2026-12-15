@@ -11,7 +11,7 @@
 // tres. Antes estaban también francés, italiano y portugués, prometiendo una
 // interfaz que nadie estaba escribiendo, y se quitaron de USER_LANGUAGES por
 // eso. Añadir uno significa comprometerse a traducirlo.
-import { USER_LANGUAGES, type UserLanguageId } from '../data/userLanguages';
+import { ACTIVE_USER_LANGUAGES, USER_LANGUAGES, type UserLanguageId } from '../data/userLanguages';
 import {
   courseHasLesson,
   getTargetLangsFor,
@@ -52,7 +52,23 @@ const restIsSpanishOnly = SPANISH_GLOSS_TOOLS.includes(restTool);
 const lessonLevel = LEVELS.some((l) => l.id === restTool) ? restTool : null;
 const lessonSlug = lessonLevel && restSegments.length === 2 ? restSegments[1] : null;
 
+const specialEquivalents: Record<string, Partial<Record<UserLanguageId, string>>> = {
+  '/': { es: '/es/', en: '/en/', de: '/de/' },
+  '/es/': { es: '/es/', en: '/en/', de: '/de/' },
+  '/en/': { es: '/es/', en: '/en/', de: '/de/' },
+  '/de/': { es: '/es/', en: '/en/', de: '/de/' },
+  '/logros/': { es: '/logros/', en: '/logros/', de: '/de/logros/' },
+  '/de/logros/': { es: '/logros/', en: '/logros/', de: '/de/logros/' },
+  '/premium/': { es: '/premium/', en: '/premium/', de: '/de/premium/' },
+  '/de/premium/': { es: '/premium/', en: '/premium/', de: '/de/premium/' },
+  '/es/de/canta-aleman/': { es: '/es/de/canta-aleman/', en: '/en/de/', de: '/de/canta-aleman/' },
+  '/de/canta-aleman/': { es: '/es/de/canta-aleman/', en: '/en/de/', de: '/de/canta-aleman/' },
+  '/de/repasar/': { es: '/es/repasar/', en: '/en/repasar/', de: '/de/repasar/' },
+};
+
 function hrefFor(langId: UserLanguageId): string {
+  const special = specialEquivalents[Astro.url.pathname]?.[langId];
+  if (special) return special;
   const courseExists = !!targetLang && getTargetLangsFor(langId).includes(targetLang as never);
   const toolExists = !restIsSpanishOnly || langId === SPANISH_GLOSS_USER_LANG;
   const lessonExists =
@@ -67,31 +83,53 @@ function hrefFor(langId: UserLanguageId): string {
 
 // No hace falta prop: el idioma de interfaz ya sale de la propia URL, arriba.
 const t = getDictionary(currentUserLang as never).widgets.selectorIdioma;
+const currentLanguage = USER_LANGUAGES.find((l) => l.id === currentUserLang);
+const panelTitle =
+  currentUserLang === 'en'
+    ? 'Page language'
+    : currentUserLang === 'de'
+      ? 'Sprache der Seite'
+      : 'Idioma de la página';
+const panelNote =
+  currentUserLang === 'en'
+    ? 'Choose the language for reading Frasuna. The language you are learning is chosen separately in the course list.'
+    : currentUserLang === 'de'
+      ? 'Wähle die Sprache, in der du Frasuna lesen möchtest. Die Lernsprache wählst du getrennt in der Kursliste.'
+      : 'Elige el idioma para leer Frasuna. El idioma que quieres aprender se elige aparte en la lista de cursos.';
+const triggerLabel =
+  currentUserLang === 'en'
+    ? `${t.aria}. Current: ${currentLanguage?.name ?? 'English'}`
+    : currentUserLang === 'de'
+      ? `${t.aria}. Aktuell: ${currentLanguage?.name ?? 'Deutsch'}`
+      : `${t.aria}. Actual: ${currentLanguage?.name ?? 'Español'}`;
 ---
 
 <details class="lang-selector">
-  <summary class="lang-selector-trigger" aria-label={t.aria}>
-    <span aria-hidden="true">{USER_LANGUAGES.find((l) => l.id === currentUserLang)?.flag}</span>
+  <summary class="lang-selector-trigger" aria-label={triggerLabel} title={triggerLabel}>
+    <span aria-hidden="true">{currentLanguage?.flag}</span>
+    <span class="lang-selector-code" aria-hidden="true">{currentUserLang.toUpperCase()}</span>
+    <span class="lang-selector-chevron" aria-hidden="true">▾</span>
   </summary>
-  <div class="lang-selector-panel">
+  <div class="lang-selector-panel" role="group" aria-label={panelTitle}>
+    <p class="lang-selector-title">{panelTitle}</p>
     {
-      USER_LANGUAGES.map((lang) =>
-        lang.active ? (
-          <a
-            class={lang.id === currentUserLang ? 'lang-option current' : 'lang-option'}
-            href={hrefFor(lang.id)}
-            aria-current={lang.id === currentUserLang ? 'true' : undefined}
-          >
-            <span aria-hidden="true">{lang.flag}</span> <span lang={lang.bcp47}>{lang.name}</span>
-          </a>
-        ) : (
-          <span class="lang-option disabled" aria-disabled="true">
-            <span aria-hidden="true">{lang.flag}</span> <span lang={lang.bcp47}>{lang.name}</span>
-            <em>{t.proximamente}</em>
-          </span>
-        ),
-      )
+      ACTIVE_USER_LANGUAGES.map((lang) => (
+        <a
+          class={lang.id === currentUserLang ? 'lang-option current' : 'lang-option'}
+          href={hrefFor(lang.id)}
+          aria-current={lang.id === currentUserLang ? 'true' : undefined}
+        >
+          <span aria-hidden="true">{lang.flag}</span>
+          <span lang={lang.bcp47}>{lang.name}</span>
+          {lang.id === currentUserLang && (
+            <span class="lang-check" aria-hidden="true">
+              ✓
+            </span>
+          )}
+        </a>
+      ))
     }
+    <p class="lang-selector-note">{panelNote}</p>
   </div>
 </details>
 
@@ -101,10 +139,13 @@ const t = getDictionary(currentUserLang as never).widgets.selectorIdioma;
   }
 
   .lang-selector-trigger {
-    display: grid;
-    place-items: center;
-    width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-width: 64px;
     height: 44px;
+    padding: 0 0.65rem;
     border-radius: 999px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
@@ -128,6 +169,40 @@ const t = getDictionary(currentUserLang as never).widgets.selectorIdioma;
     border-color: var(--accent);
   }
 
+  .lang-selector-trigger:focus-visible,
+  .lang-option:focus-visible {
+    outline: 3px solid var(--focus, var(--accent));
+    outline-offset: 3px;
+  }
+
+  .lang-selector-code {
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+
+  .lang-selector-chevron {
+    font-size: 0.75rem;
+  }
+
+  .lang-selector-title {
+    margin: 0.25rem 0.5rem 0.4rem;
+    font-weight: 900;
+  }
+
+  .lang-selector-note {
+    margin: 0.45rem 0.5rem 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    max-width: 240px;
+  }
+
+  .lang-check {
+    margin-left: auto;
+    font-weight: 950;
+  }
+
   .lang-selector-panel {
     position: absolute;
     top: calc(100% + 0.5rem);
@@ -136,7 +211,7 @@ const t = getDictionary(currentUserLang as never).widgets.selectorIdioma;
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
-    min-width: 180px;
+    min-width: 240px;
     padding: 0.5rem;
     border: 1px solid var(--glass-border);
     border-radius: 18px;
@@ -152,7 +227,7 @@ const t = getDictionary(currentUserLang as never).widgets.selectorIdioma;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 40px;
+    min-height: 48px;
     padding: 0.5rem 0.75rem;
     border-radius: 8px;
     text-decoration: none;

@@ -33,7 +33,11 @@ const tabs = [
   { href: '/', icon: '🏠', label: t.bottomNav.tabs.inicio },
   { href: `${siloHref}/`, icon: '📚', label: t.bottomNav.tabs.idiomas },
   { href: `${siloHref}/repasar/`, icon: '🔁', label: t.bottomNav.tabs.repasar, reload: true },
-  { href: '/logros/', icon: '🏆', label: t.bottomNav.tabs.logros },
+  {
+    href: userLang === 'de' ? '/de/logros/' : '/logros/',
+    icon: '🏆',
+    label: t.bottomNav.tabs.logros,
+  },
 ];
 ---
 
@@ -78,7 +82,10 @@ const tabs = [
             t.bottomNav.links.buscarLecciones
           }</a
         >
-        <a href={`${siloHref}/situaciones/`} data-astro-reload class="sheet-link"
+        <a
+          href={userLang === 'de' ? '/de/' : `${siloHref}/situaciones/`}
+          data-astro-reload
+          class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🗺️</span>{t.bottomNav.links.situaciones}</a
         >
         {
@@ -91,13 +98,22 @@ const tabs = [
             </a>
           )
         }
-        <a href={`${siloHref}/vocabulario/`} data-astro-reload class="sheet-link"
+        <a
+          href={userLang === 'de' ? '/de/canta-aleman/' : `${siloHref}/vocabulario/`}
+          data-astro-reload
+          class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">📖</span>{t.bottomNav.links.vocabulario}</a
         >
-        <a href={`${siloHref}/ahorcado/`} data-astro-reload class="sheet-link"
+        <a
+          href={userLang === 'de' ? '/de/logros/' : `${siloHref}/ahorcado/`}
+          data-astro-reload
+          class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🔤</span>{t.bottomNav.links.ahorcado}</a
         >
-        <a href={`${siloHref}/pronunciacion/`} data-astro-reload class="sheet-link"
+        <a
+          href={userLang === 'de' ? '/de/canta-aleman/' : `${siloHref}/pronunciacion/`}
+          data-astro-reload
+          class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">🗣️</span>{
             t.bottomNav.links.escucharRepetir
           }</a
@@ -125,7 +141,7 @@ const tabs = [
           hidden={!navLang}
           ><span class="sheet-icon" aria-hidden="true">📝</span>{t.bottomNav.links.gramatica}</a
         >
-        <a href="/logros/#backup" class="sheet-link"
+        <a href={userLang === 'de' ? '/de/logros/' : '/logros/#backup'} class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">💾</span>{
             t.bottomNav.links.copiaSeguridad
           }</a
@@ -146,7 +162,10 @@ const tabs = [
             </a>
           )
         }
-        <a href={`${siloHref}/diario/`} data-astro-reload class="sheet-link"
+        <a
+          href={userLang === 'de' ? '/de/logros/' : `${siloHref}/diario/`}
+          data-astro-reload
+          class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">✍️</span>{t.bottomNav.links.diario}</a
         >
         <a href="/blog/" class="sheet-link"
@@ -158,7 +177,7 @@ const tabs = [
     <div class="sheet-group">
       <p class="sheet-group-label">{t.bottomNav.groups.sobreFrasuna}</p>
       <div class="sheet-group-links">
-        <a href="/premium/" class="sheet-link"
+        <a href={userLang === 'de' ? '/de/premium/' : '/premium/'} class="sheet-link"
           ><span class="sheet-icon" aria-hidden="true">⭐</span>Premium</a
         >
         <a href="/#faq" class="sheet-link"

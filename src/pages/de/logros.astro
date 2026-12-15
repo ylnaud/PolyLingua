@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gamification from '../../components/Gamification.astro';
+---
+
+<BaseLayout
+  title="Meine Erfolge"
+  description="Deine XP, Aufgaben, Belohnungen und Lernserie bei Frasuna."
+  path="/de/logros/"
+  userLang="de"
+  noindex
+>
+  <section class="container head">
+    <h1>🏆 Meine Erfolge</h1>
+    <p>
+      Hier siehst du deine XP, die Aufgaben für heute und diese Woche, geöffnete Kisten und deinen
+      Serien-Schutz.
+    </p>
+    <Gamification panel userLang="de" />
+    <div class="actions">
+      <a class="btn btn-primary" href="/de/">Weiter lernen →</a>
+      <a class="btn btn-ghost" href="/logros/#backup"
+        >💾 Fortschritt speichern oder wiederherstellen</a
+      >
+    </div>
+    <p class="note">
+      Die Speicher-Datei bleibt dieselbe wie in der spanischen Ansicht. Dein Fortschritt geht beim
+      Sprachwechsel nicht verloren.
+    </p>
+  </section>
+</BaseLayout>
+<style>
+  .head {
+    padding-block: 3rem;
+    max-width: 860px;
+  }
+  .head p {
+    color: var(--text-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .actions .btn {
+    min-height: 52px;
+  }
+  .note {
+    font-size: 0.95rem;
+  }
+</style>

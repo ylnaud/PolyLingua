@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Wiederholen"
+  description="Wiederhole deine Fehler und schwierigen Wörter bei Frasuna."
+  path="/de/repasar/"
+  userLang="de"
+  noindex
+>
+  <section class="container head">
+    <h1>🔁 Wiederholen</h1>
+    <p>
+      Wähle den Kurs, den du üben möchtest. Die Wiederholung nutzt denselben Fortschritt wie deine
+      Lektionen.
+    </p>
+    <div class="grid">
+      <a class="card course" href="/es/de/repasar/"
+        ><strong>Deutsch wiederholen</strong><span>Erklärungen auf Spanisch</span><b>Starten →</b
+        ></a
+      >
+      <a class="card course" href="/en/de/repasar/"
+        ><strong>Deutsch wiederholen</strong><span>Erklärungen auf Englisch</span><b>Starten →</b
+        ></a
+      >
+      <a class="card course" href="/es/en/repasar/"
+        ><strong>Englisch wiederholen</strong><span>Erklärungen auf Spanisch</span><b>Starten →</b
+        ></a
+      >
+      <a class="card course" href="/de/canta-aleman/"
+        ><strong>🎵 Mit Liedern üben</strong><span
+          >Deutsche Sätze hören, verstehen und ergänzen</span
+        ><b>Öffnen →</b></a
+      >
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .head {
+    padding-block: 3rem;
+  }
+  .head p {
+    color: var(--text-muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .course {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    min-height: 132px;
+  }
+  .course span {
+    color: var(--text-muted);
+  }
+  .course b {
+    margin-top: auto;
+  }
+  .course:focus-visible {
+    outline: 3px solid var(--focus, var(--accent));
+    outline-offset: 3px;
+  }
+</style>

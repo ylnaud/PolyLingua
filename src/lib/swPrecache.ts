@@ -134,6 +134,13 @@ export const PRECACHE_URLS: readonly string[] = [
   // Las herramientas viven dentro del silo desde que se tradujo la interfaz:
   // '/repasar' a secas hoy es solo una redirección 301 a esta URL.
   '/es/repasar/',
+  '/es/de/canta-aleman/',
+  '/en/',
+  '/de/',
+  '/de/logros/',
+  '/de/premium/',
+  '/de/canta-aleman/',
+  '/de/repasar/',
   ...LANGS.map((l) => `/es/${l}/`),
   ...LANGS.flatMap((l) => LEVELS.map((lv) => `/es/${l}/${lv}/`)),
 ];

@@ -204,10 +204,45 @@ const structuredData = {
   <section class="container explore-more" style={`--accent-c:${languageMeta.color}`}>
     <details class="more-practice">
       <summary>
-        <span>{t.masPractica}</span>
+        <span class="more-practice-title">
+          <span aria-hidden="true">👆</span>
+          {t.masPractica}
+        </span>
         <small>{t.masPracticaDesc}</small>
+        <span class="more-practice-action">
+          <span class="when-closed">
+            {
+              userLang === 'en'
+                ? 'Tap to open'
+                : userLang === 'de'
+                  ? 'Tippen zum Öffnen'
+                  : 'Toca para abrir'
+            }
+            <span aria-hidden="true">⌄</span>
+          </span>
+          <span class="when-open">
+            {
+              userLang === 'en'
+                ? 'Tap to close'
+                : userLang === 'de'
+                  ? 'Tippen zum Schließen'
+                  : 'Toca para cerrar'
+            }
+            <span aria-hidden="true">⌃</span>
+          </span>
+        </span>
       </summary>
       <div class="explore-grid">
+        {
+          userLang === 'es' && targetLang === 'de' && (
+            <a class="explore-item card" href="/es/de/canta-aleman/">
+              <span class="explore-icon" aria-hidden="true">
+                🎵
+              </span>
+              <span>Canta Alemán</span>
+            </a>
+          )
+        }
         <a class="explore-item card" href={`/${userLang}/${targetLang}/situaciones/`}>
           <span class="explore-icon" aria-hidden="true">🗺️</span>
           <span>{t.explorar.situaciones}</span>
@@ -715,16 +750,73 @@ const structuredData = {
   .more-practice > summary {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0.35rem 0.85rem;
-    min-height: 52px;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--border);
+    min-height: 64px;
+    padding: 0.9rem 1rem;
+    border: 2px solid color-mix(in srgb, var(--accent-c, var(--accent)) 55%, var(--border));
     border-radius: var(--radius);
     background: var(--bg-card);
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--accent-c, var(--accent)) 35%, transparent);
     cursor: pointer;
     font-weight: 800;
     font-size: 1.05rem;
+    list-style: none;
+  }
+
+  .more-practice > summary::-webkit-details-marker {
+    display: none;
+  }
+  .more-practice > summary:focus-visible,
+  .explore-item:focus-visible,
+  .silo-link:focus-visible {
+    outline: 3px solid var(--focus, var(--accent));
+    outline-offset: 3px;
+  }
+  .more-practice-action {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-c, var(--accent)) 16%, transparent);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .more-practice .when-open {
+    display: none;
+  }
+  .more-practice[open] .when-closed {
+    display: none;
+  }
+  .more-practice[open] .when-open {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .more-practice .when-closed {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+  .explore-item::after,
+  .silo-link::after {
+    content: '›';
+    margin-left: auto;
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .explore-item {
+      transition: none;
+    }
+    .explore-item:hover {
+      transform: none;
+    }
   }
 
   .more-practice > summary small {

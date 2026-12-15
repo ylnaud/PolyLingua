@@ -36,6 +36,7 @@ interface Props {
   // cáscara (header, footer, nav) caía siempre al idioma principal, así que
   // un usuario en /de/es/vocabulario veía la navegación en español.
   userLang?: string;
+  alternates?: { hreflang: string; href: string }[];
 }
 
 const {
@@ -48,6 +49,7 @@ const {
   ogImage: ogImagePath = '/og-image.png',
   siloContext,
   userLang,
+  alternates,
 } = Astro.props;
 
 const siteName = 'Frasuna';
@@ -167,6 +169,11 @@ const tShell = getDictionary(pageLang as never).widgets;
     }
 
     {siloContext && <BaseSEO {...siloContext} />}
+    {
+      alternates?.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={new URL(alt.href, Astro.site).href} />
+      ))
+    }
 
     <ClientRouter />
     {adSenseClientId && <meta name="google-adsense-account" content={adSenseClientId} />}

@@ -1,0 +1,343 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CANTA_SONGS } from '../../data/cantaAleman';
+const alternates = [
+  {
+    hreflang: 'es-ES',
+    href: '/es/de/canta-aleman/',
+  },
+  {
+    hreflang: 'de-DE',
+    href: '/de/canta-aleman/',
+  },
+  {
+    hreflang: 'x-default',
+    href: '/es/de/canta-aleman/',
+  },
+];
+---
+
+<BaseLayout
+  title="Canta Alemán: Deutsch mit Liedern üben"
+  description="Höre deutsche Sätze, lies die spanische Bedeutung Zeile für Zeile und übe Lücken, Auswahl, Reihenfolge und Diktat."
+  path="/de/canta-aleman/"
+  userLang="de"
+  alternates={alternates}
+>
+  <section class="container head">
+    <span class="eyebrow">🎵 Canta Alemán in Frasuna</span>
+    <h1>Deutsch mit Liedern üben</h1>
+    <p>
+      Die Bedienung ist auf Deutsch. Die Bedeutung jeder Zeile steht auf Spanisch, weil diese Lieder
+      für spanischsprachige Lernende erklärt werden. Zuerst verstehen, dann üben. Fehler kommen
+      zurück, bis du sie zweimal richtig hast.
+    </p>
+    <p>
+      <a href="/es/de/canta-aleman/">Zur vollständigen spanischen Ansicht mit eigenem Text →</a>
+    </p>
+  </section>
+  <section class="container">
+    <h2>1. Wähle ein Lied</h2>
+    <div class="grid" data-songs>
+      {
+        CANTA_SONGS.map((song) => (
+          <button type="button" class="card song" data-song={song.title}>
+            <>
+              <strong>{song.title}</strong>
+              <span>{song.text.split('\n').length} Zeilen · Tippen zum Öffnen</span>
+            </>
+          </button>
+        ))
+      }
+    </div>
+  </section>
+  <section class="container" data-guide hidden>
+    <h2 data-guide-title>2. Verstehe jede Zeile</h2>
+    <ol class="lines" data-lines></ol>
+    <button type="button" class="btn btn-primary big" data-start>3. Übungen starten →</button>
+  </section>
+  <section class="container" data-exercise hidden aria-live="polite">
+    <h2>Übung</h2>
+    <p data-progress></p>
+    <div
+      class="bar"
+      role="progressbar"
+      aria-label="Fortschritt der Übung"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      data-bar
+    >
+      <span data-fill></span>
+    </div>
+    <p class="prompt" lang="de" data-prompt></p>
+    <p class="meaning" data-meaning></p>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" data-listen>🔊 Anhören</button><button
+        type="button"
+        class="btn btn-ghost"
+        data-listen-slow>🐢 Langsam anhören</button
+      >
+    </div>
+    <div class="choices" data-choices></div>
+    <label data-answer-label>Deine Antwort <input data-answer autocomplete="off" /></label>
+    <div class="actions">
+      <button type="button" class="btn btn-primary big" data-check>Antwort prüfen</button><button
+        type="button"
+        class="btn btn-primary big"
+        data-next
+        hidden>Weiter →</button
+      >
+    </div>
+    <p data-feedback aria-live="polite"></p>
+  </section>
+  <section class="container" data-done hidden>
+    <h2>🏆 Lied geschafft!</h2>
+    <p>Deine XP, deine Serie und deine Aufgaben wurden in Frasuna gezählt.</p>
+    <div class="actions">
+      <a class="btn btn-primary big" href="/de/logros/">Meine Belohnungen ansehen →</a><a
+        class="btn btn-ghost big"
+        href="/de/">Weiter lernen</a
+      >
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .head {
+    padding-block: 3rem 1rem;
+    max-width: 860px;
+  }
+  .head p {
+    color: var(--text-muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+  .song {
+    display: grid;
+    gap: 0.4rem;
+    text-align: left;
+    padding: 1.1rem;
+    min-height: 104px;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .song span {
+    color: var(--text-muted);
+  }
+  .song:focus-visible,
+  .big:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--focus, var(--accent));
+    outline-offset: 3px;
+  }
+  .lines {
+    display: grid;
+    gap: 0.7rem;
+    padding-left: 1.4rem;
+  }
+  .lines li {
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .lines small {
+    display: block;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+  .big {
+    min-height: 54px;
+  }
+  .bar {
+    height: 12px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+  }
+  .prompt {
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  .meaning {
+    color: var(--text-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: 1rem 0;
+  }
+  .choices {
+    display: grid;
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+  .choices button {
+    min-height: 52px;
+    text-align: left;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-weight: 700;
+  }
+  input {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 0.4rem;
+    padding: 0.8rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 1.05rem;
+  }
+</style>
+<script>
+  import { CANTA_SONGS } from '../../data/cantaAleman';
+  import { generateExercises, normalizeAnswer, type CantaExercise } from '../../lib/cantaAleman';
+  const $ = (s: string) => document.querySelector(s) as HTMLElement;
+  let song = CANTA_SONGS[0];
+  let queue: CantaExercise[] = [];
+  let current: CantaExercise | null = null;
+  let total = 0;
+  let firstTry = 0;
+  const seen = new Set<string>();
+  function speak(text: string, rate = 0.9) {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE';
+      u.rate = rate;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch {}
+  }
+  document.querySelectorAll('[data-song]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      song =
+        CANTA_SONGS.find((s) => s.title === (btn as HTMLElement).dataset.song) ?? CANTA_SONGS[0];
+      $('[data-guide]').hidden = false;
+      $('[data-exercise]').hidden = true;
+      $('[data-done]').hidden = true;
+      $('[data-guide-title]').textContent = `2. Verstehe jede Zeile: ${song.title}`;
+      const list = $('[data-lines]');
+      list.innerHTML = '';
+      for (const line of song.text.split('\n')) {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.lang = 'de';
+        strong.textContent = line;
+        const small = document.createElement('small');
+        small.lang = 'es';
+        small.textContent =
+          song.meanings[line] ?? 'Bedeutung auf Spanisch in der vollständigen Ansicht.';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-ghost';
+        b.textContent = '🔊 Anhören';
+        b.addEventListener('click', () => speak(line));
+        li.append(strong, small, b);
+        list.appendChild(li);
+      }
+      $('[data-guide]').scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    }),
+  );
+  function show() {
+    current = queue[0] ?? null;
+    if (!current) {
+      $('[data-exercise]').hidden = true;
+      $('[data-done]').hidden = false;
+      document.dispatchEvent(
+        new CustomEvent('practice-complete', {
+          detail: { score: firstTry, total, sessionType: 'canta-aleman' },
+        }),
+      );
+      return;
+    }
+    const mastered = total - queue.length;
+    $('[data-progress]').textContent =
+      `${mastered} von ${total} Übungen geschafft. Fehler kommen noch einmal zurück.`;
+    const pct = total ? Math.round((mastered / total) * 100) : 0;
+    $('[data-bar]').setAttribute('aria-valuenow', String(pct));
+    ($('[data-fill]') as HTMLElement).style.width = `${pct}%`;
+    const words = current.phrase.split(/\s+/);
+    $('[data-prompt]').textContent =
+      current.type === 'dictation'
+        ? 'Höre zu und schreibe den Satz.'
+        : current.type === 'order'
+          ? `Bringe die Wörter in die richtige Reihenfolge: ${(current.shuffled ?? []).join(' · ')}`
+          : words.map((w, i) => (i === current!.targetIndex ? '_____' : w)).join(' ');
+    const meaning = song.meanings[current.phrase];
+    $('[data-meaning]').textContent = meaning ? `Bedeutung auf Spanisch: ${meaning}` : '';
+    const choices = $('[data-choices]');
+    choices.innerHTML = '';
+    const input = $('[data-answer]') as HTMLInputElement;
+    input.value = '';
+    $('[data-answer-label]').hidden = !!current.options?.length;
+    $('[data-check]').hidden = !!current.options?.length;
+    $('[data-next]').hidden = true;
+    $('[data-feedback]').textContent = '';
+    for (const option of current.options ?? []) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = option;
+      b.addEventListener('click', () => answer(option));
+      choices.appendChild(b);
+    }
+    input.focus();
+  }
+  function answer(value: string) {
+    if (!current) return;
+    const expected =
+      current.type === 'order'
+        ? (current.words ?? []).join(' ')
+        : (current.target ?? current.phrase);
+    const ok = normalizeAnswer(value) === normalizeAnswer(expected);
+    if (!seen.has(current.id) && ok) firstTry++;
+    seen.add(current.id);
+    $('[data-feedback]').textContent = ok
+      ? '✅ Richtig!'
+      : '↩️ Noch nicht. Die richtige Antwort ist: ' + expected + '. Diese Übung kommt zurück.';
+    queue = queue.slice(1);
+    if (!ok) queue.push(current);
+    else if ((current as any)._streak !== 1) {
+      (current as any)._streak = 1;
+      queue.push(current);
+    }
+    $('[data-check]').hidden = true;
+    $('[data-next]').hidden = false;
+    ($('[data-next]') as HTMLButtonElement).focus();
+  }
+  $('[data-start]').addEventListener('click', () => {
+    queue = generateExercises(song.text.split('\n'), 'normal');
+    total = queue.length;
+    firstTry = 0;
+    seen.clear();
+    $('[data-guide]').hidden = true;
+    $('[data-exercise]').hidden = false;
+    show();
+  });
+  $('[data-check]').addEventListener('click', () =>
+    answer(($('[data-answer]') as HTMLInputElement).value),
+  );
+  $('[data-answer]').addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key === 'Enter')
+      answer(($('[data-answer]') as HTMLInputElement).value);
+  });
+  $('[data-next]').addEventListener('click', show);
+  $('[data-listen]').addEventListener('click', () => current && speak(current.phrase));
+  $('[data-listen-slow]').addEventListener('click', () => current && speak(current.phrase, 0.62));
+</script>

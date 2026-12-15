@@ -36,7 +36,8 @@ const siloHref = `/${userLang}`;
       <DailyGoal userLang={userLang} />
       <details class="tools-menu">
         <summary class="tools-trigger" aria-label={t.header.toolsAria}>
-          <span aria-hidden="true">🧰</span>
+          <span aria-hidden="true">🧰</span><span class="tools-label">{t.bottomNav.tabs.mas}</span
+          ><span aria-hidden="true">▾</span>
         </summary>
         <div class="tools-panel">
           <a
@@ -47,18 +48,20 @@ const siloHref = `/${userLang}`;
           >
           <a
             class="tools-link"
-            href={`${siloHref}/vocabulario/`}
+            href={userLang === 'de' ? '/de/canta-aleman/' : `${siloHref}/vocabulario/`}
             data-astro-reload
             aria-label={t.header.tools.vocabularioAria}>📖 {t.header.tools.vocabulario}</a
           >
           <a
             class="tools-link"
-            href={`${siloHref}/ahorcado/`}
+            href={userLang === 'de' ? '/de/logros/' : `${siloHref}/ahorcado/`}
             data-astro-reload
             aria-label={t.header.tools.ahorcadoAria}>🔤 {t.header.tools.ahorcado}</a
           >
-          <a class="tools-link" href="/logros/" aria-label={t.header.tools.logrosAria}
-            >🏆 {t.header.tools.logros}</a
+          <a
+            class="tools-link"
+            href={userLang === 'de' ? '/de/logros/' : '/logros/'}
+            aria-label={t.header.tools.logrosAria}>🏆 {t.header.tools.logros}</a
           >
           <ShadowingToggle variant="sheet" userLang={userLang} />
           <InstallPrompt variant="sheet" userLang={userLang} />
@@ -68,7 +71,7 @@ const siloHref = `/${userLang}`;
       <ThemeToggle userLang={userLang} />
       <a
         class="btn btn-primary cta premium-cta"
-        href="/premium/"
+        href={userLang === 'de' ? '/de/premium/' : '/premium/'}
         aria-current={Astro.url.pathname === '/premium/' ? 'page' : undefined}>Premium</a
       >
     </div>
@@ -264,9 +267,12 @@ const siloHref = `/${userLang}`;
   }
 
   .tools-trigger {
-    display: grid;
-    place-items: center;
-    width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-width: 72px;
+    padding: 0 0.65rem;
     height: 44px;
     border-radius: 999px;
     border: 1px solid var(--glass-border);

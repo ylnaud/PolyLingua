@@ -65,6 +65,19 @@ describe('3D suave en toda Frasuna', () => {
     expect(header).not.toContain('requestAnimationFrame');
   });
 
+  it('aurora discreta y microanimaciones útiles sin cristal ni WebGL', () => {
+    const css = read('src/styles/global.css');
+    expect(css).toContain('@keyframes frasuna-aurora-drift');
+    expect(css).toContain('body::before');
+    expect(css).toContain('pointer-events: none');
+    expect(css).toContain('@keyframes frasuna-current-step');
+    expect(css).toContain('details > summary');
+    expect(css).not.toContain(
+      'backdrop-filter: blur(var(--glass-blur)) saturate(160%);\n  background: linear-gradient(180deg, var(--surface-top)',
+    );
+    expect(read('src/components/BottomNav.astro')).toContain('.nav-item.active .ico');
+  });
+
   it('el cuerpo usa la fuente del sistema y Poppins solo en títulos', () => {
     const css = read('src/styles/global.css');
     expect(css).toContain("--font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto");

@@ -233,6 +233,21 @@ const tabs = [
   .nav-item .ico {
     font-size: 1.2rem;
     line-height: 1;
+    transition: transform 0.16s ease;
+  }
+
+  .nav-item.active .ico {
+    transform: translateY(-1px) scale(1.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-item .ico {
+      transition: none;
+    }
+
+    .nav-item.active .ico {
+      transform: none;
+    }
   }
 
   .nav-item .label {

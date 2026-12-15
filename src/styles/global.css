@@ -172,7 +172,12 @@
   display: none !important;
 }
 
+html {
+  background: var(--bg);
+}
+
 body {
+  position: relative;
   margin: 0;
   overflow-x: hidden;
   padding-bottom: calc(var(--bottom-nav-h) + var(--bottom-nav-gap));
@@ -190,6 +195,68 @@ body {
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
+}
+
+/* Aurora muy discreta: tres resplandores CSS fijos detrás del contenido.
+   Sin blur, sin cristal y sin JS; solo se mueve transform/opacity muy despacio
+   para no bajar el contraste ni hacer lenta la página. */
+body::before {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  inset: -18rem -12vw auto;
+  height: 36rem;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 18% 38%,
+      color-mix(in srgb, #2f8fce 17%, transparent),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 82% 30%,
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 36%
+    ),
+    radial-gradient(
+      circle at 52% 8%,
+      color-mix(in srgb, var(--de-red) 9%, transparent),
+      transparent 30%
+    );
+  opacity: 0.72;
+  transform: translate3d(-1.5%, 0, 0) scale(1);
+  transform-origin: center top;
+  animation: frasuna-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes frasuna-aurora-drift {
+  from {
+    opacity: 0.62;
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0.82;
+    transform: translate3d(1.5%, 1rem, 0) scale(1.04);
+  }
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
 }
 
 :focus-visible {
@@ -1132,8 +1199,64 @@ blockquote {
     box-shadow: none;
   }
 
+  body::before,
   .card-glow::before,
   .texture-noise::before {
     display: none;
+  }
+}
+
+/* Microanimaciones útiles: confirman qué se puede tocar y dónde estás.
+   Nada se mueve solo salvo la aurora y el logo; el resto responde a la
+   persona y usa transiciones cortas. */
+details > summary {
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+details > summary:hover {
+  color: var(--accent-text);
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+select,
+textarea {
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.16),
+    0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.silo-fill {
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.silo-link.current .silo-node {
+  animation: frasuna-current-step 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes frasuna-current-step {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silo-link.current .silo-node {
+    animation: none;
   }
 }

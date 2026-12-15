@@ -196,19 +196,32 @@ const lessonCounts = Object.fromEntries(
 
   <section class="container backup-head" id="backup">
     <div class="card backup-card">
-      <span class="eyebrow">💾 Copia de seguridad</span>
-      <p class="backup-desc">
-        Tu progreso vive solo en este navegador. Exportalo para no perderlo si cambiás de
-        dispositivo, reinstalás la app o borrás el caché.
+      <h2 class="backup-title">💾 Guardar tu avance</h2>
+      <p class="backup-desc" id="backup-help">
+        Guarda una copia de tu avance en un archivo. Te servirá si cambias de móvil o borras la app.
+        La copia queda donde tú la guardes; Frasuna no la sube a internet.
       </p>
+      <p class="backup-last" data-backup-last>Todavía no has guardado una copia en este móvil.</p>
       <div class="backup-actions">
-        <button type="button" class="btn btn-ghost" data-export-progress
-          >⬇️ Exportar progreso</button
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-export-progress
+          aria-describedby="backup-help">⬇️ Guardar mi avance</button
         >
-        <button type="button" class="btn btn-ghost" data-import-progress
-          >⬆️ Importar progreso</button
+        <button
+          type="button"
+          class="btn btn-ghost"
+          data-import-progress
+          aria-describedby="backup-help">⬆️ Recuperar mi avance</button
         >
-        <input type="file" accept="application/json" hidden data-import-input />
+        <input
+          type="file"
+          accept=".json,application/json"
+          hidden
+          data-import-input
+          aria-label="Elige el archivo de tu avance guardado"
+        />
       </div>
       <p class="backup-status" data-backup-status role="status" aria-live="polite"></p>
     </div>
@@ -648,14 +661,34 @@ const lessonCounts = Object.fromEntries(
 </script>
 
 <script>
-  import { exportAll, importAll, today, write } from '../lib/storage';
+  import { exportAll, importAll, read, today, write } from '../lib/storage';
 
   function initBackup() {
     const exportBtn = document.querySelector<HTMLButtonElement>('[data-export-progress]');
     const importBtn = document.querySelector<HTMLButtonElement>('[data-import-progress]');
     const importInput = document.querySelector<HTMLInputElement>('[data-import-input]');
     const status = document.querySelector<HTMLElement>('[data-backup-status]');
+    const lastSaved = document.querySelector<HTMLElement>('[data-backup-last]');
     if (!exportBtn || !importBtn || !importInput || !status) return;
+
+    const renderLastSaved = () => {
+      if (!lastSaved) return;
+      const savedAt = read('polylingua-backup-exported-at');
+      const match = savedAt?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!match) {
+        lastSaved.textContent = 'Todavía no has guardado una copia en este móvil.';
+        return;
+      }
+      const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+      const formatted = new Intl.DateTimeFormat('es-ES', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(date);
+      lastSaved.textContent = `Última copia guardada en este móvil: ${formatted}.`;
+    };
+    renderLastSaved();
+
     if (exportBtn.dataset.initialized) return;
     exportBtn.dataset.initialized = 'true';
 
@@ -664,11 +697,12 @@ const lessonCounts = Object.fromEntries(
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `polylingua-progreso-${today()}.json`;
+      a.download = `frasuna-avance-${today()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       write('polylingua-backup-exported-at', today());
-      status.textContent = '✅ Progreso exportado.';
+      renderLastSaved();
+      status.textContent = '✅ Listo. Tu avance se ha guardado en un archivo.';
     });
 
     importBtn.addEventListener('click', () => importInput.click());
@@ -683,15 +717,18 @@ const lessonCounts = Object.fromEntries(
           throw new Error('formato inválido');
         }
         if (
-          !window.confirm('Esto va a reemplazar tu progreso actual con el importado. ¿Continuar?')
+          !window.confirm(
+            'Vas a recuperar el avance de ese archivo y sustituirá el avance que tienes ahora. ¿Quieres seguir?',
+          )
         )
           return;
         if (!importAll(parsed as Record<string, unknown>))
-          throw new Error('backup vacío o inválido');
-        status.textContent = '✅ Progreso importado. Recargando…';
+          throw new Error('archivo de avance vacío o no válido');
+        status.textContent = '✅ Listo. Hemos recuperado tu avance. Recargando…';
         window.setTimeout(() => window.location.reload(), 600);
       } catch {
-        status.textContent = '❌ El archivo no es un backup válido de Frasuna.';
+        status.textContent =
+          '❌ Ese archivo no sirve para recuperar tu avance de Frasuna. Elige el archivo que guardaste con Frasuna.';
       }
     });
   }
@@ -921,22 +958,44 @@ const lessonCounts = Object.fromEntries(
     box-shadow: var(--shadow-card);
   }
 
+  .backup-title {
+    margin: 0 0 0.65rem;
+    font-size: 1.35rem;
+  }
+
   .backup-desc {
     color: var(--text-muted);
+    margin: 0 0 0.85rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .backup-last {
     margin: 0 0 1.1rem;
-    font-size: 0.92rem;
+    font-weight: 700;
   }
 
   .backup-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.75rem;
+  }
+
+  .backup-actions .btn {
+    min-height: 52px;
+    justify-content: center;
+  }
+
+  @media (max-width: 560px) {
+    .backup-actions .btn {
+      flex: 1 1 100%;
+    }
   }
 
   .backup-status {
     margin: 0.85rem 0 0;
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     min-height: 1.2em;
   }
 

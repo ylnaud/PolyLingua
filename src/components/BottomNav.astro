@@ -193,9 +193,17 @@ const tabs = [
     z-index: 50;
     height: calc(var(--bottom-nav-h) + var(--bottom-nav-gap));
     padding-bottom: var(--bottom-nav-gap);
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(10px);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-raised-top) 94%, transparent),
+      color-mix(in srgb, var(--surface-bottom) 96%, transparent)
+    );
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
     border-top: 1px solid var(--border);
+    box-shadow:
+      0 -10px 30px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 var(--edge-highlight);
     align-items: stretch;
     justify-content: space-around;
   }
@@ -225,6 +233,21 @@ const tabs = [
   .nav-item .ico {
     font-size: 1.2rem;
     line-height: 1;
+    transition: transform 0.16s ease;
+  }
+
+  .nav-item.active .ico {
+    transform: translateY(-1px) scale(1.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-item .ico {
+      transition: none;
+    }
+
+    .nav-item.active .ico {
+      transform: none;
+    }
   }
 
   .nav-item .label {
@@ -232,8 +255,30 @@ const tabs = [
     font-weight: 700;
   }
 
+  .nav-item {
+    margin: 0.35rem 0.2rem;
+    border-radius: 14px;
+    transition:
+      background 0.15s ease,
+      box-shadow 0.15s ease,
+      color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .nav-item:active {
+    transform: translateY(1px);
+  }
+
   .nav-item.active {
     color: var(--accent-text);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 20%, var(--surface-raised-top)),
+      color-mix(in srgb, var(--accent) 12%, var(--surface-bottom))
+    );
+    box-shadow:
+      0 3px 0 var(--edge-shadow),
+      inset 0 1px 0 var(--edge-highlight);
   }
 
   #more-sheet {
@@ -246,8 +291,9 @@ const tabs = [
     border-top: 1px solid var(--border);
     border-radius: var(--radius) var(--radius) 0 0;
     padding: 0;
-    background: var(--bg-card);
+    background: linear-gradient(180deg, var(--surface-raised-top), var(--surface-bottom));
     color: var(--text);
+    box-shadow: var(--shadow-card-hover);
     overflow: hidden;
   }
 
@@ -316,8 +362,19 @@ const tabs = [
     font-weight: 600;
   }
 
-  .sheet-link:hover {
-    background: var(--bg-elevated);
+  .sheet-link:hover,
+  .sheet-link:focus-visible {
+    background: linear-gradient(180deg, var(--surface-raised-top), var(--bg-elevated));
+    box-shadow:
+      0 2px 0 var(--edge-shadow),
+      inset 0 1px 0 var(--edge-highlight);
+  }
+
+  .sheet-link:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 1px 0 var(--edge-shadow),
+      inset 0 1px 0 var(--edge-highlight);
   }
 
   .sheet-icon {
@@ -334,13 +391,14 @@ const tabs = [
     flex: 0 0 auto;
     padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--border);
-    background: var(--bg-card);
+    background: linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
   }
 
   .sheet-link.cta {
     justify-content: center;
     margin: 0;
-    background: var(--accent);
+    background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+    box-shadow: var(--shadow-button);
     color: var(--de-black);
     font-weight: 700;
   }

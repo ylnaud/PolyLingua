@@ -1,0 +1,25 @@
+name: "💡 Idea o mejora"
+description: "Algo que te ayudaría a aprender mejor con Frasuna"
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "¿Qué te gustaría que hiciera Frasuna?"
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: "¿Qué problema te resolvería al aprender?"
+  - type: dropdown
+    id: idioma
+    attributes:
+      label: "Idioma relacionado"
+      options:
+        - "Todos"
+        - "Alemán"
+        - "Inglés"
+        - "Francés"
+        - "Italiano"
+        - "Portugués"

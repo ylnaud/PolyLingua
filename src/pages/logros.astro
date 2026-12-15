@@ -7,6 +7,7 @@ import { ACTIVE_USER_LANGUAGES } from '../data/userLanguages';
 import { parseLessonId } from '../lib/lessonPath';
 import Gamification from '../components/Gamification.astro';
 import { ACHIEVEMENTS } from '../lib/gamification';
+import { getTargetLangsFor } from '../lib/courses';
 
 interface Badge {
   id: string;
@@ -76,16 +77,26 @@ const coreBadges: Badge[] = [
   },
 ];
 
-const courseBadges: Badge[] = LANGUAGES.map((language) => ({
+// Solo cursos que existen desde la interfaz principal: no hay curso de
+// español para hispanohablantes, así que «Curso de Español completo» era un
+// logro imposible y confuso.
+const courseLanguages = LANGUAGES.filter((language) =>
+  getTargetLangsFor(ACTIVE_USER_LANGUAGES[0].id).includes(language.id),
+);
+const courseBadges: Badge[] = courseLanguages.map((language) => ({
   id: `course-${language.id}`,
   emoji: language.flag,
   name: `Curso de ${language.name} completo`,
   hint: `Aprueba los 6 niveles de ${language.name}.`,
 }));
 
-const allBadges = [...coreBadges, ...ACHIEVEMENTS.map((a) => ({ id: a.id, emoji: a.emoji, name: a.name, hint: a.hint })), ...courseBadges];
+const allBadges = [
+  ...coreBadges,
+  ...ACHIEVEMENTS.map((a) => ({ id: a.id, emoji: a.emoji, name: a.name, hint: a.hint })),
+  ...courseBadges,
+];
 const levelIds = LEVELS.map((l) => l.id);
-const languageIds = LANGUAGES.map((l) => l.id);
+const languageIds = courseLanguages.map((l) => l.id);
 
 // Manifest lección→tema gramatical, todos los idiomas (esta página no está
 // scopeada a un [lang] como vocabulario.astro), para poder mostrar el
@@ -101,7 +112,7 @@ const topicManifest = Object.fromEntries(allLessons.map((l) => [l.id, l.data.gra
 // idioma objetivo, contar sin filtrar duplicaría el total).
 const defaultUserLang = ACTIVE_USER_LANGUAGES[0].id;
 const lessonCounts = Object.fromEntries(
-  LANGUAGES.map((l) => [
+  courseLanguages.map((l) => [
     l.id,
     allLessons.filter(
       (les) => les.data.language === l.id && parseLessonId(les.id).userLang === defaultUserLang,
@@ -157,6 +168,14 @@ const lessonCounts = Object.fromEntries(
   </section>
 
   <div hidden data-topic-manifest={JSON.stringify(topicManifest)}></div>
+
+  <section class="container badges-head">
+    <h2>Tus próximos logros</h2>
+    <p>Te mostramos los conseguidos y los 3 siguientes. El resto queda guardado aquí.</p>
+    <button type="button" class="btn btn-ghost" data-badges-toggle aria-expanded="false" hidden>
+      Ver todos los logros
+    </button>
+  </section>
 
   <section class="container badges-grid">
     {
@@ -271,11 +290,18 @@ const lessonCounts = Object.fromEntries(
     earned['a1-complete'] = Object.keys(localStorage).some(
       (k) => k.startsWith('polylingua-level-passed-') && k.includes('-a1'),
     );
-    ['exercises-10','exercises-50','exercises-100','xp-500','daily-goal','weekly-5','a1-complete','lessons-10'].forEach(
-      (id) => {
-        if (!(id in earned)) earned[id] = false;
-      },
-    );
+    [
+      'exercises-10',
+      'exercises-50',
+      'exercises-100',
+      'xp-500',
+      'daily-goal',
+      'weekly-5',
+      'a1-complete',
+      'lessons-10',
+    ].forEach((id) => {
+      if (!(id in earned)) earned[id] = false;
+    });
 
     languageIds.forEach((lang) => {
       earned[`course-${lang}`] = levelIds.every(
@@ -294,10 +320,52 @@ const lessonCounts = Object.fromEntries(
       }
     });
 
+    // Solo los 3 próximos bloqueados a la vista; los conseguidos siempre se
+    // ven y el resto se despliega con el botón. No se borra ningún progreso.
+    const badgeEls = Array.from(document.querySelectorAll('[data-badge]'));
+    let lockedShown = 0;
+    let lockedHidden = 0;
+    badgeEls.forEach((el) => {
+      const id = el.getAttribute('data-badge');
+      const isEarned = !!(id && earned[id]);
+      if (isEarned) {
+        el.hidden = false;
+      } else if (lockedShown < 3) {
+        lockedShown += 1;
+        el.hidden = false;
+        el.dataset.nextBadge = 'true';
+      } else {
+        lockedHidden += 1;
+        el.hidden = true;
+        delete el.dataset.nextBadge;
+      }
+    });
+    const toggle = document.querySelector('[data-badges-toggle]');
+    if (toggle) {
+      toggle.hidden = lockedHidden === 0;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Ver todos los logros';
+      if (!toggle.dataset.initialized) {
+        toggle.dataset.initialized = 'true';
+        toggle.addEventListener('click', () => {
+          const expand = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(expand));
+          toggle.textContent = expand ? 'Ver solo los próximos' : 'Ver todos los logros';
+          document.querySelectorAll('[data-badge]').forEach((el) => {
+            const isEarned = !el.classList.contains('locked');
+            el.hidden = !(expand || isEarned || el.dataset.nextBadge === 'true');
+          });
+        });
+      }
+    }
+
     const summary = document.querySelector('[data-progress-summary]');
     if (summary) {
-      const earnedCount = Object.values(earned).filter(Boolean).length;
-      summary.textContent = `Tienes ${earnedCount} de ${Object.keys(earned).length} logros, una racha de ${streak} día${streak === 1 ? '' : 's'}, y ${levelsPassed} nivel${levelsPassed === 1 ? '' : 'es'} superado${levelsPassed === 1 ? '' : 's'}.`;
+      const badgeIds = Array.from(document.querySelectorAll('[data-badge]')).map((el) =>
+        el.getAttribute('data-badge'),
+      );
+      const earnedCount = badgeIds.filter((id) => id && earned[id]).length;
+      summary.textContent = `Tienes ${earnedCount} de ${badgeIds.length} logros, una racha de ${streak} día${streak === 1 ? '' : 's'}, y ${levelsPassed} nivel${levelsPassed === 1 ? '' : 'es'} superado${levelsPassed === 1 ? '' : 's'}.`;
     }
   }
 
@@ -336,7 +404,7 @@ const lessonCounts = Object.fromEntries(
     }
 
     grid.innerHTML = '';
-    for (const lang of LANGUAGES) {
+    for (const lang of LANGUAGES.filter((l) => l.id in lessonCounts)) {
       const lessonsDone = Object.keys(all).filter((k) =>
         k.startsWith(`polylingua-lesson-done-${lang.id}-`),
       ).length;
@@ -820,6 +888,20 @@ const lessonCounts = Object.fromEntries(
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
+  }
+
+  .badges-head {
+    max-width: 680px;
+    padding-block: 0.5rem 1rem;
+  }
+
+  .badges-head h2 {
+    margin: 0 0 0.35rem;
+  }
+
+  .badges-head p {
+    color: var(--text-muted);
+    margin: 0 0 0.85rem;
   }
 
   .badges-grid {

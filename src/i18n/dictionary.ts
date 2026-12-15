@@ -167,6 +167,9 @@ export interface Dictionary {
     errores: string;
     racha: string;
     explorarMas: string;
+    masPractica: string;
+    masPracticaDesc: string;
+    repasar: string;
     explorar: {
       practicarAhora: string;
       situaciones: string;
@@ -696,6 +699,9 @@ export const es: Dictionary = {
     errores: 'Errores',
     racha: 'Racha',
     explorarMas: '🧭 Explorá más',
+    masPractica: 'Más práctica',
+    masPracticaDesc: 'Herramientas extra, solo cuando las necesites.',
+    repasar: 'Repasar',
     explorar: {
       practicarAhora: 'Practicar ahora',
       situaciones: 'Situaciones',
@@ -1403,6 +1409,9 @@ export const en: Dictionary = {
     errores: 'Mistakes',
     racha: 'Streak',
     explorarMas: '🧭 Explore more',
+    masPractica: 'More practice',
+    masPracticaDesc: 'Extra tools, only when you need them.',
+    repasar: 'Review',
     explorar: {
       practicarAhora: 'Practise now',
       situaciones: 'Situations',

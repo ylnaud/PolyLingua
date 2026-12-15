@@ -4,6 +4,7 @@ import Practice from '../../../components/Practice.astro';
 import { LANGUAGE_MAP } from '../../../data/languages';
 import { getCourseStaticPaths, getCourseLessons } from '../../../lib/courses';
 import { getDictionary } from '../../../i18n';
+import { SKILLS } from '../../../data/skills';
 
 export const getStaticPaths = getCourseStaticPaths;
 
@@ -35,6 +36,7 @@ const exerciseManifest = Object.fromEntries(
 // repaso por tema (ver el chip row data-topic-filters más abajo) sin tener
 // que parsear el id de la lección para adivinar el tema.
 const topicManifest = Object.fromEntries(lessonsForLang.map((l) => [l.id, l.data.grammarTopic]));
+const tienePracticar = SKILLS.some((skill) => skill.lang === lang);
 ---
 
 <SiloToolPage
@@ -52,6 +54,21 @@ const topicManifest = Object.fromEntries(lessonsForLang.map((l) => [l.id, l.data
   </Fragment>
 
   <section class="container review-body">
+    <nav class="review-modes" aria-label={dict.tools.nombres.repasar}>
+      <a href={`/${userLang}/${lang}/repasar/`} aria-current="page">
+        📚 {dict.tools.nombres.repasar}
+      </a>
+      <a href={`/${userLang}/${lang}/mis-errores/`}>🔴 {dict.tools.nombres.misErrores}</a>
+      <a href={`/${userLang}/${lang}/practica-libre/`}>
+        🎲 {dict.tools.nombres.practicaLibre}
+      </a>
+      {
+        tienePracticar && (
+          <a href={`/${userLang}/${lang}/practicar/`}>🎯 {dict.tools.comun.practicar}</a>
+        )
+      }
+    </nav>
+
     <div class="card empty-state" data-empty-state hidden>
       <p class="empty-emoji">🎉</p>
       <h2>{tt.vacioTitulo}</h2>
@@ -344,6 +361,31 @@ const topicManifest = Object.fromEntries(lessonsForLang.map((l) => [l.id, l.data
   .review-body {
     max-width: 680px;
     padding-block: 0 4rem;
+  }
+
+  .review-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .review-modes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .review-modes a[aria-current='page'] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
   }
 
   .review-body :global(.mastery-tag) {

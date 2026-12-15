@@ -107,6 +107,8 @@ const siloHref = `/${userLang}`;
   }
 
   .logo-mark {
+    position: relative;
+    overflow: hidden;
     display: grid;
     place-items: center;
     width: 34px;
@@ -125,6 +127,68 @@ const siloHref = `/${userLang}`;
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
       inset 0 -2px 4px rgba(0, 0, 0, 0.22);
     font-size: 1.1rem;
+    transform-origin: center;
+    will-change: transform;
+    animation: frasuna-logo-breathe 6s ease-in-out infinite alternate;
+  }
+
+  /* Brillo muy suave que cruza el logo. Solo transform/opacity: no mueve el
+     layout, no añade JS ni imágenes y el emoji queda legible debajo. */
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: -35% auto -35% -70%;
+    width: 45%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+    opacity: 0;
+    transform: translateX(0) rotate(8deg);
+    animation: frasuna-logo-shine 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes frasuna-logo-breathe {
+    from {
+      transform: translateY(0) scale(1);
+    }
+    to {
+      transform: translateY(-1.5px) scale(1.025);
+    }
+  }
+
+  @keyframes frasuna-logo-shine {
+    0%,
+    58% {
+      opacity: 0;
+      transform: translateX(0) rotate(8deg);
+    }
+    68% {
+      opacity: 1;
+    }
+    82%,
+    100% {
+      opacity: 0;
+      transform: translateX(390%) rotate(8deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-mark,
+    .logo-mark::after {
+      animation: none;
+      will-change: auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .logo-mark {
+      animation: none;
+      box-shadow: none;
+      forced-color-adjust: auto;
+    }
+
+    .logo-mark::after {
+      display: none;
+    }
   }
 
   .nav-desktop {

@@ -55,6 +55,16 @@ describe('3D suave en toda Frasuna', () => {
     expect(css).toContain('box-shadow: none');
   });
 
+  it('el logo se mueve apenas, solo con CSS y sin movimiento si se pide', () => {
+    const header = read('src/components/Header.astro');
+    expect(header).toContain('@keyframes frasuna-logo-breathe');
+    expect(header).toContain('@keyframes frasuna-logo-shine');
+    expect(header).toContain('translateY(-1.5px) scale(1.025)');
+    expect(header).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(header).toContain('animation: none');
+    expect(header).not.toContain('requestAnimationFrame');
+  });
+
   it('el cuerpo usa la fuente del sistema y Poppins solo en títulos', () => {
     const css = read('src/styles/global.css');
     expect(css).toContain("--font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto");

@@ -278,8 +278,8 @@ describe('frontmatter de las lecciones', () => {
   // lección alimenta el motor adaptativo el mismo día que se escribe), así
   // que una lección que pierda su lista de skills sigue siendo válida para
   // el build — el mismo hueco que U-04 ya encontró para `exercises: []`.
-  // U-09 lo cierra: hoy las 484 lecciones del repo SÍ tienen al menos una.
-  it('todas las lecciones tienen al menos un skill (484/484 etiquetadas)', () => {
+  // U-09 lo cierra: hoy las 870 lecciones del repo SÍ tienen al menos una.
+  it('todas las lecciones tienen al menos un skill (870/870 etiquetadas)', () => {
     const sinSkills = lecciones.filter((l) => l.skillsCount === 0).map((l) => l.id);
     expect(sinSkills, `lecciones sin skills:\n${sinSkills.join('\n')}`).toEqual([]);
   });

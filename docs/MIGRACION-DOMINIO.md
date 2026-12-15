@@ -101,18 +101,14 @@ URL en cualquier archivo que no esté acá.
 
 | Archivo                 | Cuántas veces | Qué es                                                     |
 | ----------------------- | ------------- | ---------------------------------------------------------- |
-| `public/llms.txt`       | 10            | URLs absolutas de los cursos                               |
-| `public/robots.txt`     | 1             | la línea `Sitemap:`                                        |
 | `public/og-image.svg`   | 1             | el dominio dibujado dentro de la imagen social             |
 | `src/styles/global.css` | 1             | hoja de impresión: escribe el dominio al lado de cada link |
 | este documento          | varias        | documentación                                              |
 
 Todo lo demás ya sale solo de `src/data/site.ts`.
 
-> Si algún día molesta editar `robots.txt` y `llms.txt` a mano, los dos pueden
-> convertirse en endpoints de Astro y derivar la URL de `Astro.site`, igual que
-> ya se hizo con el Service Worker en `src/pages/sw.js.ts`. Hoy no se ha hecho
-> porque son dos ficheros y el test ya avisa si se olvidan.
+> `robots.txt` y `llms.txt` ya son endpoints de Astro (`src/pages/robots.txt.ts`
+> y `src/pages/llms.txt.ts`) y derivan la URL de `SITE_URL`: no se editan a mano.
 
 ---
 

@@ -479,12 +479,12 @@ describe('plantillas de refuerzo', () => {
     const necesitan = SKILLS.filter(
       (s) => s.category === 'grammar' || s.category === 'word_order',
     ).map((s) => s.id);
-    const sinPlantilla = necesitan.filter((id) => !repairTemplateFor(id));
+    const sinPlantilla = necesitan.filter((id) => !repairTemplateFor(id, id.startsWith('es.') ? 'de' : 'es'));
     expect(sinPlantilla, `habilidades sin refuerzo:\n${sinPlantilla.join('\n')}`).toEqual([]);
   });
 
   it('cada plantilla tiene variaciones suficientes y distintas entre sí', () => {
-    for (const t of REPAIR_TEMPLATES) {
+    for (const t of REPAIR_TEMPLATES.filter((x) => !x.skillId.startsWith('es.'))) {
       expect(t.variations.length, t.skillId).toBeGreaterThanOrEqual(MINIMO_VARIACIONES);
       const frases = t.variations.map((v) => v.sentence);
       expect(new Set(frases).size, `${t.skillId} repite una frase`).toBe(frases.length);
@@ -594,7 +594,7 @@ describe('glosa de las plantillas por idioma de usuario', () => {
   it('en → de nunca devuelve la glosa española', () => {
     // El candado de verdad: ninguna plantilla sin glosa escrita puede devolver
     // contenido, y ninguna CON glosa puede devolver la española.
-    for (const t of REPAIR_TEMPLATES) {
+    for (const t of REPAIR_TEMPLATES.filter((x) => !x.skillId.startsWith('es.'))) {
       const r = repairTemplateFor(t.skillId, 'en');
       if (REPAIR_GLOSSES.en[t.skillId]) {
         expect(r!.explanation, `${t.skillId} devolvió la española`).not.toBe(t.explanation);

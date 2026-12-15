@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/sitemap-index.xml

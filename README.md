@@ -15,8 +15,7 @@
 
 <p align="center">
   <em>A free, open-source language-learning app in Spanish: five languages,
-  CEFR levels A1–C2, 400 lessons in the Spanish interface (484 in total
-  including a hidden English→German course), and exercises that repeat your mistakes
+  CEFR levels A1–C2, 400 lessons in the Spanish interface, 386 in Deutsch and 84 in English (870 in total), and exercises that repeat your mistakes
   until they stick.</em>
 </p>
 
@@ -44,8 +43,8 @@ La mayoría de apps te dan una lección, un quiz y adiós. Frasuna está pensada
 para que **lo que fallas vuelva** hasta que lo dominas, con una ruta clara de
 principiante a experto y sin necesidad de crear una cuenta para empezar.
 
-- **400 lecciones** en 5 cursos con la interfaz en español (484 en total
-  contando un curso oculto inglés→alemán de 84 lecciones)
+- **870 lecciones**: 400 en español, 386 con explicaciones en Deutsch y 84 en inglés
+- **Interfaz y explicaciones en Español, English y Deutsch** (A1–C2)
 - **Ruta completa A1–C2** siguiendo el Marco Común Europeo de Referencia
 - **Ejercicios que repiten tus errores**: completar huecos, elegir, ordenar
   palabras, vocabulario, repaso y examen de nivel

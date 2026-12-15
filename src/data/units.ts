@@ -498,4 +498,35 @@ export const UNITS: Record<string, UnitMeta[]> = {
       emoji: '🗨️',
     },
   ],
+
+  'es-a1': [
+    { id: 1, name: 'Primeros pasos', description: 'Pronunciación y primeras frases', emoji: '👋' },
+    { id: 2, name: 'Bases gramaticales', description: 'Las bases gramaticales', emoji: '📐' },
+    { id: 3, name: 'Mi mundo', description: 'Vocabulario del día a día', emoji: '🌍' },
+    { id: 4, name: 'Vida cotidiana', description: 'Situaciones cotidianas', emoji: '🏠' },
+  ],
+  'es-a2': [
+    { id: 1, name: 'Construir frases', description: 'Estructuras gramaticales clave', emoji: '🧱' },
+    { id: 2, name: 'Expresarse cada día', description: 'Expresarse en el día a día', emoji: '🗣️' },
+  ],
+  'es-b1': [
+    { id: 1, name: 'Frases complejas', description: 'Subordinadas, tiempos y pronombres', emoji: '🔀' },
+    { id: 2, name: 'Español en práctica', description: 'Gramática aplicada y vocabulario profesional', emoji: '💼' },
+    { id: 3, name: 'Pronombres y duración', description: 'Indefinidos y expresiones de duración', emoji: '🕐' },
+  ],
+  'es-b2': [
+    { id: 1, name: 'Estructuras avanzadas', description: 'Pasiva, relativos y condicional pasado', emoji: '🏗️' },
+    { id: 2, name: 'Expresión y estilo', description: 'Conectores avanzados y vocabulario temático', emoji: '🎨' },
+    { id: 3, name: 'Tiempos compuestos', description: 'Pasado compuesto y pronombres demostrativos', emoji: '⏳' },
+  ],
+  'es-c1': [
+    { id: 1, name: 'Dominio gramatical', description: 'Subjuntivo, discurso indirecto y énfasis', emoji: '🎓' },
+    { id: 2, name: 'Español profesional', description: 'Expresiones idiomáticas y vocabulario especializado', emoji: '📖' },
+    { id: 3, name: 'Estructuras avanzadas', description: 'Relativos compuestos y futuro anterior', emoji: '🧩' },
+  ],
+  'es-c2': [
+    { id: 1, name: 'Lengua y cultura', description: 'Registro, estilo formal e ironía', emoji: '🏛️' },
+    { id: 2, name: 'Español creativo', description: 'Variedades regionales, juegos de palabras y retórica', emoji: '✨' },
+    { id: 3, name: 'Español informal', description: 'Jerga, anglicismos y neologismos', emoji: '🗨️' },
+  ],
 };

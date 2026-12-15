@@ -1,0 +1,25 @@
+name: "🐛 Error o errata"
+description: "Algo no funciona, o una lección tiene un error"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: "¿Qué pasa?"
+      description: "Describe el error. Si es de una lección, pega la frase exacta."
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: "URL donde ocurre"
+      placeholder: "https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/de/a1/..."
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "¿Qué esperabas que pasara?"
+  - type: input
+    id: dispositivo
+    attributes:
+      label: "Dispositivo y navegador"
+      placeholder: "Android / Chrome, iPhone / Safari, Windows / Firefox…"

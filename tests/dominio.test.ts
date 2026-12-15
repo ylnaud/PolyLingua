@@ -123,6 +123,11 @@ describe('la lista de archivos con la URL escrita a mano', () => {
     'src/styles/global.css',
     // Documentación.
     'docs/MIGRACION-DOMINIO.md',
+    // Portada y plantillas de GitHub: enlazan la demo en vivo y no pueden
+    // importar la constante. El día de la mudanza se actualizan a mano.
+    'README.md',
+    '.github/ISSUE_TEMPLATE/bug_report.yml',
+    '.github/ISSUE_TEMPLATE/config.yml',
   ];
 
   const IGNORADOS = new Set([

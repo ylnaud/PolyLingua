@@ -5,6 +5,7 @@ import { LANGUAGE_MAP } from '../../../data/languages';
 import { getCourseStaticPaths, getCourseLessons } from '../../../lib/courses';
 import { getDictionary } from '../../../i18n';
 import { SKILLS } from '../../../data/skills';
+import { canAccessLesson } from '../../../lib/entitlement';
 
 export const getStaticPaths = getCourseStaticPaths;
 
@@ -21,7 +22,10 @@ const languageMeta = LANGUAGE_MAP[lang as keyof typeof LANGUAGE_MAP];
 // frase que se falló (repetición espaciada con contexto nuevo, no
 // memorización de una frase puntual). Acotado a un idioma, mismo patrón que
 // vocabulario.astro.
-const lessonsForLang = getCourseLessons(userLang!, lang!);
+// Solo lecciones gratis: los ejercicios Premium no se envían en el HTML.
+const lessonsForLang = getCourseLessons(userLang!, lang!).filter((l) =>
+  canAccessLesson(l.data.level, l.data.order),
+);
 const exerciseManifest = Object.fromEntries(
   lessonsForLang.map((l) => [
     l.id,

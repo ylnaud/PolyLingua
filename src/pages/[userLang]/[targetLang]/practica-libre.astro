@@ -4,6 +4,7 @@ import Practice from '../../../components/Practice.astro';
 import { LANGUAGE_MAP } from '../../../data/languages';
 import { getCourseStaticPaths, getCourseLessons } from '../../../lib/courses';
 import { getDictionary } from '../../../i18n';
+import { canAccessLesson } from '../../../lib/entitlement';
 
 export const getStaticPaths = getCourseStaticPaths;
 
@@ -15,7 +16,10 @@ const tt = dict.tools.practicaLibre;
 // una sola versión (en español), por eso sale del diccionario.
 const languageMeta = LANGUAGE_MAP[lang as keyof typeof LANGUAGE_MAP];
 
-const lessons = getCourseLessons(userLang!, lang!);
+// Solo lecciones gratis: los ejercicios Premium no se envían en el HTML.
+const lessons = getCourseLessons(userLang!, lang!).filter((l) =>
+  canAccessLesson(l.data.level, l.data.order),
+);
 
 interface PoolItem {
   id: string;

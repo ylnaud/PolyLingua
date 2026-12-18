@@ -49,7 +49,7 @@ const FALLBACK = {
   ordenaPalabras: 'Ordena las palabras para formar la frase correcta',
   emparejaElementos: 'Empareja cada elemento con su pareja correcta',
   fraseConstruyendo: 'Frase que estás construyendo',
-  escuchaYEscribe: '🔊 Escucha y escribe lo que oís',
+  escuchaYEscribe: '🔊 Escucha y escribe lo que oyes',
   tuRespuesta: 'Tu respuesta',
   comprobar: 'Comprobar',
   pista: '💡 Pista',

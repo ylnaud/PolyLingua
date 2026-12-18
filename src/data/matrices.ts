@@ -2416,7 +2416,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'basico-modal-v2',
         name: 'Verbos modales',
         description:
-          'Empezás por la base: sujetos, verbos modales en presente y vocabulario de comida (essen-trinken.md). Acá no hay tiempos verbales que confundan — solo automatizás el orden de la frase alemana (sujeto-modal-objeto-infinitivo) y vocabulario nuevo.',
+          'Empiezas por la base: sujetos, verbos modales en presente y vocabulario de comida (essen-trinken.md). Aquí no hay tiempos verbales que confundan — solo automatizas el orden de la frase alemana (sujeto-modal-objeto-infinitivo) y vocabulario nuevo.',
         level: 'a1',
         tabLabel: 'A1 · Modalverben',
         columns: [
@@ -2430,7 +2430,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'pasado-modal-v2',
         name: 'Verbos modales en pasado',
         description:
-          'Mismos modales, ahora en Präteritum (pasado), sobre vocabulario de dinero (geld.md) — propio de A2, no repetido de A1. Sigue al A1 porque el orden de la frase ya lo tenés incorporado — el desafío ahora es la conjugación en pasado, no la estructura.',
+          'Mismos modales, ahora en Präteritum (pasado), sobre vocabulario de dinero (geld.md) — propio de A2, no repetido de A1. Sigue al A1 porque el orden de la frase ya lo tienes incorporado — el desafío ahora es la conjugación en pasado, no la estructura.',
         level: 'a2',
         tabLabel: 'A2 · Präteritum',
         columns: [
@@ -2468,7 +2468,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-modal-v2',
         name: 'Verbos modales de cortesía',
         description:
-          'Subís a los modales de cortesía (möchte/müsste/könnte/sollte/dürfte) para pedir las cosas como se pide realmente en alemán, sobre vocabulario de trabajo (arbeit.md) y adjetivos declinados según el género del objeto (adjektivdeklination.md). Viene después del A2 porque para pedir con cortesía primero necesitás dominar el modal en sus tiempos básicos.',
+          'Subes a los modales de cortesía (möchte/müsste/könnte/sollte/dürfte) para pedir las cosas como se pide realmente en alemán, sobre vocabulario de trabajo (arbeit.md) y adjetivos declinados según el género del objeto (adjektivdeklination.md). Viene después del A2 porque para pedir con cortesía primero necesitas dominar el modal en sus tiempos básicos.',
         level: 'b1',
         tabLabel: 'B1 · Modalverben',
         columns: [
@@ -2489,7 +2489,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'pasiva-b2',
         name: 'Voz pasiva',
         description:
-          'El foco cambia: en vez de quién hace algo, practicás quién lo recibe con el Passiv (wird + participio). Llega después de B1 porque necesitás los verbos automatizados — la pasiva es reorganizar esa misma info con el foco en otro lado.',
+          'El foco cambia: en vez de quién hace algo, practicas quién lo recibe con el Passiv (wird + participio). Llega después de B1 porque necesitas los verbos automatizados — la pasiva es reorganizar esa misma info con el foco en otro lado.',
         level: 'b2',
         tabLabel: 'B2 · Pasiva',
         columns: [
@@ -2512,7 +2512,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'subjuntivo-b2',
         name: 'Konjunktiv I (discurso indirecto)',
         description:
-          'Practicás el Konjunktiv I, la forma que usa el alemán para citar lo que dijo otra persona — el equivalente más cercano al subjuntivo que buscás. Va después de la pasiva porque ya sabés separar sujeto y acción; ahora el desafío es una conjugación distinta, no un orden de palabras nuevo.',
+          'Practicas el Konjunktiv I, la forma que usa el alemán para citar lo que dijo otra persona — el equivalente más cercano al subjuntivo que buscas. Va después de la pasiva porque ya sabes separar sujeto y acción; ahora el desafío es una conjugación distinta, no un orden de palabras nuevo.',
         level: 'b2',
         tabLabel: 'B2 · Subjuntivo',
         columns: [
@@ -2541,7 +2541,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-hipotetico-c1',
         name: 'Condicional hipotético',
         description:
-          'Retomás los modales de B1, pero ahora dentro de una condición real: "Wenn ich reich wäre, würde ich mehr reisen." Viene después de B2 porque ya sabés separar sujeto y acción por separado — acá se combinan una prótasis y una consecuencia en una sola frase.',
+          'Retomas los modales de B1, pero ahora dentro de una condición real: "Wenn ich reich wäre, würde ich mehr reisen." Viene después de B2 porque ya sabes separar sujeto y acción por separado — aquí se combinan una prótasis y una consecuencia en una sola frase.',
         level: 'c1',
         tabLabel: 'C1 · Hipotético',
         columns: [
@@ -2570,7 +2570,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'discurso-indirecto-c2',
         name: 'Konjunktiv I en pasado',
         description:
-          'El disparador pasa de presente a pasado ("Er sagte, dass...") y el verbo reportado retrocede un tiempo — esa es la marca de dominio C2 en discurso indirecto. Viene después de C1 porque ya sabés armar prótasis y consecuencia; acá el desafío es una conjugación en pasado, no una estructura nueva.',
+          'El disparador pasa de presente a pasado ("Er sagte, dass...") y el verbo reportado retrocede un tiempo — esa es la marca de dominio C2 en discurso indirecto. Viene después de C1 porque ya sabes armar prótasis y consecuencia; aquí el desafío es una conjugación en pasado, no una estructura nueva.',
         level: 'c2',
         tabLabel: 'C2 · Discurso indirecto',
         columns: [
@@ -2651,7 +2651,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-modal-v2',
         name: 'Polite modal verbs',
         description:
-          'You move up to polite modals (would like to/would need to/would have to/would love to/would be allowed to) to ask for things politely, over work vocabulary (work-travel.md) and comparatives (comparatives-superlatives.md) — English has no gender agreement, so the challenge here is the comparative\'s own irregular form. It comes after A2 because asking politely first requires mastering the modal in its basic tenses.',
+          "You move up to polite modals (would like to/would need to/would have to/would love to/would be allowed to) to ask for things politely, over work vocabulary (work-travel.md) and comparatives (comparatives-superlatives.md) — English has no gender agreement, so the challenge here is the comparative's own irregular form. It comes after A2 because asking politely first requires mastering the modal in its basic tenses.",
         level: 'b1',
         tabLabel: 'B1 · Modal verbs',
         columns: [
@@ -2786,7 +2786,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'basico-modal-v2',
         name: 'Verbes modaux',
         description:
-          'Empezás por la base: sujetos, verbos modales en presente y los primeros sustantivos y adjetivos. Acá no hay tiempos verbales que confundan — solo automatizás el orden de la frase francesa y vocabulario nuevo.',
+          'Empiezas por la base: sujetos, verbos modales en presente y los primeros sustantivos y adjetivos. Aquí no hay tiempos verbales que confundan — solo automatizas el orden de la frase francesa y vocabulario nuevo.',
         level: 'a1',
         tabLabel: 'A1 · Modaux',
         columns: [
@@ -2800,7 +2800,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'pasado-modal-v2',
         name: "Verbes modaux à l'imparfait",
         description:
-          "Mismos modales, ahora en imparfait, sobre vocabulario de comida (nourriture.md). Sigue al A1 porque el orden de la frase ya lo tenés incorporado — el desafío ahora es la conjugación en pasado, no la estructura.",
+          'Mismos modales, ahora en imparfait, sobre vocabulario de comida (nourriture.md). Sigue al A1 porque el orden de la frase ya lo tienes incorporado — el desafío ahora es la conjugación en pasado, no la estructura.',
         level: 'a2',
         tabLabel: 'A2 · Imparfait',
         columns: [
@@ -2814,7 +2814,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'directions-a2',
         name: 'Se déplacer en ville',
         description:
-          'Verbos de movimiento (aller/arriver/retourner) con destinos reales de transports-directions.md — "Comment aller à la gare?". Practicás las contracciones au/à la/à l\' con preposiciones de destino.',
+          'Verbos de movimiento (aller/arriver/retourner) con destinos reales de transports-directions.md — "Comment aller à la gare?". Practicas las contracciones au/à la/à l\' con preposiciones de destino.',
         level: 'a2',
         tabLabel: 'A2 · Directions',
         columns: [
@@ -2838,7 +2838,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-modal-v2',
         name: 'Verbes modaux au conditionnel',
         description:
-          'Subís a los modales de cortesía (voudrais/devrais/pourrais/aimerais/saurais) para pedir las cosas con cortesía, sobre vocabulario de trabajo (travail.md) y adjetivos concordados en género (place-adjectifs.md). Viene después del A2 porque para pedir con cortesía primero necesitás dominar el modal en sus tiempos básicos.',
+          'Subes a los modales de cortesía (voudrais/devrais/pourrais/aimerais/saurais) para pedir las cosas con cortesía, sobre vocabulario de trabajo (travail.md) y adjetivos concordados en género (place-adjectifs.md). Viene después del A2 porque para pedir con cortesía primero necesitas dominar el modal en sus tiempos básicos.',
         level: 'b1',
         tabLabel: 'B1 · Modaux',
         columns: [
@@ -2859,7 +2859,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'pasiva-b2',
         name: 'Voix passive',
         description:
-          'El foco cambia: en vez de quién hace algo, practicás quién lo recibe con être + participio, concordando en género con el sustantivo. Llega después de B1 porque necesitás los verbos automatizados — la pasiva es reorganizar esa misma info con el foco en otro lado.',
+          'El foco cambia: en vez de quién hace algo, practicas quién lo recibe con être + participio, concordando en género con el sustantivo. Llega después de B1 porque necesitas los verbos automatizados — la pasiva es reorganizar esa misma info con el foco en otro lado.',
         level: 'b2',
         tabLabel: 'B2 · Passive',
         columns: [
@@ -2888,7 +2888,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'subjuntivo-b2',
         name: 'Subjonctif (déclencheur impersonnel)',
         description:
-          'Practicás el subjuntivo real del francés, disparado por "il faut que" — la construcción impersonal más común para expresar necesidad. Va después de la pasiva porque ya sabés separar sujeto y acción; ahora el desafío es un modo verbal nuevo, no un orden de palabras nuevo.',
+          'Practicas el subjuntivo real del francés, disparado por "il faut que" — la construcción impersonal más común para expresar necesidad. Va después de la pasiva porque ya sabes separar sujeto y acción; ahora el desafío es un modo verbal nuevo, no un orden de palabras nuevo.',
         level: 'b2',
         tabLabel: 'B2 · Subjonctif',
         columns: [
@@ -2917,7 +2917,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-hipotetico-c1',
         name: 'Conditionnel hypothétique',
         description:
-          'Retomás los modales de B1, pero ahora dentro de una condición real: "Si j\'étais riche, je voyagerais plus." Viene después de B2 porque ya sabés separar sujeto y acción por separado — acá se combinan una prótasis y una consecuencia en una sola frase.',
+          'Retomas los modales de B1, pero ahora dentro de una condición real: "Si j\'étais riche, je voyagerais plus." Viene después de B2 porque ya sabes separar sujeto y acción por separado — aquí se combinan una prótasis y una consecuencia en una sola frase.',
         level: 'c1',
         tabLabel: 'C1 · Hypothétique',
         columns: [
@@ -2951,7 +2951,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'discurso-indirecto-c2',
         name: 'Discours indirect au passé',
         description:
-          'El disparador pasa de presente a pasado ("Il a dit que...") y el verbo reportado retrocede un tiempo — esa es la marca de dominio C2 en discurso indirecto. Viene después de C1 porque ya sabés armar prótasis y consecuencia; acá el desafío es una conjugación en pasado, no una estructura nueva.',
+          'El disparador pasa de presente a pasado ("Il a dit que...") y el verbo reportado retrocede un tiempo — esa es la marca de dominio C2 en discurso indirecto. Viene después de C1 porque ya sabes armar prótasis y consecuencia; aquí el desafío es una conjugación en pasado, no una estructura nueva.',
         level: 'c2',
         tabLabel: 'C2 · Discours indirect',
         columns: [
@@ -2985,7 +2985,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'basico-modal-v2',
         name: 'Verbi modali',
         description:
-          'Empezás por la base: sujetos, verbos modales en presente y los primeros sustantivos y adjetivos. Acá no hay tiempos verbales que confundan — solo automatizás el orden de la frase italiana y vocabulario nuevo.',
+          'Empiezas por la base: sujetos, verbos modales en presente y los primeros sustantivos y adjetivos. Aquí no hay tiempos verbales que confundan — solo automatizas el orden de la frase italiana y vocabulario nuevo.',
         level: 'a1',
         tabLabel: 'A1 · Modali',
         columns: [
@@ -2999,7 +2999,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'pasado-modal-v2',
         name: "Verbi modali all'imperfetto",
         description:
-          "Mismos modales, ahora en imperfetto, sobre vocabulario de comida (cibo.md). Sigue al A1 porque el orden de la frase ya lo tenés incorporado — el desafío ahora es la conjugación en pasado, no la estructura.",
+          'Mismos modales, ahora en imperfetto, sobre vocabulario de comida (cibo.md). Sigue al A1 porque el orden de la frase ya lo tienes incorporado — el desafío ahora es la conjugación en pasado, no la estructura.',
         level: 'a2',
         tabLabel: 'A2 · Imperfetto',
         columns: [
@@ -3013,7 +3013,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'direzioni-a2',
         name: 'Muoversi in città',
         description:
-          'Verbos de movimiento (andare/arrivare/tornare) con destinos reales de trasporti-indicazioni.md — "Come arrivo alla stazione?". Practicás las preposizioni articolate al/alla/all\' con destinos.',
+          'Verbos de movimiento (andare/arrivare/tornare) con destinos reales de trasporti-indicazioni.md — "Come arrivo alla stazione?". Practicas las preposizioni articolate al/alla/all\' con destinos.',
         level: 'a2',
         tabLabel: 'A2 · Direzioni',
         columns: [
@@ -3037,7 +3037,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-modal-v2',
         name: 'Verbi modali al condizionale',
         description:
-          'Subís a los modales de cortesía (vorrei/dovrei/potrei/preferirei/saprei) para pedir las cosas con cortesía, sobre vocabulario de trabajo (lavoro.md) y adjetivos concordados en género (posizione-aggettivi.md). Viene después del A2 porque para pedir con cortesía primero necesitás dominar el modal en sus tiempos básicos.',
+          'Subes a los modales de cortesía (vorrei/dovrei/potrei/preferirei/saprei) para pedir las cosas con cortesía, sobre vocabulario de trabajo (lavoro.md) y adjetivos concordados en género (posizione-aggettivi.md). Viene después del A2 porque para pedir con cortesía primero necesitas dominar el modal en sus tiempos básicos.',
         level: 'b1',
         tabLabel: 'B1 · Modali',
         columns: [
@@ -3058,7 +3058,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'pasiva-b2',
         name: 'Voce passiva',
         description:
-          'El foco cambia: en vez de quién hace algo, practicás quién lo recibe con essere + participio, concordando en género con el sustantivo. Llega después de B1 porque necesitás los verbos automatizados — la pasiva es reorganizar esa misma info con el foco en otro lado.',
+          'El foco cambia: en vez de quién hace algo, practicas quién lo recibe con essere + participio, concordando en género con el sustantivo. Llega después de B1 porque necesitas los verbos automatizados — la pasiva es reorganizar esa misma info con el foco en otro lado.',
         level: 'b2',
         tabLabel: 'B2 · Passiva',
         columns: [
@@ -3087,7 +3087,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'subjuntivo-b2',
         name: 'Congiuntivo (disparador impersonale)',
         description:
-          'Practicás el congiuntivo real del italiano, disparado por "bisogna che" — la construcción impersonal más común para expresar necesidad. Va después de la pasiva porque ya sabés separar sujeto y acción; ahora el desafío es un modo verbal nuevo, no un orden de palabras nuevo.',
+          'Practicas el congiuntivo real del italiano, disparado por "bisogna che" — la construcción impersonal más común para expresar necesidad. Va después de la pasiva porque ya sabes separar sujeto y acción; ahora el desafío es un modo verbal nuevo, no un orden de palabras nuevo.',
         level: 'b2',
         tabLabel: 'B2 · Congiuntivo',
         columns: [
@@ -3111,7 +3111,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-hipotetico-c1',
         name: 'Condizionale ipotetico',
         description:
-          'Retomás los modales de B1, pero ahora dentro de una condición real: "Se fossi ricco, viaggerei di più." Viene después de B2 porque ya sabés separar sujeto y acción por separado — acá se combinan una prótasis y una consecuencia en una sola frase.',
+          'Retomas los modales de B1, pero ahora dentro de una condición real: "Se fossi ricco, viaggerei di più." Viene después de B2 porque ya sabes separar sujeto y acción por separado — aquí se combinan una prótasis y una consecuencia en una sola frase.',
         level: 'c1',
         tabLabel: 'C1 · Ipotetico',
         columns: [
@@ -3145,7 +3145,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'discurso-indirecto-c2',
         name: 'Discorso indiretto al passato',
         description:
-          'El disparador pasa de presente a pasado ("Ha detto che...") y el verbo reportado retrocede un tiempo — esa es la marca de dominio C2 en discurso indirecto. Viene después de C1 porque ya sabés armar prótasis y consecuencia; acá el desafío es una conjugación en pasado, no una estructura nueva.',
+          'El disparador pasa de presente a pasado ("Ha detto che...") y el verbo reportado retrocede un tiempo — esa es la marca de dominio C2 en discurso indirecto. Viene después de C1 porque ya sabes armar prótasis y consecuencia; aquí el desafío es una conjugación en pasado, no una estructura nueva.',
         level: 'c2',
         tabLabel: 'C2 · Discorso indiretto',
         columns: [
@@ -3179,7 +3179,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'basico-modal-v2',
         name: 'Verbos modais',
         description:
-          'Empezás por la base: sujetos, verbos modales en presente y los primeros sustantivos y adjetivos. Acá no hay tiempos verbales que confundan — solo automatizás el orden de la frase portuguesa y vocabulario nuevo.',
+          'Empiezas por la base: sujetos, verbos modales en presente y los primeros sustantivos y adjetivos. Aquí no hay tiempos verbales que confundan — solo automatizas el orden de la frase portuguesa y vocabulario nuevo.',
         level: 'a1',
         tabLabel: 'A1 · Modais',
         columns: [
@@ -3193,7 +3193,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'pasado-modal-v2',
         name: 'Verbos modais no pretérito imperfeito',
         description:
-          "Mismos modales, ahora en pretérito imperfecto, sobre vocabulario de comida (comida.md). Sigue al A1 porque el orden de la frase ya lo tenés incorporado — el desafío ahora es la conjugación en pasado, no la estructura.",
+          'Mismos modales, ahora en pretérito imperfecto, sobre vocabulario de comida (comida.md). Sigue al A1 porque el orden de la frase ya lo tienes incorporado — el desafío ahora es la conjugación en pasado, no la estructura.',
         level: 'a2',
         tabLabel: 'A2 · Imperfeito',
         columns: [
@@ -3207,7 +3207,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'direcoes-a2',
         name: 'Se locomover na cidade',
         description:
-          'Verbos de movimiento (ir/chegar/voltar) con destinos reales de transportes-direcoes.md — "Como chego à estação?". Practicás las contrações à/ao con destinos.',
+          'Verbos de movimiento (ir/chegar/voltar) con destinos reales de transportes-direcoes.md — "Como chego à estação?". Practicas las contrações à/ao con destinos.',
         level: 'a2',
         tabLabel: 'A2 · Direções',
         columns: [
@@ -3231,7 +3231,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-modal-v2',
         name: 'Verbos modais no condicional',
         description:
-          'Subís a los modales de cortesía (gostaria de/precisaria/poderia/deveria/saberia) para pedir las cosas con cortesía, sobre vocabulario de trabajo (trabalho.md) y adjetivos concordados en género (posicao-adjetivos.md). Viene después del A2 porque para pedir con cortesía primero necesitás dominar el modal en sus tiempos básicos.',
+          'Subes a los modales de cortesía (gostaria de/precisaria/poderia/deveria/saberia) para pedir las cosas con cortesía, sobre vocabulario de trabajo (trabalho.md) y adjetivos concordados en género (posicao-adjetivos.md). Viene después del A2 porque para pedir con cortesía primero necesitas dominar el modal en sus tiempos básicos.',
         level: 'b1',
         tabLabel: 'B1 · Modais',
         columns: [
@@ -3252,7 +3252,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'pasiva-b2',
         name: 'Voz passiva',
         description:
-          'El foco cambia: en vez de quién hace algo, practicás quién lo recibe con ser + participio, concordando en género con el sustantivo. Llega después de B1 porque necesitás los verbos automatizados — la pasiva es reorganizar esa misma info con el foco en otro lado.',
+          'El foco cambia: en vez de quién hace algo, practicas quién lo recibe con ser + participio, concordando en género con el sustantivo. Llega después de B1 porque necesitas los verbos automatizados — la pasiva es reorganizar esa misma info con el foco en otro lado.',
         level: 'b2',
         tabLabel: 'B2 · Passiva',
         columns: [
@@ -3281,7 +3281,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'subjuntivo-b2',
         name: 'Subjuntivo (disparador impessoal)',
         description:
-          'Practicás el subjuntivo real del portugués, disparado por "é importante que" — la construcción impersonal más común para expresar necesidad. Va después de la pasiva porque ya sabés separar sujeto y acción; ahora el desafío es un modo verbal nuevo, no un orden de palabras nuevo.',
+          'Practicas el subjuntivo real del portugués, disparado por "é importante que" — la construcción impersonal más común para expresar necesidad. Va después de la pasiva porque ya sabes separar sujeto y acción; ahora el desafío es un modo verbal nuevo, no un orden de palabras nuevo.',
         level: 'b2',
         tabLabel: 'B2 · Subjuntivo',
         columns: [
@@ -3305,7 +3305,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'condicional-hipotetico-c1',
         name: 'Condicional hipotético',
         description:
-          'Retomás los modales de B1, pero ahora dentro de una condición real: "Se eu fosse rico, viajaria mais." Viene después de B2 porque ya sabés separar sujeto y acción por separado — acá se combinan una prótasis y una consecuencia en una sola frase.',
+          'Retomas los modales de B1, pero ahora dentro de una condición real: "Se eu fosse rico, viajaria mais." Viene después de B2 porque ya sabes separar sujeto y acción por separado — aquí se combinan una prótasis y una consecuencia en una sola frase.',
         level: 'c1',
         tabLabel: 'C1 · Hipotético',
         columns: [
@@ -3339,7 +3339,7 @@ export const MATRIX_DATA: Partial<Record<LanguageId, LanguageMatrixConfig>> = {
         id: 'discurso-indirecto-c2',
         name: 'Discurso indireto no passado',
         description:
-          'El disparador pasa de presente a pasado ("Disse que...") y el verbo reportado retrocede un tiempo — esa es la marca de dominio C2 en discurso indirecto. Viene después de C1 porque ya sabés armar prótasis y consecuencia; acá el desafío es una conjugación en pasado, no una estructura nueva.',
+          'El disparador pasa de presente a pasado ("Disse que...") y el verbo reportado retrocede un tiempo — esa es la marca de dominio C2 en discurso indirecto. Viene después de C1 porque ya sabes armar prótasis y consecuencia; aquí el desafío es una conjugación en pasado, no una estructura nueva.',
         level: 'c2',
         tabLabel: 'C2 · Discurso indireto',
         columns: [

@@ -183,6 +183,8 @@ const L = {
     challengeStatuses,
     claimCompletedChallenges,
     nextAchievement,
+    awardBadgeXp,
+    BADGE_XP,
     type GamificationState,
   } from '../lib/gamification';
 
@@ -339,10 +341,56 @@ const L = {
     return monday.toISOString().slice(0, 10);
   };
 
+  // Insignias ya conseguidas según las claves de progreso existentes.
+  function earnedBadgeIds(state: GamificationState): string[] {
+    const ids = new Set<string>(state.unlocked);
+    try {
+      const keys = Object.keys(localStorage);
+      const count = (prefix: string) => keys.filter((k) => k.startsWith(prefix)).length;
+      const lessons = count('polylingua-lesson-done-');
+      const streakMax = Math.max(
+        Number(read('polylingua-streak-max') ?? '0') || 0,
+        Number(read('polylingua-streak-count') ?? '0') || 0,
+      );
+      const levelsPassed = count('polylingua-level-passed-');
+      if (lessons >= 1) ids.add('first-lesson');
+      if (lessons >= 10) ids.add('lessons-10');
+      if (streakMax >= 3) ids.add('streak-3');
+      if (streakMax >= 7) ids.add('streak-7');
+      if (streakMax >= 30) ids.add('streak-30');
+      if (count('polylingua-lesson-perfect-') >= 1) ids.add('perfect');
+      if (read('polylingua-achievement-marathon') === 'true') ids.add('marathon');
+      if (read('polylingua-achievement-combo') === 'true') ids.add('combo');
+      if (read('polylingua-achievement-practice-libre') === 'true') ids.add('practice-libre');
+      if ((Number(read('polylingua-hangman-wins') ?? '0') || 0) >= 10) ids.add('hangman-10');
+      if ((Number(read('polylingua-srs-mastered-count') ?? '0') || 0) >= 5) ids.add('srs-master');
+      if (levelsPassed >= 1) ids.add('levels-1');
+      if (levelsPassed >= 5) ids.add('levels-5');
+      if (levelsPassed >= 15) ids.add('levels-15');
+      for (const lang of ['de', 'en', 'fr', 'it', 'pt']) {
+        const done = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].every(
+          (level) => read(`polylingua-level-passed-${lang}-${level}`) === 'true',
+        );
+        if (done) ids.add(`course-${lang}`);
+      }
+    } catch {}
+    return [...ids].filter((id) => id in BADGE_XP);
+  }
+
   function load(): GamificationState {
     try {
       const raw = read(GAMIFICATION_KEY);
-      if (raw) return { ...emptyGamification(), ...JSON.parse(raw) };
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const state = { ...emptyGamification(), ...parsed };
+        // Copia antigua sin badgeXpAwarded: las insignias que ya tenía se
+        // marcan como pagadas sin sumar XP, para no premiar dos veces.
+        if (!Array.isArray(parsed.badgeXpAwarded)) {
+          state.badgeXpAwarded = earnedBadgeIds(state);
+          save(state);
+        }
+        return state;
+      }
     } catch {}
     const state = emptyGamification();
     // Semilla desde el progreso existente: nadie empieza de cero si ya practicó.
@@ -530,8 +578,19 @@ const L = {
     },
   };
   document.addEventListener('polylingua-achievement', ((e: CustomEvent) => {
-    const item = externalAchievements[uiLang][String(e.detail?.id ?? '')];
-    if (item) celebrate([item]);
+    const id = String(e.detail?.id ?? '');
+    const item = externalAchievements[uiLang][id];
+    if (!item) return;
+    const current = load();
+    const { total } = awardBadgeXp(current, [id]);
+    if (total > 0) {
+      save(current);
+      render(current);
+    }
+    celebrate(
+      [{ ...item, detail: total > 0 ? `${item.detail} +${total} XP` : item.detail }],
+      total,
+    );
   }) as EventListener);
 
   function render(state: GamificationState) {
@@ -639,13 +698,17 @@ const L = {
     const ctx = context();
     const newly = ACHIEVEMENTS.filter((a) => !state.unlocked.includes(a.id) && a.test(state, ctx));
     state.unlocked.push(...newly.map((a) => a.id));
+    // XP extra por insignia desbloqueada (una sola vez por insignia).
+    const badgeAward = awardBadgeXp(state, [...newly.map((a) => a.id), ...earnedBadgeIds(state)]);
     save(state);
     render(state);
     const afterLevel = levelForXp(state.xp).level;
     const celebrations: CelebrationItem[] = newly.map((a) => ({
       emoji: a.emoji,
       title: achievementText(a)[0],
-      detail: achievementText(a)[1],
+      detail: badgeAward.awardedIds.includes(a.id)
+        ? `${achievementText(a)[1]} +${a.xp} XP`
+        : achievementText(a)[1],
     }));
     for (const challenge of claimed) {
       celebrations.push({
@@ -676,11 +739,11 @@ const L = {
       });
     }
     if (celebrations.length > 0) {
-      celebrate(celebrations, gained + bonusXp);
+      celebrate(celebrations, gained + bonusXp + badgeAward.total);
     } else if (gained > 0) {
       toast(
         '⭐',
-        `+${gained} XP · ${C.dailyGoalToast}: ${Math.min(state.dailyXp, DAILY_XP_GOAL)}/${DAILY_XP_GOAL}`,
+        `+${gained + badgeAward.total} XP · ${C.dailyGoalToast}: ${Math.min(state.dailyXp, DAILY_XP_GOAL)}/${DAILY_XP_GOAL}`,
       );
     }
   }) as EventListener);

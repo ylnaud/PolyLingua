@@ -1,6 +1,142 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Gamification from '../../components/Gamification.astro';
+import { LANGUAGES } from '../../data/languages';
+import { LEVELS } from '../../data/levels';
+import { ACTIVE_USER_LANGUAGES } from '../../data/userLanguages';
+import { getTargetLangsFor } from '../../lib/courses';
+import { ACHIEVEMENTS, BADGE_XP, DAILY_XP_GOAL, WEEKLY_SESSION_GOAL } from '../../lib/gamification';
+
+interface Badge {
+  id: string;
+  emoji: string;
+  name: string;
+  hint: string;
+}
+
+// Dieselbe Insignien-Liste wie in der spanischen Ansicht (/logros/):
+// coreBadges + ACHIEVEMENTS + courseBadges, in derselben Reihenfolge und mit
+// denselben ids, damit der lokale Fortschritt (polylingua-*) in beiden
+// Sprachen denselben Stand zeigt. Nur Name und Hinweis sind übersetzt; die
+// Emojis der ACHIEVEMENTS kommen aus src/lib/gamification.ts.
+const coreBadges: Badge[] = [
+  {
+    id: 'first-lesson',
+    emoji: '🎯',
+    name: 'Erste Lektion',
+    hint: 'Schließe deine erste Lektion ab.',
+  },
+  { id: 'streak-3', emoji: '🔥', name: '3-Tage-Serie', hint: 'Übe 3 Tage hintereinander.' },
+  { id: 'streak-7', emoji: '🔥', name: '7-Tage-Serie', hint: 'Übe 7 Tage hintereinander.' },
+  { id: 'streak-30', emoji: '🔥', name: '30-Tage-Serie', hint: 'Übe 30 Tage hintereinander.' },
+  {
+    id: 'perfect',
+    emoji: '💯',
+    name: 'Perfektionist',
+    hint: 'Beantworte alle Aufgaben einer Lektion richtig.',
+  },
+  {
+    id: 'marathon',
+    emoji: '⚡',
+    name: 'Marathon',
+    hint: 'Schließe 3 Lektionen an einem Tag ab.',
+  },
+  {
+    id: 'srs-master',
+    emoji: '🧠',
+    name: 'Wiederholungs-Meister',
+    hint: 'Meistere 5 Einträge in der Wiederholung mit Abständen.',
+  },
+  {
+    id: 'combo',
+    emoji: '💥',
+    name: 'Combo-Serie',
+    hint: 'Erreiche 5 richtige Antworten hintereinander in einer Sitzung.',
+  },
+  {
+    id: 'practice-libre',
+    emoji: '🎲',
+    name: 'Freier Entdecker',
+    hint: 'Schließe 5 Sitzungen im freien Üben ab.',
+  },
+  {
+    id: 'hangman-10',
+    emoji: '🔤',
+    name: 'Zehn gewonnene Galgenmännchen',
+    hint: 'Gewinne 10 Partien Galgenmännchen.',
+  },
+  {
+    id: 'levels-1',
+    emoji: '🏆',
+    name: 'Erstes Niveau geschafft',
+    hint: 'Bestehe deinen ersten Leveltest.',
+  },
+  {
+    id: 'levels-5',
+    emoji: '🏆',
+    name: '5 Niveaus geschafft',
+    hint: 'Bestehe 5 Leveltests.',
+  },
+  {
+    id: 'levels-15',
+    emoji: '🏆',
+    name: '15 Niveaus geschafft',
+    hint: 'Bestehe 15 Leveltests.',
+  },
+];
+
+// Übersetzung der ACHIEVEMENTS aus gamification.ts (dort stehen die
+// spanischen Texte); die ids und Emojis kommen von dort, damit die Liste
+// nicht auseinanderläuft, wenn dort ein Erfolg dazukommt.
+const achievementTexts: Record<string, { name: string; hint: string }> = {
+  'exercises-10': { name: '10 Aufgaben', hint: 'Schließe 10 Aufgaben ab.' },
+  'exercises-50': { name: '50 Aufgaben', hint: 'Schließe 50 Aufgaben ab.' },
+  'exercises-100': { name: '100 Aufgaben', hint: 'Schließe 100 Aufgaben ab.' },
+  'xp-500': { name: '500 XP', hint: 'Sammle 500 XP.' },
+  'daily-goal': { name: 'Tagesziel', hint: `Verdiene ${DAILY_XP_GOAL} XP an einem Tag.` },
+  'weekly-5': {
+    name: 'Aktive Woche',
+    hint: `Schließe ${WEEKLY_SESSION_GOAL} Sitzungen in einer Woche ab.`,
+  },
+  'a1-complete': { name: 'A1 geschafft', hint: 'Bestehe einen A1-Leveltest.' },
+  'lessons-10': { name: '10 Lektionen', hint: 'Schließe 10 Lektionen ab.' },
+};
+
+// Dieselben Kurs-Insignien wie in /logros/ (Kurse der Hauptoberfläche), mit
+// deutschem Sprachnamen statt des spanischen aus LANGUAGES.
+const germanLanguageNames: Record<string, string> = {
+  de: 'Deutsch',
+  en: 'Englisch',
+  fr: 'Französisch',
+  it: 'Italienisch',
+  pt: 'Portugiesisch',
+  es: 'Spanisch',
+};
+const courseLanguages = LANGUAGES.filter((language) =>
+  getTargetLangsFor(ACTIVE_USER_LANGUAGES[0].id).includes(language.id),
+);
+const courseBadges: Badge[] = courseLanguages.map((language) => {
+  const name = germanLanguageNames[language.id] ?? language.nativeName;
+  return {
+    id: `course-${language.id}`,
+    emoji: language.flag,
+    name: `${name}-Kurs abgeschlossen`,
+    hint: `Bestehe alle 6 Niveaus im ${name}-Kurs.`,
+  };
+});
+
+const allBadges = [
+  ...coreBadges,
+  ...ACHIEVEMENTS.map((a) => ({
+    id: a.id,
+    emoji: a.emoji,
+    name: achievementTexts[a.id]?.name ?? a.name,
+    hint: achievementTexts[a.id]?.hint ?? a.hint,
+  })),
+  ...courseBadges,
+];
+const levelIds = LEVELS.map((l) => l.id);
+const languageIds = courseLanguages.map((l) => l.id);
 ---
 
 <BaseLayout
@@ -16,6 +152,9 @@ import Gamification from '../../components/Gamification.astro';
       Hier siehst du deine XP, die Aufgaben für heute und diese Woche, geöffnete Kisten und deinen
       Serien-Schutz.
     </p>
+    <p class="desc" data-progress-summary>
+      Deine Insignien, deine Serie und deine bestandenen Niveaus.
+    </p>
     <Gamification panel userLang="de" />
     <div class="actions">
       <a class="btn btn-primary" href="/de/">Weiter lernen →</a>
@@ -28,10 +167,195 @@ import Gamification from '../../components/Gamification.astro';
       Sprachwechsel nicht verloren.
     </p>
   </section>
+
+  <section class="container badges-head">
+    <h2>Deine nächsten Erfolge</h2>
+    <p>Wir zeigen dir die geschafften und die 3 nächsten. Der Rest bleibt hier gespeichert.</p>
+    <button type="button" class="btn btn-ghost" data-badges-toggle aria-expanded="false" hidden>
+      Alle Erfolge ansehen
+    </button>
+  </section>
+
+  <section class="container badges-grid">
+    {
+      allBadges.map((badge, i) => (
+        <div class="badge-item card locked" data-badge={badge.id} hidden={i >= 3}>
+          <span class="badge-emoji" aria-hidden="true">
+            {badge.emoji}
+          </span>
+          <h3>{badge.name}</h3>
+          <p>{badge.hint}</p>
+          {BADGE_XP[badge.id] != null && (
+            <span class="badge-xp">+{BADGE_XP[badge.id]} XP beim Freischalten</span>
+          )}
+          <span class="badge-status" data-badge-status>
+            🔒 Noch nicht geschafft
+          </span>
+        </div>
+      ))
+    }
+  </section>
 </BaseLayout>
+
+<script define:vars={{ levelIds, languageIds }}>
+  function read(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function storageKeys() {
+    try {
+      return Object.keys(localStorage);
+    } catch {
+      return [];
+    }
+  }
+
+  function hasAnyKeyStartingWith(prefix) {
+    return storageKeys().some((k) => k.startsWith(prefix));
+  }
+
+  function countKeysStartingWith(prefix) {
+    return storageKeys().filter((k) => k.startsWith(prefix)).length;
+  }
+
+  // Gleicher Stand wie in /logros/ (dieselben polylingua-*-Schlüssel und
+  // polylingua-gamification.unlocked), nur mit deutschen Texten. Unter
+  // ClientRouter-Navigation muss das bei jedem Seitenwechsel neu laufen,
+  // sonst blieben die Insignien auf dem Stand des ersten Besuchs stehen.
+  function initLogrosDe() {
+    const streak = Number(read('polylingua-streak-count') ?? '0');
+    const streakMax = Math.max(Number(read('polylingua-streak-max') ?? '0'), streak);
+    const srsMastered = Number(read('polylingua-srs-mastered-count') ?? '0');
+    const levelsPassed = countKeysStartingWith('polylingua-level-passed-');
+    const hasFirstLesson = hasAnyKeyStartingWith('polylingua-lesson-done-');
+    const hasPerfect = hasAnyKeyStartingWith('polylingua-lesson-perfect-');
+    const hasMarathon = read('polylingua-achievement-marathon') === 'true';
+    const hasCombo = read('polylingua-achievement-combo') === 'true';
+    const hasPracticeLibre = read('polylingua-achievement-practice-libre') === 'true';
+    const hangmanWins = Number(read('polylingua-hangman-wins') ?? '0');
+
+    const earned = {
+      'first-lesson': hasFirstLesson,
+      'streak-3': streakMax >= 3,
+      'streak-7': streakMax >= 7,
+      'streak-30': streakMax >= 30,
+      perfect: hasPerfect,
+      marathon: hasMarathon,
+      combo: hasCombo,
+      'practice-libre': hasPracticeLibre,
+      'hangman-10': hangmanWins >= 10,
+      'srs-master': srsMastered >= 5,
+      'levels-1': levelsPassed >= 1,
+      'levels-5': levelsPassed >= 5,
+      'levels-15': levelsPassed >= 15,
+    };
+
+    // XP-/Aufgaben-Erfolge aus dem Gamification-System.
+    try {
+      const g = JSON.parse(read('polylingua-gamification') ?? '{}');
+      (g.unlocked ?? []).forEach((id) => {
+        earned[id] = true;
+      });
+      if ((g.exercises ?? 0) >= 10) earned['exercises-10'] = true;
+      if ((g.exercises ?? 0) >= 50) earned['exercises-50'] = true;
+      if ((g.exercises ?? 0) >= 100) earned['exercises-100'] = true;
+      if ((g.xp ?? 0) >= 500) earned['xp-500'] = true;
+    } catch {}
+    earned['lessons-10'] = countKeysStartingWith('polylingua-lesson-done-') >= 10;
+    earned['a1-complete'] = storageKeys().some(
+      (k) => k.startsWith('polylingua-level-passed-') && k.includes('-a1'),
+    );
+    [
+      'exercises-10',
+      'exercises-50',
+      'exercises-100',
+      'xp-500',
+      'daily-goal',
+      'weekly-5',
+      'a1-complete',
+      'lessons-10',
+    ].forEach((id) => {
+      if (!(id in earned)) earned[id] = false;
+    });
+
+    languageIds.forEach((lang) => {
+      earned[`course-${lang}`] = levelIds.every(
+        (level) => read(`polylingua-level-passed-${lang}-${level}`) === 'true',
+      );
+    });
+
+    document.querySelectorAll('[data-badge]').forEach((el) => {
+      el.classList.add('locked');
+      const status = el.querySelector('[data-badge-status]');
+      if (status) status.textContent = '🔒 Noch nicht geschafft';
+      const id = el.getAttribute('data-badge');
+      if (id && earned[id]) {
+        el.classList.remove('locked');
+        if (status) status.textContent = '✅ Geschafft';
+      }
+    });
+
+    // Nur die 3 nächsten noch offenen Insignien sind sichtbar; geschaffte
+    // sieht man immer, der Rest klappt mit dem Button auf. Kein Fortschritt
+    // wird gelöscht.
+    const badgeEls = Array.from(document.querySelectorAll('[data-badge]'));
+    let lockedShown = 0;
+    let lockedHidden = 0;
+    badgeEls.forEach((el) => {
+      const id = el.getAttribute('data-badge');
+      const isEarned = !!(id && earned[id]);
+      if (isEarned) {
+        el.hidden = false;
+      } else if (lockedShown < 3) {
+        lockedShown += 1;
+        el.hidden = false;
+        el.dataset.nextBadge = 'true';
+      } else {
+        lockedHidden += 1;
+        el.hidden = true;
+        delete el.dataset.nextBadge;
+      }
+    });
+    const toggle = document.querySelector('[data-badges-toggle]');
+    if (toggle) {
+      toggle.hidden = lockedHidden === 0;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Alle Erfolge ansehen';
+      if (!toggle.dataset.initialized) {
+        toggle.dataset.initialized = 'true';
+        toggle.addEventListener('click', () => {
+          const expand = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(expand));
+          toggle.textContent = expand ? 'Nur die nächsten ansehen' : 'Alle Erfolge ansehen';
+          document.querySelectorAll('[data-badge]').forEach((el) => {
+            const isEarned = !el.classList.contains('locked');
+            el.hidden = !(expand || isEarned || el.dataset.nextBadge === 'true');
+          });
+        });
+      }
+    }
+
+    const summary = document.querySelector('[data-progress-summary]');
+    if (summary) {
+      const badgeIds = Array.from(document.querySelectorAll('[data-badge]')).map((el) =>
+        el.getAttribute('data-badge'),
+      );
+      const earnedCount = badgeIds.filter((id) => id && earned[id]).length;
+      summary.textContent = `Du hast ${earnedCount} von ${badgeIds.length} Erfolgen, eine Serie von ${streak} Tag${streak === 1 ? '' : 'en'} und ${levelsPassed} bestandene${levelsPassed === 1 ? 's' : ''} Niveau${levelsPassed === 1 ? '' : 's'}.`;
+    }
+  }
+
+  initLogrosDe();
+  document.addEventListener('astro:page-load', initLogrosDe);
+</script>
+
 <style>
   .head {
-    padding-block: 3rem;
+    padding-block: 3rem 1.5rem;
     max-width: 860px;
   }
   .head p {
@@ -48,5 +372,89 @@ import Gamification from '../../components/Gamification.astro';
   }
   .note {
     font-size: 0.95rem;
+  }
+
+  .badges-head {
+    max-width: 860px;
+    padding-block: 0.5rem 1rem;
+  }
+
+  .badges-head h2 {
+    margin: 0 0 0.35rem;
+  }
+
+  .badges-head p {
+    color: var(--text-muted);
+    margin: 0 0 0.85rem;
+  }
+
+  .badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 860px;
+    padding-block: 0.5rem 4rem;
+  }
+
+  .badge-item {
+    padding: 1.5rem;
+    text-align: center;
+    transition: opacity 0.15s ease;
+  }
+
+  .badge-emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .badge-item h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+  }
+
+  .badge-item p {
+    color: var(--text-muted);
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+  }
+
+  .badge-xp {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent-text, var(--accent));
+  }
+
+  .badge-status {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .badge-item.locked {
+    opacity: 0.55;
+  }
+
+  .badge-item:not(.locked) {
+    border-color: var(--accent);
+  }
+
+  .badge-item:not(.locked) .badge-status {
+    color: #2f9e6e;
+  }
+
+  @media (max-width: 900px) {
+    .badges-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .badges-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

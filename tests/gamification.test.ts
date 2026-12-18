@@ -72,3 +72,23 @@ describe('retos, premios y retorno amable', () => {
     });
   });
 });
+
+import { awardBadgeXp, BADGE_XP } from '../src/lib/gamification';
+
+describe('XP por insignia', () => {
+  it('cada insignia paga XP una sola vez', () => {
+    const s = emptyGamification();
+    const first = awardBadgeXp(s, ['first-lesson', 'streak-30', 'course-de']);
+    expect(first.total).toBe(10 + 50 + 50);
+    expect(s.xp).toBe(110);
+    const again = awardBadgeXp(s, ['first-lesson', 'streak-30', 'course-de']);
+    expect(again.total).toBe(0);
+    expect(s.xp).toBe(110);
+  });
+  it('todas las insignias de gamificación tienen XP en la escala', () => {
+    for (const a of ACHIEVEMENTS) {
+      expect(BADGE_XP[a.id]).toBe(a.xp);
+      expect([10, 20, 50]).toContain(a.xp);
+    }
+  });
+});

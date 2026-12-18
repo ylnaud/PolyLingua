@@ -9,12 +9,13 @@
  * escrito dos veces es una fuente de fallo silencioso: se cambia uno, se
  * olvida el otro, y el Worker manda el tráfico a un dominio que ya no es.
  *
- * Cuando se compre el dominio propio, esta línea es LA línea que se cambia.
- * `docs/MIGRACION-DOMINIO.md` lista lo poco que queda fuera de acá, y
+ * El dominio propio ya está comprado y conectado; esta sigue siendo LA línea
+ * que se cambiaría en una futura mudanza. `docs/MIGRACION-DOMINIO.md` lista
+ * lo poco que queda fuera de acá, y
  * `tests/dominio.test.ts` falla si aparece una URL nueva escrita a mano en un
  * archivo que no esté en esa lista.
  */
-export const SITE_URL = 'https://polylingua.thyronemiguelvegasantana-c6e.workers.dev';
+export const SITE_URL = 'https://frasuna.com';
 
 /** Solo el host, que es con lo que compara el Worker. Derivado, nunca escrito. */
 export const SITE_HOST = new URL(SITE_URL).hostname;

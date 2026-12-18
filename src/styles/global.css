@@ -890,7 +890,7 @@ blockquote {
   }
 
   a[href^='/']:not([aria-hidden])::after {
-    content: ' (polylingua.thyronemiguelvegasantana-c6e.workers.dev' attr(href) ')';
+    content: ' (frasuna.com' attr(href) ')';
     font-size: 0.8em;
     color: #555;
   }

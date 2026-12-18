@@ -11,7 +11,7 @@ dependencias del build.
 
 Si encontrás un problema de seguridad, reportalo de forma privada a
 través de
-[GitHub Security Advisories](https://github.com/ylnaud/PolyLingua/security/advisories/new)
+[GitHub Security Advisories](https://github.com/ylnaud/Frasuna/security/advisories/new)
 en vez de abrir un issue público. Incluí:
 
 - Una descripción del problema y su impacto potencial.

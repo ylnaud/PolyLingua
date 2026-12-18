@@ -1,158 +1,133 @@
-# Mudanza al dominio propio
+# Migración a frasuna.com
 
-Hoy el sitio se sirve desde el subdominio gratuito de Cloudflare:
+El sitio vive en el dominio propio:
+
+```
+https://frasuna.com
+```
+
+`www.frasuna.com` y el antiguo subdominio de Cloudflare redirigen de forma
+permanente (301) al dominio canónico, conservando ruta y query. La URL antigua
+se conserva en este documento solo como referencia histórica y para comprobar
+la redirección:
 
 ```
 https://polylingua.thyronemiguelvegasantana-c6e.workers.dev
 ```
 
-Este documento es la lista de todo lo que hay que tocar cuando se compre un
-dominio, y el porqué de cada cosa. Está escrito por adelantado a propósito: el
-día de la mudanza no es momento de investigar cómo funcionan las
-redirecciones de Cloudflare.
+---
+
+## Por qué la redirección de host no va en `_redirects`
+
+`public/_redirects` sigue existiendo para redirecciones legacy por **ruta**,
+pero no puede resolver una mudanza de dominio: no mira el **host**. El mismo
+Worker sirve `frasuna.com`, `www.frasuna.com` y el antiguo `*.workers.dev`; una
+regla comodín hacia frasuna.com también se aplicaría al propio dominio
+canónico y crearía un bucle.
+
+Por eso la decisión se toma en código:
+
+- `src/lib/dominio.ts` calcula el destino canónico o devuelve `null` si la
+  petición ya está en `frasuna.com`.
+- `worker/redirect.ts` convierte ese destino en una respuesta 301.
+- `worker/index.ts` ejecuta esa comprobación antes de Premium, ads.txt y los
+  assets. La redirección está integrada en el Worker principal para no perder
+  la API existente al activarla.
 
 ---
 
-## Por qué NO hay un fichero `_redirects`
+## Configuración resultante
 
-Es lo primero que uno intenta, y **no funciona**. La tabla de compatibilidad de
-la documentación de Cloudflare lo dice explícitamente:
+### 1. URL canónica
 
-| Feature                    | Support |
-| -------------------------- | ------- |
-| **Domain-level redirects** | ❌      |
-
-`_redirects` sabe mirar la **ruta**, no el **host**. Y ese es justo el dato que
-hace falta, porque tras la mudanza el mismo Worker sirve los dos nombres: el
-`*.workers.dev` viejo y el dominio nuevo. Una regla como
-
-```txt
-/*  https://dominio-nuevo.com/:splat  301
-```
-
-se aplicaría a los dos hosts por igual, así que el dominio nuevo se
-redirigiría **a sí mismo**. Bucle infinito, sitio entero caído. No es un riesgo
-teórico: es exactamente lo que hace esa regla.
-
-Por eso la redirección se resuelve con código que sí puede mirar el host:
-`src/lib/dominio.ts`, montado en `worker/redirect.ts`.
-
----
-
-## Los tres cambios
-
-### 1. La URL del sitio — una línea
-
-`src/data/site.ts`:
+`src/data/site.ts` es la única fuente de verdad:
 
 ```ts
-export const SITE_URL = 'https://el-dominio-nuevo.com';
+export const SITE_URL = 'https://frasuna.com';
 ```
 
-De ahí salen solos el `site:` de `astro.config.mjs`, y con él **todos** los
-canonical, los Open Graph y el sitemap, porque se derivan de `Astro.site`
-(`BaseLayout.astro:52`). También el host que muestra `/privacidad` y el que
-compara el Worker de redirección.
+De ahí salen el `site:` de Astro, canonical, Open Graph, sitemap, robots.txt,
+llms.txt, el host mostrado en privacidad y el host que compara el Worker.
 
-### 2. Encender el Worker de redirección
+### 2. Worker y assets
 
-`worker/redirect.ts` ya está escrito y probado, pero **inerte**: hoy
-`wrangler.jsonc` no lo referencia. Para encenderlo:
+`wrangler.jsonc` mantiene el nombre técnico `polylingua` para conservar activo
+el antiguo subdominio `workers.dev`, y usa el Worker principal:
 
 ```jsonc
 {
-  "name": "frasuna",
+  "name": "polylingua",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-08-26",
-  "main": "./worker/redirect.ts",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": true,
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
+    "run_worker_first": true,
   },
 }
 ```
 
-Los dos campos nuevos dentro de `assets` son obligatorios **los dos**:
+`binding: "ASSETS"` permite delegar en los archivos estáticos.
+`run_worker_first: true` es imprescindible durante la mudanza: sin él,
+Cloudflare serviría directamente las páginas existentes del host antiguo sin
+invocar el Worker, así que nunca se produciría la redirección.
 
-- **`"binding": "ASSETS"`** — sin él, `env.ASSETS` llega `undefined` y el Worker
-  revienta en cada petición que no sea una redirección. O sea, en todas las del
-  dominio bueno.
-- **`"run_worker_first": true`** — esta es la trampa fina. Por defecto
-  Cloudflare sirve el asset que coincida **sin invocar el Worker**, y solo lo
-  llama cuando no encuentra ninguno. Como todas las páginas viejas sí existen
-  en `dist/`, sin este flag el Worker no vería nunca las peticiones que hay que
-  redirigir —que son justo todas—, y quedaría un Worker desplegado sin efecto
-  ninguno.
+El coste es una invocación del Worker por petición. Cuando el tráfico y los
+buscadores hayan terminado de migrar —Google recomienda mantener las 301 al
+menos un año— se podrá revisar si conviene limitar de nuevo
+`run_worker_first` a las rutas de API/ads.txt. Hasta entonces no debe
+desactivarse el subdominio `workers.dev`: es quien sostiene las redirecciones
+de las URL antiguas.
 
-**El precio, dicho claro:** con `run_worker_first` el Worker se invoca en cada
-petición. Servir assets estáticos sin Worker no consume cuota; una invocación
-sí. Por eso hoy no está puesto, y por eso conviene **quitarlo cuando Google
-haya terminado de mover el dominio** (Google recomienda mantener las 301 al
-menos un año). Quitarlo es volver a este mismo fichero y borrar `main` y los
-dos campos.
+### 3. Archivos con el dominio escrito a mano
 
-### 3. Los archivos con la URL escrita a mano
+Estos archivos no pueden importar `SITE_URL`. La lista está protegida por
+`tests/dominio.test.ts`, que falla si `frasuna.com` aparece escrito en otro
+archivo no documentado:
 
-Estos no pueden importar la constante, así que se editan a mano. **La lista
-está bajo test**: `tests/dominio.test.ts` recorre el repo y falla si aparece la
-URL en cualquier archivo que no esté acá.
+| Archivo                                 | Qué es                               |
+| --------------------------------------- | ------------------------------------ |
+| `src/data/site.ts`                      | Fuente única de verdad               |
+| `public/og-image.svg`                   | Dominio dibujado en la imagen social |
+| `src/styles/global.css`                 | Dominio en la hoja de impresión      |
+| `README.md`                             | Enlaces públicos del repositorio     |
+| `.github/ISSUE_TEMPLATE/bug_report.yml` | Ejemplo de URL para reportes         |
+| `.github/ISSUE_TEMPLATE/config.yml`     | Enlace al sitio en vivo              |
+| este documento                          | Documentación de la migración        |
 
-| Archivo                 | Cuántas veces | Qué es                                                     |
-| ----------------------- | ------------- | ---------------------------------------------------------- |
-| `public/og-image.svg`   | 1             | el dominio dibujado dentro de la imagen social             |
-| `src/styles/global.css` | 1             | hoja de impresión: escribe el dominio al lado de cada link |
-| este documento          | varias        | documentación                                              |
-
-Todo lo demás ya sale solo de `src/data/site.ts`.
-
-> `robots.txt` y `llms.txt` ya son endpoints de Astro (`src/pages/robots.txt.ts`
-> y `src/pages/llms.txt.ts`) y derivan la URL de `SITE_URL`: no se editan a mano.
+`robots.txt` y `llms.txt` son endpoints de Astro y derivan sus URL de
+`SITE_URL`; no se editan a mano.
 
 ---
 
-## El orden importa
+## Comprobación en producción
 
-Esta es la parte donde se pierde el SEO si se hace al revés.
+El dominio canónico debe responder `200`, sin redirigir a sí mismo:
 
-1. **Comprar el dominio y añadirlo al Worker** como Custom Domain, desde el
-   panel de Cloudflare. En este punto el sitio responde por los dos nombres.
-2. **Hacer los tres cambios de arriba y desplegar.** El push a `main` construye
-   y publica solo. A partir de aquí el `*.workers.dev` devuelve 301 hacia el
-   dominio nuevo, y el dominio nuevo sirve el sitio.
-3. **Comprobar la redirección antes de tocar nada más**, con la URL vieja:
+```bash
+curl -sSI https://frasuna.com/es/de/ | grep -iE '^(HTTP|location)'
+```
 
-   ```bash
-   curl -sSI https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/de/a1/articulos-der-die-das/ \
-     | grep -iE '^(HTTP|location)'
-   ```
+`www` y el host antiguo deben responder `301` conservando la ruta:
 
-   Tiene que salir `301` y un `location:` al dominio nuevo **conservando la
-   ruta**. Y la del dominio nuevo tiene que dar `200`, no otro 301: si también
-   redirige, es el bucle y hay que parar ahí.
+```bash
+curl -sSI https://www.frasuna.com/es/de/ | grep -iE '^(HTTP|location)'
+curl -sSI https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/de/ \
+  | grep -iE '^(HTTP|location)'
+```
 
-4. **Search Console**: dar de alta la propiedad nueva y usar la herramienta de
-   **Cambio de dirección** desde la vieja. Solo funciona si las 301 ya están
-   puestas — de ahí que sea el paso 4 y no el 1.
-5. **Reenviar el sitemap** nuevo.
+También deben apuntar a `https://frasuna.com` el canonical de la portada, el
+sitemap y la línea `Sitemap:` de `robots.txt`.
 
-### Lo que NUNCA hay que hacer
-
-**No desactivar el subdominio `workers.dev`** (`"workers_dev": false`) mientras
-las URLs viejas sigan indexadas. Sin subdominio no hay quien sirva la
-redirección: cada una de las páginas indexadas pasa a dar 404 de golpe y se
-tira a la basura toda la autoridad acumulada. El subdominio es lo que sostiene
-la mudanza; se apaga al final, cuando Search Console ya no reporte tráfico
-hacia él.
+Search Console/Bing y el reenvío de sitemap son pasos externos posteriores; no
+forman parte de este cambio de código.
 
 ---
 
 ## Detalle que conviene saber
 
-El Worker redirige **cualquier** host que no sea el canónico. Eso es
-deliberado: arregla de paso el `www.` (si se dan de alta `dominio.com` y
-`www.dominio.com`, el segundo redirige al primero y no hay contenido
-duplicado). Pero implica que, si algún día se activan las _preview URLs_ de
-Cloudflare, también redirigirían al dominio de producción y dejarían de servir
-para previsualizar. Hoy `wrangler.jsonc` no las tiene activadas.
+El Worker redirige **cualquier** host que no sea el canónico. Eso arregla
+`www.frasuna.com` y el antiguo `*.workers.dev`, pero también redirigiría las
+preview URLs de Cloudflare si algún día se activan. Hoy no están activadas.

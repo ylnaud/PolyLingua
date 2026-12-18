@@ -30,10 +30,10 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
       'Pedir en un restaurante y hacer compras',
       'Preguntar precios y direcciones',
       'Hablar de tu familia y tu rutina diaria',
-      'Contar en presente lo que hacés y te gusta',
+      'Contar en presente lo que haces y te gusta',
     ],
     insight:
-      'El género gramatical (der, die, das), el orden de palabras (el verbo va en segunda posición) y algunos sonidos nuevos (ch, ü, ö) son la única dificultad real de este nivel — el resto es bastante regular y predecible una vez entendés el patrón.',
+      'El género gramatical (der, die, das), el orden de palabras (el verbo va en segunda posición) y algunos sonidos nuevos (ch, ü, ö) son la única dificultad real de este nivel — el resto es bastante regular y predecible una vez entiendes el patrón.',
     stat: { value: '6-8 semanas', label: 'a 15-20 min diarios' },
     links: [
       { href: '/es/de/a1/saludos-presentarse/', label: 'Saludos y presentarse' },
@@ -44,7 +44,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'de-a2': {
     heading: 'Alemán A2 gratis: el pasado, los casos y las frases que ya te hacen sonar local',
     intro:
-      'A2 es donde el alemán deja de ser "frases sueltas" y empieza a ser conversación real: contás lo que hiciste ayer, pedís un turno médico, hacés planes. También es donde aparece el verdadero examen del idioma — los casos.',
+      'A2 es donde el alemán deja de ser "frases sueltas" y empieza a ser conversación real: cuentas lo que hiciste ayer, pides un turno médico, haces planes. También es donde aparece el verdadero examen del idioma — los casos.',
     achievements: [
       'Contar en pasado (Perfekt) lo que hiciste',
       'Pedir un turno médico y describir síntomas',
@@ -53,7 +53,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
       'Comparar cosas con Komparativ y Superlativ',
     ],
     insight:
-      'El verdadero salto de dificultad en A2 no es el vocabulario nuevo, es el Dativ vs. Akkusativ: decidir qué artículo usar según si algo "recibe" o "es" la acción. Es la base gramatical de todo lo que viene después, así que vale la pena dominarlo acá y no arrastrarlo.',
+      'El verdadero salto de dificultad en A2 no es el vocabulario nuevo, es el Dativ vs. Akkusativ: decidir qué artículo usar según si algo "recibe" o "es" la acción. Es la base gramatical de todo lo que viene después, así que vale la pena dominarlo aquí y no arrastrarlo.',
     stat: { value: '8-10 semanas', label: 'si ya completaste A1' },
     links: [
       { href: '/es/de/a2/perfekt-pasado/', label: 'Perfekt: el pasado' },
@@ -64,7 +64,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'de-b1': {
     heading: 'Alemán B1: conecta ideas como un adulto (y sobrevive al Adjektivdeklination)',
     intro:
-      'En B1 dejás de hablar en frases cortas y empezás a argumentar: por qué, aunque, aunque no. Es el nivel donde el alemán empieza a sonar a idioma de verdad — con oraciones subordinadas y opiniones con matices.',
+      'En B1 dejas de hablar en frases cortas y empiezas a argumentar: por qué, aunque, aunque no. Es el nivel donde el alemán empieza a sonar a idioma de verdad — con oraciones subordinadas y opiniones con matices.',
     achievements: [
       'Conectar ideas con weil, dass, obwohl',
       'Usar Genitiv, el caso de la posesión formal',
@@ -84,7 +84,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'de-b2': {
     heading: 'Alemán B2: domina la voz pasiva, el subjuntivo y el alemán de las noticias',
     intro:
-      'B2 es el nivel de "puedo leer el diario y entender casi todo". Acá aparece la voz pasiva de verdad, el Konjunktiv II para hablar de hipótesis, y los conectores que usan los adultos para debatir en serio.',
+      'B2 es el nivel de "puedo leer el diario y entender casi todo". Aquí aparece la voz pasiva de verdad, el Konjunktiv II para hablar de hipótesis, y los conectores que usan los adultos para debatir en serio.',
     achievements: [
       'Entender y usar la voz pasiva (Passiv)',
       'Hablar de hipótesis y cortesía con Konjunktiv II',
@@ -104,7 +104,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'de-c1': {
     heading: 'Alemán C1: el registro formal, académico y periodístico',
     intro:
-      'C1 es el idioma de la universidad y la oficina: discurso indirecto sin comillas, frases nominales en vez de verbales, y el vocabulario que necesitás para leer un paper o escribir un informe.',
+      'C1 es el idioma de la universidad y la oficina: discurso indirecto sin comillas, frases nominales en vez de verbales, y el vocabulario que necesitas para leer un paper o escribir un informe.',
     achievements: [
       'Repetir lo que otros dijeron con Konjunktiv I',
       'Escribir en Nominalstil, el estilo formal alemán',
@@ -124,7 +124,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'de-c2': {
     heading: 'Alemán C2: ironía, humor y los matices que solo domina un nativo culto',
     intro:
-      'C2 no es "más gramática" — a este nivel ya la sabés casi toda. Es entender el chiste sin traducirlo, notar cuándo alguien es irónico, y reconocer que un berlinés y un bávaro no hablan exactamente el mismo alemán.',
+      'C2 no es "más gramática" — a este nivel ya la sabes casi toda. Es entender el chiste sin traducirlo, notar cuándo alguien es irónico, y reconocer que un berlinés y un bávaro no hablan exactamente el mismo alemán.',
     achievements: [
       'Detectar ironía y cambios de registro',
       'Entender Redewendungen (modismos) de uso diario',
@@ -143,7 +143,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   },
 
   'en-a1': {
-    heading: 'Aprender inglés A1 gratis: lo básico que ya casi sabés (sin darte cuenta)',
+    heading: 'Aprender inglés A1 gratis: lo básico que ya casi sabes (sin darte cuenta)',
     intro:
       'El inglés comparte tanto vocabulario con el español (información, nación, posible) que A1 avanza más rápido que en otros idiomas — el reto real está en la pronunciación y en un verbo que hace todo el trabajo.',
     achievements: [
@@ -165,7 +165,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'en-a2': {
     heading: "Inglés A2 gratis: el pasado, las comparaciones y el 'do' que tanto cuesta",
     intro:
-      'En A2 empezás a contar historias (Past Simple) y a comparar todo, pero también aparece la estructura que más le cuesta a los hispanohablantes: hacer preguntas con do/does.',
+      'En A2 empiezas a contar historias (Past Simple) y a comparar todo, pero también aparece la estructura que más le cuesta a los hispanohablantes: hacer preguntas con do/does.',
     achievements: [
       'Contar en pasado lo que hiciste',
       'Comparar cosas con -er/-est y more',
@@ -174,7 +174,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
       'Formar preguntas con do/does',
     ],
     insight:
-      "En español preguntás invirtiendo el orden ('¿Comes pizza?'); en inglés necesitás un verbo auxiliar que no significa nada ('Do you eat pizza?'). Es el error #1 de los hispanohablantes en A2 — y una vez que hace clic, no se olvida.",
+      "En español preguntas invirtiendo el orden ('¿Comes pizza?'); en inglés necesitas un verbo auxiliar que no significa nada ('Do you eat pizza?'). Es el error #1 de los hispanohablantes en A2 — y una vez que hace clic, no se olvida.",
     stat: { value: '7-9 semanas', label: 'si ya completaste A1' },
     links: [
       { href: '/es/en/a2/past-simple/', label: 'Past Simple' },
@@ -185,7 +185,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'en-b1': {
     heading: 'Inglés B1: la confusión #1 de los hispanohablantes (Present Perfect) y más',
     intro:
-      'B1 te da fluidez real: hablás del futuro con distintos matices, conectás ideas con relative clauses, y por fin enfrentás el tiempo verbal que en español simplemente no existe igual.',
+      'B1 te da fluidez real: hablas del futuro con distintos matices, conectas ideas con relative clauses, y por fin enfrentas el tiempo verbal que en español simplemente no existe igual.',
     achievements: [
       'Distinguir Present Perfect de Past Simple',
       'Hablar del futuro con will/going to',
@@ -266,7 +266,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'fr-a1': {
     heading: 'Aprender francés A1 gratis: sobrevive al género (y a la pronunciación)',
     intro:
-      'El francés A1 tiene fama de romántico pero difícil de pronunciar — la buena noticia es que la gramática básica es predecible una vez agarrás el patrón de le/la y los tres grupos de verbos.',
+      'El francés A1 tiene fama de romántico pero difícil de pronunciar — la buena noticia es que la gramática básica es predecible una vez agarras el patrón de le/la y los tres grupos de verbos.',
     achievements: [
       'Saludar y presentarte en francés',
       'Pedir en un restaurante y hacer compras',
@@ -286,7 +286,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'fr-a2': {
     heading: 'Francés A2: el pasado, los pronombres COD/COI y las primeras frases con fluidez',
     intro:
-      'En A2 empezás a contar el pasado con le passé composé, a reemplazar sustantivos con pronombres para no repetir, y a decidir dónde va cada adjetivo — el francés tiene reglas propias para eso.',
+      'En A2 empiezas a contar el pasado con le passé composé, a reemplazar sustantivos con pronombres para no repetir, y a decidir dónde va cada adjetivo — el francés tiene reglas propias para eso.',
     achievements: [
       'Contar en pasado con le passé composé',
       'Reemplazar objetos con pronombres COD/COI',
@@ -306,7 +306,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'fr-b1': {
     heading: 'Francés B1: el condicional, los conectores de tiempo y sonar más fluido',
     intro:
-      'B1 te da matices reales: pedís cosas con cortesía usando le conditionnel, marcás con precisión cuándo pasa algo, y por fin distinguís el fondo de una historia de la acción principal.',
+      'B1 te da matices reales: pides cosas con cortesía usando le conditionnel, marcas con precisión cuándo pasa algo, y por fin distingues el fondo de una historia de la acción principal.',
     achievements: [
       'Pedir con cortesía usando le conditionnel',
       'Marcar el tiempo con depuis/pendant/il y a',
@@ -315,7 +315,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
       'Hablar de tu trabajo y vida profesional',
     ],
     insight:
-      "L'imparfait (el fondo de una historia: 'il pleuvait') y le passé composé (la acción puntual: 'je suis sorti') son la trampa #1 de este nivel — el español los distingue igual (imperfecto vs. pretérito), la lógica ya la tenés.",
+      "L'imparfait (el fondo de una historia: 'il pleuvait') y le passé composé (la acción puntual: 'je suis sorti') son la trampa #1 de este nivel — el español los distingue igual (imperfecto vs. pretérito), la lógica ya la tienes.",
     stat: { value: '10-12 semanas', label: 'nivel intermedio real' },
     links: [
       { href: '/es/fr/b1/conditionnel-present/', label: 'Le conditionnel présent' },
@@ -396,7 +396,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
       'Formar preguntas sin invertir nada',
     ],
     insight:
-      "En italiano no invertís el orden para preguntar como en inglés — 'Parli italiano?' se forma igual que la afirmación, solo cambia la entonación. Es una de las pocas reglas donde el italiano es más simple que el español.",
+      "En italiano no inviertes el orden para preguntar como en inglés — 'Parli italiano?' se forma igual que la afirmación, solo cambia la entonación. Es una de las pocas reglas donde el italiano es más simple que el español.",
     stat: { value: '5-7 semanas', label: 'el idioma más rápido para hispanohablantes' },
     links: [
       { href: '/es/it/a1/saluti/', label: 'Saluti' },
@@ -407,7 +407,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'it-a2': {
     heading: 'Italiano A2: el pasado, los pronombres y las primeras frases con fluidez',
     intro:
-      'En A2 contás el pasado con il passato prossimo, reemplazás objetos con pronombres para no repetir, y aprendés cuándo usar dovere, potere y volere — los tres verbos que abren cualquier puerta.',
+      'En A2 cuentas el pasado con il passato prossimo, reemplazas objetos con pronombres para no repetir, y aprendes cuándo usar dovere, potere y volere — los tres verbos que abren cualquier puerta.',
     achievements: [
       'Contar en pasado con il passato prossimo',
       'Reemplazar objetos con pronomi diretti e indiretti',
@@ -416,7 +416,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
       'Comparar cosas con più/meno/come',
     ],
     insight:
-      "Il passato prossimo se forma con essere o avere según el verbo, y con essere el participio concuerda en género y número ('sono andata' si sos mujer) — un detalle que el español no tiene y sorprende a muchos en este nivel.",
+      "Il passato prossimo se forma con essere o avere según el verbo, y con essere el participio concuerda en género y número ('sono andata' si eres mujer) — un detalle que el español no tiene y sorprende a muchos en este nivel.",
     stat: { value: '7-9 semanas', label: 'si ya completaste A1' },
     links: [
       { href: '/es/it/a2/passato-prossimo/', label: 'Il passato prossimo' },
@@ -427,7 +427,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'it-b1': {
     heading: 'Italiano B1: el condicional, la trampa da/per y sonar más fluido',
     intro:
-      'B1 te da matices reales: pedís con cortesía usando il condizionale, distinguís el fondo de una historia de la acción principal, y enfrentás una preposición que confunde a todo hispanohablante.',
+      'B1 te da matices reales: pides con cortesía usando il condizionale, distingues el fondo de una historia de la acción principal, y enfrentas una preposición que confunde a todo hispanohablante.',
     achievements: [
       'Pedir con cortesía usando il condizionale',
       'Distinguir da y per en el tiempo',
@@ -528,7 +528,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'pt-a2': {
     heading: 'Portugués A2: el pasado, los pronombres de objeto y las primeras frases con fluidez',
     intro:
-      'En A2 contás el pasado con o pretérito perfeito (sin auxiliar, a diferencia del inglés o francés), reemplazás objetos con o/a/lhe, y aprendés a expresar necesidad con é preciso.',
+      'En A2 cuentas el pasado con o pretérito perfeito (sin auxiliar, a diferencia del inglés o francés), reemplazas objetos con o/a/lhe, y aprendes a expresar necesidad con é preciso.',
     achievements: [
       'Contar en pasado con o pretérito perfeito',
       'Reemplazar objetos con o/a/lhe',
@@ -548,7 +548,7 @@ export const TSA: Partial<Record<string, TsaEntry>> = {
   'pt-b1': {
     heading: 'Portugués B1: la colocación pronominal y sonar más fluido',
     intro:
-      'B1 te da matices reales: pedís con cortesía usando o condicional, distinguís el fondo de una historia de la acción principal, y enfrentás algo que no existe en español — dónde va el pronombre.',
+      'B1 te da matices reales: pides con cortesía usando o condicional, distingues el fondo de una historia de la acción principal, y enfrentas algo que no existe en español — dónde va el pronombre.',
     achievements: [
       'Pedir con cortesía usando o condicional',
       'Distinguir imperfeito de pretérito perfeito',
@@ -638,7 +638,7 @@ export const TSA_LANG: Partial<Record<string, TsaEntry>> = {
   de: {
     heading: 'Aprender alemán gratis online: la ruta completa de A1 a C2',
     intro:
-      'El alemán tiene fama de ser el idioma más difícil de Europa, pero esa fama viene de generalizar: la gramática básica es predecible una vez entendés el patrón, y el vocabulario técnico ya lo reconocés (Auto, Hotel, Musik). Acá seguís la ruta MCER completa, desde tu primera frase hasta el registro académico.',
+      'El alemán tiene fama de ser el idioma más difícil de Europa, pero esa fama viene de generalizar: la gramática básica es predecible una vez entiendes el patrón, y el vocabulario técnico ya lo reconoces (Auto, Hotel, Musik). Aquí sigues la ruta MCER completa, desde tu primera frase hasta el registro académico.',
     achievements: [
       'Presentarte y sobrevivir el día a día (A1-A2)',
       'Opinar y debatir con matices (B1-B2)',
@@ -647,7 +647,7 @@ export const TSA_LANG: Partial<Record<string, TsaEntry>> = {
       'Practicar con quizzes interactivos en cada lección',
     ],
     insight:
-      'Los tres obstáculos reales del alemán —género gramatical, orden de palabras y los casos (Dativ/Akkusativ)— aparecen temprano, en A1-A2. Una vez los superás, el resto del camino es mayormente memorizar vocabulario y patrones, no pelear con reglas nuevas.',
+      'Los tres obstáculos reales del alemán —género gramatical, orden de palabras y los casos (Dativ/Akkusativ)— aparecen temprano, en A1-A2. Una vez los superas, el resto del camino es mayormente memorizar vocabulario y patrones, no pelear con reglas nuevas.',
     stat: { value: '81 lecciones', label: 'en 6 niveles MCER, gratis' },
     links: [
       { href: '/es/de/a1/', label: 'Empezar en A1' },
@@ -658,7 +658,7 @@ export const TSA_LANG: Partial<Record<string, TsaEntry>> = {
   en: {
     heading: 'Aprender inglés gratis online: la ruta completa de A1 a C2',
     intro:
-      "El inglés es el idioma más fácil de empezar para un hispanohablante — compartís miles de palabras — pero también el que más rápido se estanca en un 'nivel intermedio para siempre'. Acá seguís la ruta MCER completa, diseñada para que sigas avanzando después del 'ya entiendo casi todo'.",
+      "El inglés es el idioma más fácil de empezar para un hispanohablante — compartes miles de palabras — pero también el que más rápido se estanca en un 'nivel intermedio para siempre'. Aquí sigues la ruta MCER completa, diseñada para que sigas avanzando después del 'ya entiendo casi todo'.",
     achievements: [
       'Sobrevivir conversaciones básicas (A1-A2)',
       'Distinguir Present Perfect y condicionales (B1-B2)',
@@ -678,7 +678,7 @@ export const TSA_LANG: Partial<Record<string, TsaEntry>> = {
   fr: {
     heading: 'Aprender francés gratis online: la ruta completa de A1 a C2',
     intro:
-      'El francés tiene fama de romántico pero intimidante: la pronunciación silenciosa, el género, el subjonctif. Acá seguís la ruta MCER completa, que desarma cada uno de esos miedos paso a paso, sin necesidad de vivir en Francia.',
+      'El francés tiene fama de romántico pero intimidante: la pronunciación silenciosa, el género, el subjonctif. Aquí sigues la ruta MCER completa, que desarma cada uno de esos miedos paso a paso, sin necesidad de vivir en Francia.',
     achievements: [
       'Sobrevivir el día a día con las bases (A1-A2)',
       'Conectar ideas con fluidez (B1-B2)',
@@ -687,7 +687,7 @@ export const TSA_LANG: Partial<Record<string, TsaEntry>> = {
       'Practicar con quizzes interactivos en cada lección',
     ],
     insight:
-      'Le subjonctif, el gran temido del francés, no aparece hasta C1 en esta ruta — porque primero necesitás una base sólida de presente, pasado y condicional. Intentar aprenderlo antes de tiempo es la razón #1 por la que tanta gente abandona el francés a mitad de camino.',
+      'Le subjonctif, el gran temido del francés, no aparece hasta C1 en esta ruta — porque primero necesitas una base sólida de presente, pasado y condicional. Intentar aprenderlo antes de tiempo es la razón #1 por la que tanta gente abandona el francés a mitad de camino.',
     stat: { value: '67 lecciones', label: 'en 6 niveles MCER, gratis' },
     links: [
       { href: '/es/fr/a1/', label: 'Empezar en A1' },
@@ -698,7 +698,7 @@ export const TSA_LANG: Partial<Record<string, TsaEntry>> = {
   it: {
     heading: 'Aprender italiano gratis online: la ruta completa de A1 a C2',
     intro:
-      'El italiano es, lejos, el idioma más rápido de aprender para un hispanohablante — compartís vocabulario, sonidos y hasta estructura de frase. Acá seguís la ruta MCER completa, que aprovecha esa cercanía en vez de tratarte como si empezaras de cero.',
+      'El italiano es, lejos, el idioma más rápido de aprender para un hispanohablante — compartes vocabulario, sonidos y hasta estructura de frase. Aquí sigues la ruta MCER completa, que aprovecha esa cercanía en vez de tratarte como si empezaras de cero.',
     achievements: [
       'Sobrevivir el día a día con las bases (A1-A2)',
       'Conectar ideas y opinar con matices (B1-B2)',
@@ -718,7 +718,7 @@ export const TSA_LANG: Partial<Record<string, TsaEntry>> = {
   pt: {
     heading: 'Aprender portugués gratis online: la ruta completa de A1 a C2',
     intro:
-      'El portugués parece un espejo del español, y en la gramática casi lo es — la verdadera curva de aprendizaje está en el oído, no en la lógica. Acá seguís la ruta MCER completa, que le da a la pronunciación el lugar que otros cursos le niegan.',
+      'El portugués parece un espejo del español, y en la gramática casi lo es — la verdadera curva de aprendizaje está en el oído, no en la lógica. Aquí sigues la ruta MCER completa, que le da a la pronunciación el lugar que otros cursos le niegan.',
     achievements: [
       'Sobrevivir el día a día con las bases (A1-A2)',
       'Conectar ideas con fluidez (B1-B2)',

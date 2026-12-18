@@ -121,7 +121,7 @@ export const RESOURCES: Partial<Record<LanguageId, ResourceItem[]>> = {
     {
       category: 'lectura',
       title: 'Graded readers (Oxford / Penguin Readers)',
-      note: 'Libros adaptados por nivel — buscá el tuyo en la colección de tu nivel.',
+      note: 'Libros adaptados por nivel — busca el tuyo en la colección de tu nivel.',
       level: 'A1–B2',
     },
   ],

@@ -27,6 +27,8 @@ export interface GamificationState {
   weeklyChallengeRewarded: string;
   rewards: string[];
   streakFreezes: number;
+  /** Insignias cuyo XP ya se pagó: cada insignia paga una sola vez. */
+  badgeXpAwarded: string[];
 }
 
 export const emptyGamification = (): GamificationState => ({
@@ -44,6 +46,7 @@ export const emptyGamification = (): GamificationState => ({
   weeklyChallengeRewarded: '',
   rewards: [],
   streakFreezes: 0,
+  badgeXpAwarded: [],
 });
 
 /** Nivel del usuario: cada nivel pide 100 XP más que el anterior. */
@@ -64,11 +67,72 @@ export function xpForSession(score: number, total: number): number {
   return 10 + score * 5 + (score === total ? 10 : 0);
 }
 
+/**
+ * XP extra al desbloquear cada insignia, según dificultad:
+ * +10 las primeras, +20 las de constancia, +50 las grandes
+ * (niveles/cursos completos y racha de 30 días).
+ * Cada insignia paga una sola vez: `badgeXpAwarded` guarda las ya pagadas,
+ * así recargar o restaurar una copia antigua nunca duplica el premio.
+ */
+export const BADGE_XP: Record<string, number> = {
+  'first-lesson': 10,
+  'exercises-10': 10,
+  'daily-goal': 10,
+  combo: 20,
+  perfect: 20,
+  marathon: 20,
+  'practice-libre': 20,
+  'streak-3': 20,
+  'exercises-50': 20,
+  'weekly-5': 20,
+  'lessons-10': 20,
+  'srs-master': 20,
+  'hangman-10': 20,
+  'streak-7': 20,
+  'exercises-100': 50,
+  'xp-500': 50,
+  'a1-complete': 50,
+  'levels-1': 50,
+  'levels-5': 50,
+  'levels-15': 50,
+  'streak-30': 50,
+  'course-de': 50,
+  'course-en': 50,
+  'course-fr': 50,
+  'course-it': 50,
+  'course-pt': 50,
+  'level-passed': 50,
+};
+
+/** Paga el XP de las insignias recién desbloqueadas, una vez por insignia. */
+export function awardBadgeXp(
+  state: GamificationState,
+  badgeIds: string[],
+): { total: number; awardedIds: string[] } {
+  if (!Array.isArray(state.badgeXpAwarded)) state.badgeXpAwarded = [];
+  const awardedIds: string[] = [];
+  let total = 0;
+  for (const id of badgeIds) {
+    const xp = BADGE_XP[id] ?? 0;
+    if (xp <= 0 || state.badgeXpAwarded.includes(id)) continue;
+    state.badgeXpAwarded.push(id);
+    awardedIds.push(id);
+    total += xp;
+  }
+  if (total > 0) {
+    state.xp += total;
+    state.dailyXp += total;
+  }
+  return { total, awardedIds };
+}
+
 export interface AchievementDef {
   id: string;
   emoji: string;
   name: string;
   hint: string;
+  /** XP extra al desbloquearla (ver BADGE_XP). */
+  xp: number;
   test: (
     s: GamificationState,
     ctx: { lessons: number; streak: number; a1Passed: boolean },
@@ -81,6 +145,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     emoji: '✏️',
     name: '10 ejercicios',
     hint: 'Completa 10 ejercicios.',
+    xp: 10,
     test: (s) => s.exercises >= 10,
   },
   {
@@ -88,6 +153,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     emoji: '📚',
     name: '50 ejercicios',
     hint: 'Completa 50 ejercicios.',
+    xp: 20,
     test: (s) => s.exercises >= 50,
   },
   {
@@ -95,14 +161,23 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     emoji: '🚀',
     name: '100 ejercicios',
     hint: 'Completa 100 ejercicios.',
+    xp: 50,
     test: (s) => s.exercises >= 100,
   },
-  { id: 'xp-500', emoji: '⭐', name: '500 XP', hint: 'Acumula 500 XP.', test: (s) => s.xp >= 500 },
+  {
+    id: 'xp-500',
+    emoji: '⭐',
+    name: '500 XP',
+    hint: 'Acumula 500 XP.',
+    xp: 50,
+    test: (s) => s.xp >= 500,
+  },
   {
     id: 'daily-goal',
     emoji: '🎯',
     name: 'Meta diaria',
     hint: `Gana ${DAILY_XP_GOAL} XP en un día.`,
+    xp: 10,
     test: (s) => s.dailyXp >= DAILY_XP_GOAL,
   },
   {
@@ -110,6 +185,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     emoji: '🗓️',
     name: 'Semana activa',
     hint: `Completa ${WEEKLY_SESSION_GOAL} sesiones en una semana.`,
+    xp: 20,
     test: (s) => s.weeklySessions >= WEEKLY_SESSION_GOAL,
   },
   {
@@ -117,6 +193,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     emoji: '🌱',
     name: 'A1 superado',
     hint: 'Aprueba un examen de nivel A1.',
+    xp: 50,
     test: (_s, c) => c.a1Passed,
   },
   {
@@ -124,6 +201,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     emoji: '🏅',
     name: '10 lecciones',
     hint: 'Completa 10 lecciones.',
+    xp: 20,
     test: (_s, c) => c.lessons >= 10,
   },
 ];

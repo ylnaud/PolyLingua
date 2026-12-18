@@ -77,7 +77,7 @@ function guardar(request, response) {
 const sinConexion = () =>
   new Response(
     '<!doctype html><meta charset="utf-8"><title>Sin conexión</title>' +
-      '<p style="font-family:system-ui;padding:2rem">Sin conexión. Volvé a intentar cuando tengas internet.</p>',
+      '<p style="font-family:system-ui;padding:2rem">Sin conexión. Vuelve a intentar cuando tengas internet.</p>',
     { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
   );
 

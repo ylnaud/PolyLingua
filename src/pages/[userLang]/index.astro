@@ -72,6 +72,19 @@ const structuredData = {
     <span class="eyebrow">{t.catalogoEyebrow}</span>
     <h1>{t.catalogoTitulo}</h1>
     <p>{t.catalogoIntro}</p>
+    {
+      /* Honestidad de catálogo: desde la interfaz en inglés hoy solo existe
+         el curso de alemán (en-de); el resto de cursos vive en la interfaz
+         en español (y en alemán). Sin este aviso, el título promete una
+         elección que la página no ofrece. */
+      userLang === 'en' && (
+        <p class="en-notice" role="note">
+          🇩🇪 <strong>For now, in English you can only learn German.</strong> More languages are on
+          the way — in the meantime, the other courses are available with the{' '}
+          <a href="/es/">Spanish interface</a>.
+        </p>
+      )
+    }
   </section>
 
   <section class="container languages-grid">
@@ -101,6 +114,20 @@ const structuredData = {
 
   .page-head p {
     color: var(--text-muted);
+  }
+
+  .page-head .en-notice {
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .en-notice a {
+    font-weight: 700;
   }
 
   .languages-grid {

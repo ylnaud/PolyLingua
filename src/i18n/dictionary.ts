@@ -698,7 +698,7 @@ export const es: Dictionary = {
     repaso: 'Repaso',
     errores: 'Errores',
     racha: 'Racha',
-    explorarMas: '🧭 Explorá más',
+    explorarMas: '🧭 Explora más',
     masPractica: 'Más práctica',
     masPracticaDesc: 'Herramientas extra, solo cuando las necesites.',
     repasar: 'Repasar',
@@ -724,14 +724,14 @@ export const es: Dictionary = {
     leccion: 'lección',
     lecciones: 'lecciones',
     unidad: 'Unidad',
-    seguiCon: 'Seguí con:',
-    seguiPorAca: 'Seguí por acá',
+    seguiCon: 'Sigue con:',
+    seguiPorAca: 'Sigue por aquí',
     delBlog: 'Del blog',
     verNiveles: 'Ver niveles →',
     inicio: {
-      titulo: '¿Ya sabés algo?',
-      desc: 'Elegí desde qué nivel querés empezar. Los anteriores quedan abiertos por si querés repasarlos.',
-      elegido: 'Empezás en {nivel}',
+      titulo: '¿Ya sabes algo?',
+      desc: 'Elige desde qué nivel quieres empezar. Los anteriores quedan abiertos por si quieres repasarlos.',
+      elegido: 'Empiezas en {nivel}',
       cambiar: 'Cambiar nivel',
       cerrar: 'Listo',
       aria: 'Elegir nivel de inicio',
@@ -748,7 +748,7 @@ export const es: Dictionary = {
     empezarPractica: 'Empezar práctica →',
     siguiente: 'Siguiente →',
     frasesTitulo: '🗣️ Frases para usar hoy',
-    frasesIntro: 'Escuchá cada frase y repetila en voz alta antes de practicar.',
+    frasesIntro: 'Escucha cada frase y repítela en voz alta antes de practicar.',
   },
   practice: {
     kinds: {
@@ -775,7 +775,7 @@ export const es: Dictionary = {
     tuRespuesta: 'Tu respuesta',
     comprobar: 'Comprobar',
     repetir: 'Repetir',
-    escuchaYEscribe: '🔊 Escucha y escribe lo que oís',
+    escuchaYEscribe: '🔊 Escucha y escribe lo que oyes',
     yaLoDije: '🎤 Ya lo dije en voz alta',
   },
   exam: {
@@ -858,14 +858,14 @@ export const es: Dictionary = {
       pronunciacion: {
         metaTitulo: 'Escuchar y repetir',
         metaDescripcion:
-          'Escuchá palabras con voz nativa y repetilas en voz alta para practicar tu pronunciación en el idioma que estudias.',
+          'Escucha palabras con voz nativa y repítelas en voz alta para practicar tu pronunciación en el idioma que estudias.',
         h1: '¿En qué idioma quieres practicar?',
         desc: 'Elige un idioma para escuchar palabras y repetirlas en voz alta.',
       },
       situaciones: {
         metaTitulo: 'Situaciones cotidianas',
         metaDescripcion:
-          'Aprendé idiomas por situaciones reales — trabajo, casa, compras — con las frases que de verdad se usan todos los días.',
+          'Aprende idiomas por situaciones reales — trabajo, casa, compras — con las frases que de verdad se usan todos los días.',
         h1: '¿En qué idioma quieres practicar situaciones?',
         desc: 'Elige un idioma para aprender con frases reales, no con reglas sueltas.',
       },
@@ -877,7 +877,7 @@ export const es: Dictionary = {
       h1: 'Tu vocabulario de {lang}',
       cargando: 'Cargando tu vocabulario…',
       vacioTitulo: 'Todavía no aprendiste vocabulario en {lang}',
-      vacioDesc: 'Completa una lección para que sus palabras nuevas empiecen a aparecer acá.',
+      vacioDesc: 'Completa una lección para que sus palabras nuevas empiecen a aparecer aquí.',
       palabrasTitulo: '📚 Palabras aprendidas',
       pruebaTitulo: '🎯 Ponte a prueba',
       palabraAprendida: '{n} palabra aprendida.',
@@ -989,19 +989,19 @@ export const es: Dictionary = {
       palabras: '{n} palabras',
       guardado: '✅ Guardado',
       pista:
-        '💡 Si querés revisar tu texto, podés pegarlo en {enlace} para chequear la gramática — no es parte de Frasuna, es una herramienta externa opcional.',
+        '💡 Si quieres revisar tu texto, puedes pegarlo en {enlace} para chequear la gramática — no es parte de Frasuna, es una herramienta externa opcional.',
       anterioresTitulo: '📅 Entradas anteriores',
     },
     pronunciacion: {
       metaTitulo: 'Escuchar y repetir en {lang}',
       metaDescripcion:
-        'Escuchá palabras de {lang} con voz nativa, repetilas en voz alta y marcá cuáles te cuestan — las difíciles vuelven más seguido.',
+        'Escucha palabras de {lang} con voz nativa, repítelas en voz alta y marca cuáles te cuestan — las difíciles vuelven más seguido.',
       h1: 'Escuchar y repetir en {lang}',
-      desc: 'Escuchá la palabra, hacé una pausa y repetila en voz alta. Después marcá si te salió — las que te cuestan van a volver más seguido.',
+      desc: 'Escucha la palabra, haz una pausa y repítela en voz alta. Después marca si te salió — las que te cuestan van a volver más seguido.',
       vacioTitulo: 'Todavía no hay vocabulario',
       vacioDesc: 'Completa alguna lección de {lang} primero para desbloquear esta práctica.',
       escuchar: '🔊 Escuchar',
-      guia: 'Escuchá, hacé una pausa, y repetila en voz alta.',
+      guia: 'Escucha, haz una pausa, y repítela en voz alta.',
       meSalio: '✅ Me salió',
       meCosto: '🔁 Me costó',
       traduccion: 'Traducción: {x}',
@@ -1011,11 +1011,11 @@ export const es: Dictionary = {
     situaciones: {
       metaTitulo: 'Situaciones cotidianas en {lang}',
       metaDescripcion:
-        'Aprendé {lang} por situaciones reales — trabajo, casa, compras — con las frases que de verdad se usan todos los días.',
+        'Aprende {lang} por situaciones reales — trabajo, casa, compras — con las frases que de verdad se usan todos los días.',
       h1: 'Situaciones cotidianas',
-      desc: 'En vez de estudiar reglas sueltas, aprendé las frases que se usan de verdad en cada situación. Escuchalas, repetilas en voz alta y practicá produciéndolas vos.',
+      desc: 'En vez de estudiar reglas sueltas, aprende las frases que se usan de verdad en cada situación. Escúchalas, repítelas en voz alta y practica produciéndolas tú.',
       vacioTitulo: 'Todavía no hay situaciones en {lang}',
-      vacioDesc: 'Estamos armando este modo idioma por idioma — volvé pronto.',
+      vacioDesc: 'Estamos armando este modo idioma por idioma — vuelve pronto.',
       frase: '{n} frase',
       frases: '{n} frases',
     },
@@ -1076,9 +1076,9 @@ export const es: Dictionary = {
       aria: 'Instalar Frasuna como aplicación',
       etiqueta: '📲 Instalar app',
       comoInstalar: '❓ Cómo instalar',
-      iosPasos: 'Tocá Compartir (□↑) y elegí "Agregar a pantalla de inicio".',
+      iosPasos: 'Toca Compartir (□↑) y elige "Agregar a pantalla de inicio".',
       otrosPasos:
-        'Tocá el menú (⋮) de tu navegador y elegí "Agregar a pantalla de inicio" o "Instalar aplicación".',
+        'Toca el menú (⋮) de tu navegador y elige "Agregar a pantalla de inicio" o "Instalar aplicación".',
     },
   },
 };

@@ -83,10 +83,10 @@ const pathOrder = unitGroups.flatMap((g) => g.items);
 const premiumLevel = isPremiumLevel(level as never);
 const levelDescription = `${languageName} ${levelName}. ${dict.levelDescriptions[level as keyof typeof dict.levelDescriptions]} ${
   userLang === 'en'
-    ? `${lessons.length} lessons with interactive exercises and a level exam${premiumLevel ? ' — Frasuna Premium level, in beta preview' : ', free'}.`
+    ? `${lessons.length} lessons with interactive exercises and a level exam${premiumLevel ? ' — Frasuna Premium level, coming soon' : ', free'}.`
     : userLang === 'de'
-      ? `${lessons.length} Lektionen mit interaktiven Übungen und Leveltest${premiumLevel ? ' — Frasuna-Premium-Level in der Beta-Vorschau' : ', kostenlos'}.`
-      : `${lessons.length} lecciones con ejercicios interactivos y examen de nivel${premiumLevel ? ' — nivel Frasuna Premium, en vista beta' : ', gratis'}.`
+      ? `${lessons.length} Lektionen mit interaktiven Übungen und Leveltest${premiumLevel ? ' — Frasuna-Premium-Level, bald verfügbar' : ', kostenlos'}.`
+      : `${lessons.length} lecciones con ejercicios interactivos y examen de nivel${premiumLevel ? ' — nivel Frasuna Premium, próximamente' : ', gratis'}.`
 }`;
 const levelTitle =
   userLang === 'en'
@@ -155,16 +155,22 @@ const structuredData = {
             🔒{' '}
             {userLang === 'en'
               ? level === 'b1'
-                ? 'The first 3 lessons are free; the rest is Frasuna Premium (unlockable beta).'
-                : 'Frasuna Premium level: unlock the free beta preview.'
+                ? 'The first 3 lessons are free; the rest is Frasuna Premium (coming soon, not for sale yet).'
+                : 'Frasuna Premium level: coming soon, not for sale yet.'
               : userLang === 'de'
                 ? level === 'b1'
-                  ? 'Die ersten 3 Lektionen sind kostenlos; der Rest ist Frasuna Premium (Beta freischaltbar).'
-                  : 'Frasuna-Premium-Level: Schalte die kostenlose Beta-Vorschau frei.'
+                  ? 'Die ersten 3 Lektionen sind kostenlos; der Rest ist Frasuna Premium (bald verfügbar, noch nicht kaufbar).'
+                  : 'Frasuna-Premium-Level: bald verfügbar, noch nicht kaufbar.'
                 : level === 'b1'
-                  ? 'Las 3 primeras lecciones son gratis; el resto es Frasuna Premium (beta desbloqueable).'
-                  : 'Nivel Frasuna Premium: en beta puedes desbloquear la vista previa gratis.'}{' '}
-            <a href={userLang === 'de' ? '/de/premium/' : '/premium/'}>{userLang === 'en' ? 'See Premium' : userLang === 'de' ? 'Premium ansehen' : 'Ver Premium'}</a>
+                  ? 'Las 3 primeras lecciones son gratis; el resto es Frasuna Premium (llega pronto, aún no se puede comprar).'
+                  : 'Nivel Frasuna Premium: llega pronto, aún no se puede comprar.'}{' '}
+            <a href={userLang === 'de' ? '/de/premium/' : '/premium/'}>
+              {userLang === 'en'
+                ? 'See Premium'
+                : userLang === 'de'
+                  ? 'Premium ansehen'
+                  : 'Ver Premium'}
+            </a>
           </p>
         )
       }
@@ -237,11 +243,9 @@ const structuredData = {
                         <span class="silo-meta">
                           <span class="silo-chip">{lesson.data.grammarTopic}</span>
                           <span class="silo-chip chip-time">{lesson.data.minutes} min</span>
-                          {
-                            isPremiumLesson(level as never, lesson.data.order) && (
-                              <span class="silo-chip">🔒 Premium</span>
-                            )
-                          }
+                          {isPremiumLesson(level as never, lesson.data.order) && (
+                            <span class="silo-chip">🔒 Premium</span>
+                          )}
                         </span>
                       </div>
                     </a>

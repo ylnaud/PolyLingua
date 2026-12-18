@@ -6,6 +6,7 @@ import { SKILLS } from '../../../data/skills';
 import { getCourseLessons, getCourseStaticPaths } from '../../../lib/courses';
 import { getDictionary } from '../../../i18n';
 import { fill } from '../../../lib/interpolate';
+import { canAccessLesson } from '../../../lib/entitlement';
 
 // Solo para los cursos que tienen habilidades definidas: hoy, alemán. El resto
 // sigue con Repasar, que no ha cambiado. Cuando se definan las skills de otro
@@ -29,7 +30,8 @@ const languageName = dict.languageNames[targetLang as keyof typeof dict.language
 // catálogo y el motor elige en el cliente. Es el mismo patrón que ya usa
 // repasar.astro con [data-exercise-manifest].
 const lessons = getCourseLessons(userLang!, targetLang!).filter(
-  (l) => (l.data.skills ?? []).length > 0,
+  // Solo lecciones gratis: los ejercicios Premium no se envían en el HTML.
+  (l) => (l.data.skills ?? []).length > 0 && canAccessLesson(l.data.level, l.data.order),
 );
 
 const bank = lessons.flatMap((l) => {

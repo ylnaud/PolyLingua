@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/">
+  <a href="https://frasuna.com/">
     <img src="public/og-image.svg" alt="Frasuna — alemán, inglés, francés, italiano y portugués de A1 a C2, gratis y sin aburrirte" width="100%">
   </a>
 </p>
@@ -20,19 +20,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ylnaud/PolyLingua/actions/workflows/ci.yml"><img src="https://github.com/ylnaud/PolyLingua/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ylnaud/Frasuna/actions/workflows/ci.yml"><img src="https://github.com/ylnaud/Frasuna/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="Licencia MIT"></a>
-  <a href="https://github.com/ylnaud/PolyLingua/stargazers"><img src="https://img.shields.io/github/stars/ylnaud/PolyLingua?style=flat" alt="Estrellas en GitHub"></a>
+  <a href="https://github.com/ylnaud/Frasuna/stargazers"><img src="https://img.shields.io/github/stars/ylnaud/Frasuna?style=flat" alt="Estrellas en GitHub"></a>
   <img src="https://img.shields.io/badge/Astro-est%C3%A1tico-ff5d01" alt="Astro, sitio estático">
   <img src="https://img.shields.io/badge/PWA-instalable-5a0fc8" alt="PWA instalable">
 </p>
 
 <p align="center">
-  <a href="https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/"><strong>▶ Probar Frasuna en vivo</strong></a>
+  <a href="https://frasuna.com/"><strong>▶ Probar Frasuna en vivo</strong></a>
   ·
-  <a href="https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/de/a1/">Empezar alemán A1</a>
+  <a href="https://frasuna.com/es/de/a1/">Empezar alemán A1</a>
   ·
-  <a href="https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/">Ver los 5 idiomas</a>
+  <a href="https://frasuna.com/es/">Ver los 5 idiomas</a>
 </p>
 
 ---
@@ -63,13 +63,13 @@ principiante a experto y sin necesidad de crear una cuenta para empezar.
 
 ## Idiomas y niveles
 
-| Idioma       | Niveles | Empieza aquí                                                                          |
-| ------------ | ------- | ------------------------------------------------------------------------------------- |
-| 🇩🇪 Alemán    | A1–C2   | [Alemán A1](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/de/a1/)    |
-| 🇬🇧 Inglés    | A1–C2   | [Inglés A1](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/en/a1/)    |
-| 🇫🇷 Francés   | A1–C2   | [Francés A1](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/fr/a1/)   |
-| 🇮🇹 Italiano  | A1–C2   | [Italiano A1](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/it/a1/)  |
-| 🇵🇹 Portugués | A1–C2   | [Portugués A1](https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/es/pt/a1/) |
+| Idioma       | Niveles | Empieza aquí                                  |
+| ------------ | ------- | --------------------------------------------- |
+| 🇩🇪 Alemán    | A1–C2   | [Alemán A1](https://frasuna.com/es/de/a1/)    |
+| 🇬🇧 Inglés    | A1–C2   | [Inglés A1](https://frasuna.com/es/en/a1/)    |
+| 🇫🇷 Francés   | A1–C2   | [Francés A1](https://frasuna.com/es/fr/a1/)   |
+| 🇮🇹 Italiano  | A1–C2   | [Italiano A1](https://frasuna.com/es/it/a1/)  |
+| 🇵🇹 Portugués | A1–C2   | [Portugués A1](https://frasuna.com/es/pt/a1/) |
 
 **Gratis:** A1 y A2 completos y una muestra de B1. El resto de B1, B2, C1 y
 C2 forma parte de Premium, que está en beta: durante la beta no se cobra nada.
@@ -85,9 +85,9 @@ C2 forma parte de Premium, que está en beta: durante la beta no se cobra nada.
 - Tests con Vitest y CI en GitHub Actions en cada pull request
 - Despliegue en Cloudflare Workers al fusionar en `main`
 
-> El repositorio conserva el nombre técnico `PolyLingua` por ahora para no
-> cambiar la URL pública antes de tener dominio propio. La marca del producto
-> es **Frasuna**.
+> El sitio vive en [frasuna.com](https://frasuna.com/) y el repositorio es
+> [`ylnaud/Frasuna`](https://github.com/ylnaud/Frasuna). El antiguo
+> subdominio `*.workers.dev` se mantiene solo para redirigir las URL viejas.
 
 ## Desarrollo local
 
@@ -129,7 +129,7 @@ El esquema completo de una lección —incluidos `exercises`, `vocabulary` y
 - [`docs/GUIA-PROYECTO.md`](docs/GUIA-PROYECTO.md) — resumen de entrada
 - [`docs/LEARNING_ENGINE.md`](docs/LEARNING_ENGINE.md) — motor de ejercicios
 - [`docs/PREMIUM.md`](docs/PREMIUM.md) — modelo gratuito/Premium en beta
-- [`docs/MIGRACION-DOMINIO.md`](docs/MIGRACION-DOMINIO.md) — plan de dominio
+- [`docs/MIGRACION-DOMINIO.md`](docs/MIGRACION-DOMINIO.md) — migración a frasuna.com
 - [`SECURITY.md`](SECURITY.md) — cómo reportar un problema de seguridad
 
 ## Roadmap
@@ -138,7 +138,7 @@ El esquema completo de una lección —incluidos `exercises`, `vocabulary` y
 - [x] Ejercicios de vocabulario, audio/pronunciación y repaso de errores
 - [x] XP, racha, misiones, logros y progreso exportable
 - [x] PWA instalable y despliegue automático en Cloudflare Workers
-- [ ] Dominio propio (hoy se sirve desde `*.workers.dev`)
+- [x] Dominio propio: [frasuna.com](https://frasuna.com/)
 - [ ] Cuentas de usuario y sincronización del progreso entre dispositivos
 - [ ] Activación real de Premium (hoy en beta, sin cobros)
 
@@ -151,7 +151,7 @@ una sola frase ya ayuda a quien está aprendiendo.
 
 Si Frasuna te resulta útil, una ⭐ en GitHub ayuda a que más gente la
 descubra. Y si aprendes un idioma con ella, cuéntalo en un
-[issue](https://github.com/ylnaud/PolyLingua/issues): saber qué funciona
+[issue](https://github.com/ylnaud/Frasuna/issues): saber qué funciona
 ayuda a decidir qué construir después.
 
 ## Licencia

@@ -12,19 +12,22 @@ const RAIZ = join(import.meta.dirname, '..');
  * invariantes que la skill `polylingua-deploy` documenta como no
  * negociables no tenían ningún candado:
  *
- * `wrangler.jsonc` tiene un Worker mínimo para Premium/ads.txt, pero
- * `run_worker_first` limita el código a esas rutas: las páginas siguen
- * sirviéndose como assets estáticos sin consumir invocaciones. Y `public/_headers` es "la config de seguridad activa"
+ * `wrangler.jsonc` tiene un Worker principal que integra la redirección al
+ * dominio canónico con Premium/ads.txt. `run_worker_first: true` hace que
+ * también las páginas existentes pasen por él; sin eso, el antiguo
+ * `*.workers.dev` se serviría como asset y nunca redirigiría. Y `public/_headers` es "la config de seguridad activa"
  * (CSP, HSTS, etc.) — se podía vaciar o borrar sin que ningún test avisara.
  */
 describe('wrangler.jsonc — exactamente lo que documenta polylingua-deploy', () => {
   const wrangler = JSON.parse(readFileSync(join(RAIZ, 'wrangler.jsonc'), 'utf-8'));
 
   it('tiene exactamente estas cuatro claves de primer nivel', () => {
-    expect(Object.keys(wrangler).sort()).toEqual(['assets', 'compatibility_date', 'main', 'name'].sort());
+    expect(Object.keys(wrangler).sort()).toEqual(
+      ['assets', 'compatibility_date', 'main', 'name'].sort(),
+    );
   });
 
-  it('lleva el Worker mínimo de Premium/ads.txt, no el de redirección', () => {
+  it('lleva el Worker principal que integra redirección, Premium y ads.txt', () => {
     expect(wrangler.main).toBe('./worker/index.ts');
   });
 
@@ -33,12 +36,15 @@ describe('wrangler.jsonc — exactamente lo que documenta polylingua-deploy', ()
     expect(wrangler.assets.not_found_handling).toBe('404-page');
     expect(wrangler.assets.html_handling).toBe('auto-trailing-slash');
     expect(wrangler.assets.binding).toBe('ASSETS');
-    // Solo API y ads.txt invocan código; las páginas siguen estáticas.
-    expect(wrangler.assets.run_worker_first).toEqual(['/api', '/api/*', '/ads.txt']);
+    // Todo pasa primero por el Worker para poder redirigir hosts no canónicos.
+    expect(wrangler.assets.run_worker_first).toBe(true);
+    // El subdominio workers.dev debe seguir activo para sostener las 301.
+    expect(wrangler.workers_dev).not.toBe(false);
   });
 
   it('name y compatibility_date están presentes y no vacíos', () => {
-    // Nombre técnico del Worker en Cloudflare: se conserva para no cambiar la URL.
+    // Nombre técnico del Worker en Cloudflare: se conserva para mantener
+    // activo el antiguo subdominio workers.dev que sostiene las redirecciones.
     expect(wrangler.name).toBe('polylingua');
     expect(typeof wrangler.compatibility_date).toBe('string');
     expect(wrangler.compatibility_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);

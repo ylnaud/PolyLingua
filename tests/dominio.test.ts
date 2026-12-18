@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 import { SITE_HOST, SITE_URL } from '../src/data/site';
 import { destinoCanonico } from '../src/lib/dominio';
 import worker from '../worker/redirect';
+import workerPrincipal from '../worker/index';
 
 const RAIZ = join(import.meta.dirname, '..');
 
@@ -47,7 +48,7 @@ describe('destinoCanonico', () => {
  * Cloudflare invocaría, con un `env` de mentira. Es la misma razón por la que
  * `tests/sw.test.ts` prueba el código que se publica y no una copia.
  */
-describe('worker/redirect.ts — el Worker que se desplegaría', () => {
+describe('worker/redirect.ts — la redirección desplegada', () => {
   const envFalso = (respuesta = new Response('la página')) => {
     const llamadas: string[] = [];
     return {
@@ -63,10 +64,8 @@ describe('worker/redirect.ts — el Worker que se desplegaría', () => {
     };
   };
 
-  // Ojo con leer esto al revés: hoy SITE_HOST ES el host canónico, así que
-  // para ver una redirección hay que pedir desde OTRO host. Tras la mudanza
-  // los papeles se invierten solos —el canónico pasa a ser el dominio nuevo y
-  // el `*.workers.dev` cae en esta rama— sin tocar el test.
+  // SITE_HOST ya es el dominio canónico; cualquier otro host, incluido el antiguo
+  // `*.workers.dev` y www, debe caer en la rama de redirección.
   it('responde 301 —no 302— y conserva la ruta, sin tocar los assets', async () => {
     const { env, llamadas } = envFalso();
     const respuesta = await worker.fetch(
@@ -84,6 +83,34 @@ describe('worker/redirect.ts — el Worker que se desplegaría', () => {
     const respuesta = await worker.fetch(new Request(url), env);
     expect(respuesta.status).toBe(200);
     expect(llamadas).toEqual([url]);
+  });
+});
+
+describe('worker/index.ts — redirección integrada sin romper Premium', () => {
+  const env = {
+    ASSETS: {
+      fetch: async () => new Response('asset'),
+    },
+  };
+
+  it('redirige www y el host antiguo antes de servir assets', async () => {
+    for (const host of [`www.${SITE_HOST}`, 'polylingua.example.workers.dev']) {
+      const respuesta = await workerPrincipal.fetch(
+        new Request(`https://${host}/es/de/?ref=x`),
+        env,
+      );
+      expect(respuesta.status).toBe(301);
+      expect(respuesta.headers.get('location')).toBe(`${SITE_URL}/es/de/?ref=x`);
+    }
+  });
+
+  it('en el dominio canónico sigue atendiendo la API de Premium', async () => {
+    const respuesta = await workerPrincipal.fetch(
+      new Request(`${SITE_URL}/api/premium/status`),
+      env,
+    );
+    expect(respuesta.status).toBe(200);
+    await expect(respuesta.json()).resolves.toMatchObject({ configured: false });
   });
 });
 
@@ -128,14 +155,7 @@ describe('la lista de archivos con la URL escrita a mano', () => {
     '.github/ISSUE_TEMPLATE/config.yml',
   ];
 
-  const IGNORADOS = new Set([
-    'node_modules',
-    'dist',
-    '.git',
-    '.astro',
-    '.vercel',
-    'coverage',
-  ]);
+  const IGNORADOS = new Set(['node_modules', 'dist', '.git', '.astro', '.vercel', 'coverage']);
 
   function archivosConLaUrl(dir: string, encontrados: string[] = []): string[] {
     for (const entrada of readdirSync(dir)) {

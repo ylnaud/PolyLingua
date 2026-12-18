@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: "🔒 Problema de seguridad"
-    url: "https://github.com/ylnaud/PolyLingua/security/advisories/new"
+    url: "https://github.com/ylnaud/Frasuna/security/advisories/new"
     about: "Reporta vulnerabilidades de forma privada, no en un issue público."
   - name: "▶ Probar Frasuna"
-    url: "https://polylingua.thyronemiguelvegasantana-c6e.workers.dev/"
+    url: "https://frasuna.com/"
     about: "La app en vivo, gratis y sin cuenta."

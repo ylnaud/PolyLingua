@@ -15,7 +15,7 @@ corregir una errata en una lección ya es una contribución valiosa.
 
 ## Antes de empezar
 
-1. Busca en los [issues](https://github.com/ylnaud/PolyLingua/issues) si ya
+1. Busca en los [issues](https://github.com/ylnaud/Frasuna/issues) si ya
    existe algo parecido.
 2. Para cambios grandes, abre primero un issue y lo comentamos; para
    correcciones pequeñas, manda directamente la pull request.

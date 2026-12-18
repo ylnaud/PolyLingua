@@ -6,8 +6,9 @@ Premium está preparado en **modo prueba**, pero **no cobra dinero real**:
 
 - Página pública: `/premium/`.
 - Planes previstos: 4,99 €/mes y 39,99 €/año.
-- El Worker atiende solo `/api`, `/api/*` y `/ads.txt`; el resto sigue siendo
-  estático y se sirve sin invocar código.
+- El Worker comprueba primero el host para redirigir al dominio canónico y,
+  ya en el dominio canónico, atiende `/api`, `/api/*` y `/ads.txt`; el resto se
+  delega en los assets estáticos.
 - El checkout permanece apagado salvo que
   `PREMIUM_CHECKOUT_ENABLED=true`, exista un precio `price_...` y la clave
   sea de prueba (`sk_test_...`). Una clave `sk_live_...` se rechaza en esta

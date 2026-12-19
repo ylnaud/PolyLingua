@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import V2Course from '../../../../components/V2Course.astro';
+import { cursoV2 } from '../../../../data/v2';
+
+const curso = cursoV2('de');
+---
+
+<BaseLayout
+  title="Frasuna Versión 2: alemán A1 por capítulos, frases reales"
+  description="Nueva Versión 2 de Frasuna: ruta por capítulos, una tarea por pantalla, frases reales con audio y repetición. Capítulo 1: saludos y presentaciones en alemán A1, gratis."
+  path="/es/de/v2"
+  siloContext={{
+    userLang: 'es',
+    targetLang: 'de',
+    restPath: '/v2',
+    breadcrumbs: [
+      { name: 'Idiomas', href: '/es/' },
+      { name: 'Alemán', href: '/es/de/' },
+      { name: 'Versión 2', href: '/es/de/v2/' },
+    ],
+  }}
+>
+  <V2Course curso={curso} />
+</BaseLayout>

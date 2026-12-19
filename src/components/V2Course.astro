@@ -1,5 +1,12 @@
 ---
-import { CAPITULOS_V2, CURSOS_V2, type CursoV2 } from '../data/v2';
+import {
+  CAPITULOS_V2,
+  CURSOS_V2,
+  FRASES_NIVEL_V2,
+  NIVELES_V2,
+  TEMAS_NIVEL_V2,
+  type CursoV2,
+} from '../data/v2';
 
 // Frasuna Versión 2: ruta por capítulos, una tarea por pantalla, frases
 // reales con repetición constante. Contenido 100% original, datos por curso
@@ -16,16 +23,42 @@ const leccionesCap1 = [
   { id: 'practicar', emoji: '🗣️', titulo: 'Practicar las presentaciones' },
   { id: 'prueba', emoji: '🏁', titulo: 'Prueba de control' },
 ];
-const capitulos = [
-  { n: 1, titulo: 'Saludos y presentaciones', lecciones: leccionesCap1 },
+const leccionesDeCap = (prefijo: string) => [
+  { id: `${prefijo}-frases`, emoji: '💬', titulo: 'Frases nuevas' },
+  { id: `${prefijo}-practicar`, emoji: '🗣️', titulo: 'Practicar' },
+  { id: `${prefijo}-prueba`, emoji: '🏁', titulo: 'Prueba de control' },
+];
+const capitulosA1 = [
+  { n: 1, titulo: 'Saludos y presentaciones', lecciones: leccionesCap1, jugable: true },
   ...(CAPITULOS_V2[curso.code] ?? []).map((cap) => ({
     n: cap.n,
     titulo: cap.titulo,
-    lecciones: [
-      { id: `cap${cap.n}-frases`, emoji: '💬', titulo: 'Frases nuevas' },
-      { id: `cap${cap.n}-practicar`, emoji: '🗣️', titulo: 'Practicar' },
-      { id: `cap${cap.n}-prueba`, emoji: '🏁', titulo: 'Prueba de control' },
-    ],
+    lecciones: leccionesDeCap(`cap${cap.n}`),
+    jugable: true,
+  })),
+];
+// Cada nivel A2-C2: Capítulo 1 jugable + capítulos 2-4 visibles en la ruta.
+const niveles = NIVELES_V2.map((nivel) => ({
+  nivel,
+  capitulos:
+    nivel === 'A1'
+      ? capitulosA1
+      : (TEMAS_NIVEL_V2[nivel] ?? []).map((titulo, i) => ({
+          n: i + 1,
+          titulo,
+          lecciones: i === 0 ? leccionesDeCap(`${nivel.toLowerCase()}-cap1`) : [],
+          jugable: i === 0,
+        })),
+}));
+// Datos para el motor: capítulos A1 2-4 (ids de siempre) + cap. 1 de A2-C2.
+const datosCapitulos = [
+  ...(CAPITULOS_V2[curso.code] ?? []).map((cap) => ({ ...cap, prefijo: `cap${cap.n}` })),
+  ...NIVELES_V2.filter((n) => n !== 'A1').map((nivel) => ({
+    n: 1,
+    titulo: TEMAS_NIVEL_V2[nivel]![0]!,
+    frases: FRASES_NIVEL_V2[curso.code]?.[nivel] ?? [],
+    prefijo: `${nivel.toLowerCase()}-cap1`,
+    nivel,
   })),
 ];
 ---
@@ -34,7 +67,7 @@ const capitulos = [
   class="v2"
   data-lang={curso.tts}
   data-curso={JSON.stringify(curso)}
-  data-capitulos={JSON.stringify(CAPITULOS_V2[curso.code] ?? [])}
+  data-capitulos={JSON.stringify(datosCapitulos)}
 >
   <nav class="v2-selector" aria-label="Elegir versión de Frasuna">
     <a href={`/es/${curso.code}/a1/`}>Versión 1</a>
@@ -53,42 +86,71 @@ const capitulos = [
   <!-- Ruta por capítulos -->
   <section data-vista-ruta>
     <header class="v2-hero">
-      <p class="eyebrow">{curso.flag} {curso.nombre} A1 · Versión 2 · Gratis</p>
+      <p class="eyebrow">{curso.flag} {curso.nombre} · Versión 2 · A1 a C2 · Gratis</p>
       <h1>Tu ruta, capítulo a capítulo</h1>
       <p>Frases reales desde la primera pantalla. Pocas frases, repetidas hasta que sean tuyas.</p>
       <p class="v2-progreso" data-progreso aria-live="polite"></p>
     </header>
 
+    <nav class="v2-niveles" aria-label="Elegir nivel">
+      {
+        niveles.map(({ nivel }) => (
+          <button
+            type="button"
+            data-nivel-btn={nivel}
+            aria-pressed={nivel === 'A1' ? 'true' : 'false'}
+          >
+            {nivel}
+          </button>
+        ))
+      }
+    </nav>
+
     {
-      capitulos.map((cap) => (
-        <section class="capitulo" aria-labelledby={`cap-${cap.n}`}>
-          <h2 id={`cap-${cap.n}`}>
-            Capítulo {cap.n} · {cap.titulo}
-          </h2>
-          <ol class="ruta">
-            {cap.lecciones.map((lec) => (
-              <li>
-                <button
-                  type="button"
-                  class="nodo"
-                  data-leccion={lec.id}
-                  aria-label={`Capítulo ${cap.n}, lección: ${lec.titulo}`}
-                >
-                  <span class="nodo-circulo" aria-hidden="true">
-                    {lec.emoji}
-                  </span>
-                  <span class="nodo-texto">
-                    <strong>
-                      {lec.id === 'hallo' ? `${curso.hola.frase} Saludos` : lec.titulo}
-                    </strong>
-                    <small data-nodo-estado>1 minuto</small>
-                  </span>
-                  <span class="nodo-check" data-nodo-check aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-          </ol>
-        </section>
+      niveles.map(({ nivel, capitulos }) => (
+        <div data-nivel-seccion={nivel} hidden={nivel !== 'A1'}>
+          <p class="v2-nivel-nota">
+            Nivel {nivel}
+            {nivel === 'A1'
+              ? ' · Capítulos 1 a 4 jugables'
+              : ' · Capítulo 1 jugable, el resto viene pronto'}
+          </p>
+          {capitulos.map((cap) => (
+            <section class="capitulo" aria-labelledby={`cap-${nivel}-${cap.n}`}>
+              <h2 id={`cap-${nivel}-${cap.n}`}>
+                Capítulo {cap.n} · {cap.titulo}
+              </h2>
+              {cap.jugable ? (
+                <ol class="ruta">
+                  {cap.lecciones.map((lec) => (
+                    <li>
+                      <button
+                        type="button"
+                        class="nodo"
+                        data-leccion={lec.id}
+                        data-grupo={nivel}
+                        aria-label={`${nivel}, capítulo ${cap.n}, lección: ${lec.titulo}`}
+                      >
+                        <span class="nodo-circulo" aria-hidden="true">
+                          {lec.emoji}
+                        </span>
+                        <span class="nodo-texto">
+                          <strong>
+                            {lec.id === 'hallo' ? `${curso.hola.frase} Saludos` : lec.titulo}
+                          </strong>
+                          <small data-nodo-estado>1 minuto</small>
+                        </span>
+                        <span class="nodo-check" data-nodo-check aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p class="cap-bloqueado">🔒 Próximamente en la Versión 2</p>
+              )}
+            </section>
+          ))}
+        </div>
       ))
     }
 
@@ -205,6 +267,33 @@ const capitulos = [
   }
   .v2-progreso {
     font-weight: 700;
+  }
+  .v2-niveles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .v2-niveles button {
+    flex: 1 1 3.5rem;
+    min-height: 52px;
+    padding: 0.7rem 0.4rem;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .v2-niveles button[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .v2-nivel-nota {
+    font-weight: 700;
+    margin: 1.25rem 0 0;
   }
   .capitulo {
     margin-top: 1.75rem;
@@ -572,9 +661,205 @@ const capitulos = [
     outline: 3px solid var(--accent);
     outline-offset: 2px;
   }
+
+  /* Identidad V2: aurora suave Frasuna, un color por nivel */
+  .v2-hero {
+    background: linear-gradient(135deg, #0f766e 0%, #2563eb 55%, #7c3aed 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 1.4rem 1.25rem;
+    box-shadow: 0 12px 32px rgb(37 99 235 / 0.28);
+  }
+  .v2-hero .eyebrow {
+    opacity: 0.92;
+    font-weight: 700;
+    margin: 0;
+  }
+  .v2-hero p {
+    margin-bottom: 0;
+  }
+  .v2-selector a.activo {
+    background: linear-gradient(135deg, #0f766e, #2563eb);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(37 99 235 / 0.3);
+  }
+  .v2-idiomas a {
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+    transition: transform 0.15s ease;
+  }
+  .v2-idiomas a:hover {
+    transform: translateY(-2px);
+  }
+  .v2-niveles button {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .v2-niveles button:hover {
+    transform: translateY(-2px);
+  }
+  .v2-niveles button[aria-pressed='true'] {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(124 58 237 / 0.32);
+  }
+  [data-nivel-seccion='A1'] {
+    --nivel: #0f766e;
+  }
+  [data-nivel-seccion='A2'] {
+    --nivel: #16a34a;
+  }
+  [data-nivel-seccion='B1'] {
+    --nivel: #2563eb;
+  }
+  [data-nivel-seccion='B2'] {
+    --nivel: #7c3aed;
+  }
+  [data-nivel-seccion='C1'] {
+    --nivel: #db2777;
+  }
+  [data-nivel-seccion='C2'] {
+    --nivel: #d97706;
+  }
+  .v2-nivel-nota {
+    color: var(--nivel, inherit);
+    font-size: 1.05rem;
+  }
+  .capitulo h2 {
+    border-left: 6px solid var(--nivel, var(--accent));
+    padding-left: 0.6rem;
+  }
+  .ruta {
+    border-left-color: color-mix(in srgb, var(--nivel, var(--accent)) 45%, transparent);
+  }
+  .nodo {
+    background: var(--bg-elevated, transparent);
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 12px rgb(0 0 0 / 0.07);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+    margin-block: 0.2rem;
+  }
+  .nodo:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
+  }
+  .nodo-circulo {
+    border-color: var(--nivel, var(--accent));
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--nivel, var(--accent)) 22%, transparent),
+      transparent
+    );
+    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.08);
+  }
+  .nodo.hecha {
+    border-color: #2e9e5b;
+    background: color-mix(in srgb, #2e9e5b 9%, transparent);
+  }
+  .cap-bloqueado {
+    border-color: color-mix(in srgb, var(--nivel, var(--accent)) 50%, transparent);
+  }
+  .lec-barra span {
+    background: linear-gradient(90deg, #0f766e, #2563eb, #7c3aed);
+  }
+  .frase-grande {
+    letter-spacing: -0.01em;
+  }
+  .audio-btn {
+    background: linear-gradient(135deg, #0f766e, #2563eb);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 16px rgb(37 99 235 / 0.28);
+    transition: transform 0.15s ease;
+  }
+  .audio-btn:hover {
+    transform: translateY(-2px);
+  }
+  .opcion,
+  .ficha,
+  .pareja {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+  }
+  .opcion:hover:not(:disabled),
+  .ficha:hover:not(:disabled),
+  .pareja:hover {
+    transform: translateY(-2px);
+  }
+  .v2-grande {
+    background: linear-gradient(135deg, #16a34a, #0f766e);
+    border: none;
+    color: #fff;
+    box-shadow: 0 10px 24px rgb(22 163 74 / 0.32);
+  }
+  .lec-feedback.bien {
+    animation: v2-pop 0.35s ease;
+  }
+  .final-card {
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, #7c3aed 12%, transparent),
+      color-mix(in srgb, #0f766e 12%, transparent)
+    );
+    border: 2px solid color-mix(in srgb, #7c3aed 35%, transparent);
+    border-radius: 24px;
+    padding-inline: 1rem;
+    box-shadow: 0 14px 36px rgb(124 58 237 / 0.18);
+  }
+  .final-estrellas {
+    animation: v2-celebra 0.7s ease;
+  }
+  @keyframes v2-pop {
+    0% {
+      transform: scale(0.97);
+    }
+    60% {
+      transform: scale(1.02);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes v2-celebra {
+    0% {
+      transform: scale(0.6) rotate(-6deg);
+    }
+    60% {
+      transform: scale(1.15) rotate(3deg);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .lec-barra span {
+    .lec-barra span,
+    .v2-idiomas a,
+    .v2-niveles button,
+    .nodo,
+    .audio-btn,
+    .opcion,
+    .ficha,
+    .pareja {
       transition: none;
+    }
+    .v2-idiomas a:hover,
+    .v2-niveles button:hover,
+    .nodo:hover:not(:disabled),
+    .audio-btn:hover,
+    .opcion:hover:not(:disabled),
+    .ficha:hover:not(:disabled),
+    .pareja:hover {
+      transform: none;
+    }
+    .lec-feedback.bien,
+    .final-estrellas {
+      animation: none;
     }
   }
 </style>
@@ -912,11 +1197,14 @@ const capitulos = [
     };
   };
   for (const cap of CAPS) {
-    VOCAB[`cap${cap.n}-frases`] = cap.frases.map((f: any) => [f.frase, f.es]);
-    VOCAB[`cap${cap.n}-practicar`] = VOCAB[`cap${cap.n}-frases`];
-    VOCAB[`cap${cap.n}-prueba`] = VOCAB[`cap${cap.n}-frases`];
-    LECCIONES[`cap${cap.n}-frases`] = {
-      titulo: `💬 Capítulo ${cap.n} · Frases nuevas`,
+    const corta = [...cap.frases].sort(
+      (a: any, b: any) => a.frase.split(' ').length - b.frase.split(' ').length,
+    )[0];
+    VOCAB[`${cap.prefijo}-frases`] = cap.frases.map((f: any) => [f.frase, f.es]);
+    VOCAB[`${cap.prefijo}-practicar`] = VOCAB[`${cap.prefijo}-frases`];
+    VOCAB[`${cap.prefijo}-prueba`] = VOCAB[`${cap.prefijo}-frases`];
+    LECCIONES[`${cap.prefijo}-frases`] = {
+      titulo: `💬 ${cap.nivel ? cap.nivel + ' · ' : ''}Capítulo ${cap.n} · Frases nuevas`,
       pantallas: [
         aprender(cap.frases[0]),
         aprender(cap.frases[1]),
@@ -925,8 +1213,8 @@ const capitulos = [
         elegirTraduccion(cap, 1, '¿Qué significa?'),
       ],
     };
-    LECCIONES[`cap${cap.n}-practicar`] = {
-      titulo: `🗣️ Capítulo ${cap.n} · Practicar`,
+    LECCIONES[`${cap.prefijo}-practicar`] = {
+      titulo: `🗣️ ${cap.nivel ? cap.nivel + ' · ' : ''}Capítulo ${cap.n} · Practicar`,
       pantallas: [
         aprender(cap.frases[3]),
         aprender(cap.frases[4]),
@@ -942,46 +1230,37 @@ const capitulos = [
         },
         {
           tipo: 'ordenar',
-          instruccion: `Ordena: «${cap.frases[1].es}»`,
-          fichas: [...cap.frases[1].frase.split(' ')].reverse(),
-          respuesta: cap.frases[1].frase.split(' '),
-          de: cap.frases[1].frase,
-          es: cap.frases[1].es,
-          nota: cap.frases[1].nota,
+          instruccion: `Ordena: «${corta.es}»`,
+          fichas: [...corta.frase.split(' ')].reverse(),
+          respuesta: corta.frase.split(' '),
+          de: corta.frase,
+          es: corta.es,
+          nota: corta.nota,
         },
         elegirTraduccion(cap, 3, '¿Qué significa?'),
       ],
     };
-    LECCIONES[`cap${cap.n}-prueba`] = {
-      titulo: `🏁 Capítulo ${cap.n} · Prueba de control`,
+    LECCIONES[`${cap.prefijo}-prueba`] = {
+      titulo: `🏁 ${cap.nivel ? cap.nivel + ' · ' : ''}Capítulo ${cap.n} · Prueba de control`,
       pantallas: [
         elegirTraduccion(cap, 0, 'Prueba 1 de 4 · ¿Qué significa?'),
         elegirTraduccion(cap, 2, 'Prueba 2 de 4 · ¿Qué significa?'),
         {
           tipo: 'ordenar',
-          instruccion: `Prueba 3 de 4 · «${cap.frases[1].es}»`,
-          fichas: [...cap.frases[1].frase.split(' ')].reverse(),
-          respuesta: cap.frases[1].frase.split(' '),
-          de: cap.frases[1].frase,
-          es: cap.frases[1].es,
-          nota: cap.frases[1].nota,
+          instruccion: `Prueba 3 de 4 · «${corta.es}»`,
+          fichas: [...corta.frase.split(' ')].reverse(),
+          respuesta: corta.frase.split(' '),
+          de: corta.frase,
+          es: corta.es,
+          nota: corta.nota,
         },
         elegirTraduccion(cap, 4, 'Prueba 4 de 4 · ¿Qué significa?'),
       ],
     };
   }
-  const ORDEN = [
-    'hallo',
-    'presentarte',
-    'preguntar',
-    'practicar',
-    'prueba',
-    ...CAPS.flatMap((cap: any) => [
-      `cap${cap.n}-frases`,
-      `cap${cap.n}-practicar`,
-      `cap${cap.n}-prueba`,
-    ]),
-  ];
+  const ORDEN = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-leccion]')).map(
+    (b) => b.dataset.leccion || '',
+  );
   const KEY = `frasuna-v2-${C.code}-progreso-v1`;
 
   const $ = <T extends Element>(sel: string) => document.querySelector<T>(sel);
@@ -1009,10 +1288,15 @@ const capitulos = [
 
   function pintarRuta() {
     const p = leerProgreso();
-    document.querySelectorAll<HTMLButtonElement>('[data-leccion]').forEach((btn, i) => {
+    const botones = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-leccion]'));
+    botones.forEach((btn, i) => {
       const id = btn.dataset.leccion || '';
       const hecha = p.hechas.includes(id);
-      const desbloqueada = i === 0 || p.hechas.includes(ORDEN[i - 1] || '');
+      const anterior = botones[i - 1];
+      const desbloqueada =
+        !anterior ||
+        anterior.dataset.grupo !== btn.dataset.grupo ||
+        p.hechas.includes(anterior.dataset.leccion || '');
       btn.disabled = !desbloqueada;
       btn.classList.toggle('hecha', hecha);
       const estado = btn.querySelector('[data-nodo-estado]');
@@ -1029,7 +1313,7 @@ const capitulos = [
     if (prog)
       prog.textContent =
         p.hechas.length >= ORDEN.length
-          ? '🎉 Capítulos 1 a 4 completados. ¡Ya te presentas y hablas de ti!'
+          ? '🎉 Ruta V2 completada: de A1 a C2. ¡Enhorabuena!'
           : p.hechas.length
             ? `Tu ruta: ${p.hechas.length} de ${ORDEN.length} lecciones hechas`
             : '';
@@ -1188,7 +1472,7 @@ const capitulos = [
         fila.className = 'pareja-fila';
         const bDe = el('button', 'pareja', de) as HTMLButtonElement;
         bDe.type = 'button';
-        bDe.lang = 'de';
+        bDe.lang = C.code;
         bDe.setAttribute('aria-pressed', 'false');
         const [esTexto] = [respuestas[i]![1]];
         const parEs = p.pares.findIndex(([, es]) => es === esTexto);
@@ -1386,5 +1670,16 @@ const capitulos = [
     pintarRuta();
     mostrar(vistaRuta);
   });
+  document.querySelectorAll<HTMLButtonElement>('[data-nivel-btn]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const nivel = btn.dataset.nivelBtn;
+      document
+        .querySelectorAll<HTMLButtonElement>('[data-nivel-btn]')
+        .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      document
+        .querySelectorAll<HTMLElement>('[data-nivel-seccion]')
+        .forEach((sec) => (sec.hidden = sec.dataset.nivelSeccion !== nivel));
+    }),
+  );
   pintarRuta();
 </script>

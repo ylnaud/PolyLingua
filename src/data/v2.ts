@@ -457,3 +457,605 @@ export const CAPITULOS_V2: Record<string, CapituloV2[]> = {
     },
   ],
 };
+
+// Niveles A2-C2: cada nivel tiene su ruta de 4 capítulos. El Capítulo 1 de
+// cada nivel es jugable (5 frases reales por curso); los capítulos 2-4 se
+// muestran en la ruta como próximos, con títulos de temas reales del nivel,
+// coherentes con las lecciones de la Versión 1. Contenido original.
+export const NIVELES_V2 = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+export type NivelV2 = (typeof NIVELES_V2)[number];
+
+export const TEMAS_NIVEL_V2: Record<string, string[]> = {
+  A2: ['Ayer y mañana', 'En el médico y al teléfono', 'Dinero y compras', 'Planes y tiempo libre'],
+  B1: [
+    'Trabajo y experiencia',
+    'Viajes y problemas',
+    'Opiniones y consejos',
+    'Historias y recuerdos',
+  ],
+  B2: [
+    'Argumentar con calma',
+    'Trabajo y economía',
+    'Medio ambiente y sociedad',
+    'Condiciones e hipótesis',
+  ],
+  C1: [
+    'Matices y registro',
+    'Ciencia y tecnología',
+    'Debatir con precisión',
+    'Estilo formal y académico',
+  ],
+  C2: ['Ironía y refranes', 'Registro y variantes', 'Retórica y persuasión', 'Dominio total'],
+};
+
+export const FRASES_NIVEL_V2: Record<string, Record<string, FraseV2[]>> = {
+  de: {
+    A2: [
+      f('Gestern war ich zu Hause.', 'Ayer estuve en casa.', 'gestern = ayer; war = estuve/era.'),
+      f(
+        'Morgen fahre ich in die Stadt.',
+        'Mañana voy a la ciudad.',
+        'morgen = mañana; fahren = ir en vehículo.',
+      ),
+      f('Ich habe gestern gearbeitet.', 'Ayer trabajé.', 'Perfekt: habe + participio al final.'),
+      f(
+        'Möchtest du am Wochenende mitkommen?',
+        '¿Quieres venir el fin de semana?',
+        'möchtest du = ¿quieres? (invitación amable).',
+      ),
+      f(
+        'Ich muss heute einkaufen gehen.',
+        'Hoy tengo que ir a comprar.',
+        'müssen = tener que; el infinitivo va al final.',
+      ),
+    ],
+    B1: [
+      f(
+        'Ich arbeite seit zwei Jahren hier.',
+        'Trabajo aquí desde hace dos años.',
+        'seit + dativo = desde hace.',
+      ),
+      f(
+        'Meiner Meinung nach ist das wichtig.',
+        'En mi opinión, eso es importante.',
+        'Fórmula fija para opinar.',
+      ),
+      f(
+        'Könnten Sie mir bitte helfen?',
+        '¿Podría ayudarme, por favor?',
+        'könnten Sie = forma cortés de pedir.',
+      ),
+      f(
+        'Als ich klein war, wohnte ich in Kuba.',
+        'Cuando era pequeño, vivía en Cuba.',
+        'als = cuando (una vez, en el pasado).',
+      ),
+      f(
+        'Ich habe mich für den Kurs entschieden.',
+        'Me decidí por el curso.',
+        'sich entscheiden für = decidirse por.',
+      ),
+    ],
+    B2: [
+      f(
+        'Einerseits ist es teuer, andererseits spart es Zeit.',
+        'Por un lado es caro; por otro, ahorra tiempo.',
+        'einerseits… andererseits = por un lado… por otro.',
+      ),
+      f(
+        'Wenn ich mehr Zeit hätte, würde ich mehr lesen.',
+        'Si tuviera más tiempo, leería más.',
+        'Konjunktiv II para hipótesis.',
+      ),
+      f(
+        'Das hängt von der Situation ab.',
+        'Eso depende de la situación.',
+        'abhängen von = depender de.',
+      ),
+      f(
+        'Obwohl es regnete, gingen wir spazieren.',
+        'Aunque llovía, salimos a pasear.',
+        'obwohl = aunque; el verbo va al final.',
+      ),
+      f(
+        'Es ist wichtig, die Umwelt zu schützen.',
+        'Es importante proteger el medio ambiente.',
+        'zu + infinitivo al final.',
+      ),
+    ],
+    C1: [
+      f(
+        'Es lässt sich nicht leugnen, dass Übung hilft.',
+        'No se puede negar que practicar ayuda.',
+        'es lässt sich nicht leugnen = no se puede negar.',
+      ),
+      f(
+        'Im Hinblick auf die Kosten ist das sinnvoll.',
+        'En cuanto a los costes, eso tiene sentido.',
+        'im Hinblick auf = en cuanto a (formal).',
+      ),
+      f(
+        'Das dürfte wohl stimmen.',
+        'Eso probablemente sea cierto.',
+        'dürfte + wohl = probabilidad con matiz.',
+      ),
+      f(
+        'Je mehr man übt, desto sicherer wird man.',
+        'Cuanto más practicas, más seguridad ganas.',
+        'je… desto = cuanto más… más.',
+      ),
+      f(
+        'Dabei handelt es sich um ein Missverständnis.',
+        'Se trata de un malentendido.',
+        'es handelt sich um = se trata de (formal).',
+      ),
+    ],
+    C2: [
+      f(
+        'Das ist ja ein Ding!',
+        '¡Vaya cosa! / ¡No me lo creo!',
+        'Exclamación coloquial de sorpresa.',
+      ),
+      f('Übung macht den Meister.', 'La práctica hace al maestro.', 'Refrán clásico alemán.'),
+      f(
+        'Du hast den Nagel auf den Kopf getroffen.',
+        'Diste en el clavo.',
+        'Idioma: acertar de pleno.',
+      ),
+      f(
+        'Kurz und gut: Wir machen weiter.',
+        'En resumen: seguimos adelante.',
+        'kurz und gut = en pocas palabras.',
+      ),
+      f(
+        'Das geht mir durch Mark und Bein.',
+        'Eso me llega hasta lo más hondo.',
+        'Idioma para algo que te afecta mucho.',
+      ),
+    ],
+  },
+  en: {
+    A2: [
+      f('Yesterday I was at home.', 'Ayer estuve en casa.', 'yesterday = ayer; was = estuve.'),
+      f(
+        "Tomorrow I'm going to the city.",
+        'Mañana voy a la ciudad.',
+        "I'm going to = voy a (plan cercano).",
+      ),
+      f('I worked yesterday.', 'Ayer trabajé.', 'Pasado simple: work → worked.'),
+      f(
+        'Would you like to come this weekend?',
+        '¿Quieres venir este fin de semana?',
+        'Would you like…? = invitación amable.',
+      ),
+      f('I have to go shopping today.', 'Hoy tengo que ir a comprar.', 'have to = tener que.'),
+    ],
+    B1: [
+      f(
+        "I've worked here for two years.",
+        'Trabajo aquí desde hace dos años.',
+        'for + duración; present perfect.',
+      ),
+      f(
+        'In my opinion, that is important.',
+        'En mi opinión, eso es importante.',
+        'Fórmula fija para opinar.',
+      ),
+      f(
+        'Could you help me, please?',
+        '¿Podría ayudarme, por favor?',
+        'Could you…? = petición cortés.',
+      ),
+      f(
+        'When I was little, I lived in Cuba.',
+        'Cuando era pequeño, vivía en Cuba.',
+        'when I was little = cuando era pequeño.',
+      ),
+      f('I decided to take the course.', 'Decidí hacer el curso.', 'decide to + infinitivo.'),
+    ],
+    B2: [
+      f(
+        'On the one hand it is expensive; on the other, it saves time.',
+        'Por un lado es caro; por otro, ahorra tiempo.',
+        'on the one hand… on the other…',
+      ),
+      f(
+        'If I had more time, I would read more.',
+        'Si tuviera más tiempo, leería más.',
+        'Segundo condicional: if + pasado, would.',
+      ),
+      f('It depends on the situation.', 'Depende de la situación.', 'depend on = depender de.'),
+      f(
+        'Although it was raining, we went for a walk.',
+        'Aunque llovía, salimos a pasear.',
+        'although = aunque.',
+      ),
+      f(
+        'It is important to protect the environment.',
+        'Es importante proteger el medio ambiente.',
+        'It is important to + infinitivo.',
+      ),
+    ],
+    C1: [
+      f(
+        'It cannot be denied that practice helps.',
+        'No se puede negar que practicar ayuda.',
+        'Registro formal: it cannot be denied that…',
+      ),
+      f(
+        'With regard to the costs, that makes sense.',
+        'En cuanto a los costes, eso tiene sentido.',
+        'with regard to = en cuanto a (formal).',
+      ),
+      f(
+        'That is likely to be true.',
+        'Eso probablemente sea cierto.',
+        'be likely to = ser probable.',
+      ),
+      f(
+        'The more you practise, the more confident you become.',
+        'Cuanto más practicas, más seguridad ganas.',
+        'the more… the more…',
+      ),
+      f(
+        'This is a matter of a misunderstanding.',
+        'Se trata de un malentendido.',
+        'a matter of = una cuestión de.',
+      ),
+    ],
+    C2: [
+      f('Well, I never!', '¡Vaya! / ¡No me lo creo!', 'Exclamación británica de sorpresa.'),
+      f('Practice makes perfect.', 'La práctica hace al maestro.', 'Refrán clásico inglés.'),
+      f('You hit the nail on the head.', 'Diste en el clavo.', 'Idioma: acertar de pleno.'),
+      f(
+        'In short, we carry on.',
+        'En resumen, seguimos adelante.',
+        'in short = en pocas palabras.',
+      ),
+      f(
+        'It sent shivers down my spine.',
+        'Me dio escalofríos / me llegó muy hondo.',
+        'Idioma para algo que te afecta mucho.',
+      ),
+    ],
+  },
+  fr: {
+    A2: [
+      f(
+        "Hier, j'étais à la maison.",
+        'Ayer estuve en casa.',
+        'hier = ayer; imparfait para el fondo.',
+      ),
+      f(
+        'Demain, je vais en ville.',
+        'Mañana voy a la ciudad.',
+        'demain = mañana; aller au présent con valor de futuro.',
+      ),
+      f("Hier, j'ai travaillé.", 'Ayer trabajé.', 'Passé composé: avoir + participio.'),
+      f(
+        'Tu veux venir ce week-end ?',
+        '¿Quieres venir este fin de semana?',
+        'Invitación directa e informal.',
+      ),
+      f(
+        "Je dois faire les courses aujourd'hui.",
+        'Hoy tengo que ir a comprar.',
+        'devoir = tener que; faire les courses = hacer la compra.',
+      ),
+    ],
+    B1: [
+      f(
+        'Je travaille ici depuis deux ans.',
+        'Trabajo aquí desde hace dos años.',
+        'depuis + presente = desde hace.',
+      ),
+      f(
+        "À mon avis, c'est important.",
+        'En mi opinión, eso es importante.',
+        'à mon avis = en mi opinión.',
+      ),
+      f(
+        "Pourriez-vous m'aider, s'il vous plaît ?",
+        '¿Podría ayudarme, por favor?',
+        'Conditionnel de cortesía.',
+      ),
+      f(
+        "Quand j'étais petit, j'habitais à Cuba.",
+        'Cuando era pequeño, vivía en Cuba.',
+        'Imparfait para recuerdos.',
+      ),
+      f("J'ai décidé de suivre le cours.", 'Decidí hacer el curso.', 'décider de + infinitivo.'),
+    ],
+    B2: [
+      f(
+        "D'une part c'est cher, d'autre part ça fait gagner du temps.",
+        'Por un lado es caro; por otro, ahorra tiempo.',
+        "d'une part… d'autre part…",
+      ),
+      f(
+        "Si j'avais plus de temps, je lirais davantage.",
+        'Si tuviera más tiempo, leería más.',
+        'Si + imparfait → conditionnel.',
+      ),
+      f(
+        'Cela dépend de la situation.',
+        'Eso depende de la situación.',
+        'dépendre de = depender de.',
+      ),
+      f(
+        'Bien qu’il pleuve, nous sommes sortis nous promener.',
+        'Aunque llueve, salimos a pasear.',
+        'bien que + subjuntivo.',
+      ),
+      f(
+        "Il est important de protéger l'environnement.",
+        'Es importante proteger el medio ambiente.',
+        'Il est important de + infinitivo.',
+      ),
+    ],
+    C1: [
+      f(
+        "On ne peut nier que l'entraînement aide.",
+        'No se puede negar que practicar ayuda.',
+        'Registro formal.',
+      ),
+      f(
+        'En ce qui concerne les coûts, cela a du sens.',
+        'En cuanto a los costes, eso tiene sentido.',
+        'en ce qui concerne = en cuanto a.',
+      ),
+      f(
+        "C'est probablement vrai.",
+        'Eso probablemente sea cierto.',
+        'probablement = probablemente.',
+      ),
+      f(
+        "Plus on s'entraîne, plus on prend confiance.",
+        'Cuanto más practicas, más seguridad ganas.',
+        'plus… plus… = cuanto más… más.',
+      ),
+      f(
+        "Il s'agit d'un malentendu.",
+        'Se trata de un malentendido.',
+        "il s'agit de = se trata de.",
+      ),
+    ],
+    C2: [
+      f('Eh bien, ça alors !', '¡Vaya! / ¡No me lo creo!', 'Exclamación coloquial de sorpresa.'),
+      f(
+        "C'est en forgeant qu'on devient forgeron.",
+        'La práctica hace al maestro.',
+        'Refrán clásico francés.',
+      ),
+      f('Tu as mis le doigt dessus.', 'Diste en el clavo.', 'Idioma: acertar de pleno.'),
+      f('Bref, on continue.', 'En resumen, seguimos adelante.', 'bref = en pocas palabras.'),
+      f(
+        "Ça m'a donné des frissons.",
+        'Me dio escalofríos / me llegó muy hondo.',
+        'Idioma para algo que te afecta mucho.',
+      ),
+    ],
+  },
+  it: {
+    A2: [
+      f('Ieri ero a casa.', 'Ayer estuve en casa.', 'ieri = ayer; imperfetto para el fondo.'),
+      f(
+        'Domani vado in città.',
+        'Mañana voy a la ciudad.',
+        'domani = mañana; presente con valor de futuro.',
+      ),
+      f('Ieri ho lavorato.', 'Ayer trabajé.', 'Passato prossimo: avere + participio.'),
+      f(
+        'Vuoi venire questo fine settimana?',
+        '¿Quieres venir este fin de semana?',
+        'Invitación directa e informal.',
+      ),
+      f(
+        'Oggi devo fare la spesa.',
+        'Hoy tengo que ir a comprar.',
+        'dovere = tener que; fare la spesa = hacer la compra.',
+      ),
+    ],
+    B1: [
+      f(
+        'Lavoro qui da due anni.',
+        'Trabajo aquí desde hace dos años.',
+        'da + presente = desde hace.',
+      ),
+      f(
+        'Secondo me, è importante.',
+        'En mi opinión, eso es importante.',
+        'secondo me = en mi opinión.',
+      ),
+      f(
+        'Potrebbe aiutarmi, per favore?',
+        '¿Podría ayudarme, por favor?',
+        'Condizionale de cortesía.',
+      ),
+      f(
+        'Quando ero piccolo, abitavo a Cuba.',
+        'Cuando era pequeño, vivía en Cuba.',
+        'Imperfetto para recuerdos.',
+      ),
+      f('Ho deciso di seguire il corso.', 'Decidí hacer el curso.', 'decidere di + infinitivo.'),
+    ],
+    B2: [
+      f(
+        'Da un lato è caro, dall’altro fa risparmiare tempo.',
+        'Por un lado es caro; por otro, ahorra tiempo.',
+        'da un lato… dall’altro…',
+      ),
+      f(
+        'Se avessi più tempo, leggerei di più.',
+        'Si tuviera más tiempo, leería más.',
+        'Se + congiuntivo → condizionale.',
+      ),
+      f('Dipende dalla situazione.', 'Depende de la situación.', 'dipendere da = depender de.'),
+      f(
+        'Anche se pioveva, siamo usciti a passeggiare.',
+        'Aunque llovía, salimos a pasear.',
+        'anche se = aunque.',
+      ),
+      f(
+        "È importante proteggere l'ambiente.",
+        'Es importante proteger el medio ambiente.',
+        'È importante + infinitivo.',
+      ),
+    ],
+    C1: [
+      f(
+        'Non si può negare che la pratica aiuti.',
+        'No se puede negar que practicar ayuda.',
+        'Congiuntivo tras negación formal.',
+      ),
+      f(
+        'Per quanto riguarda i costi, ha senso.',
+        'En cuanto a los costes, eso tiene sentido.',
+        'per quanto riguarda = en cuanto a.',
+      ),
+      f('Probabilmente è vero.', 'Eso probablemente sea cierto.', 'probabilmente = probablemente.'),
+      f(
+        'Più ci si allena, più si acquista sicurezza.',
+        'Cuanto más practicas, más seguridad ganas.',
+        'più… più… = cuanto más… más.',
+      ),
+      f(
+        'Si tratta di un malinteso.',
+        'Se trata de un malentendido.',
+        'si tratta di = se trata de.',
+      ),
+    ],
+    C2: [
+      f('Ma guarda un po’!', '¡Vaya! / ¡No me lo creo!', 'Exclamación coloquial de sorpresa.'),
+      f(
+        'La pratica rende perfetti.',
+        'La práctica hace al maestro.',
+        'Refrán muy usado en italiano.',
+      ),
+      f('Hai colto nel segno.', 'Diste en el clavo.', 'Idioma: acertar de pleno.'),
+      f(
+        'Insomma, andiamo avanti.',
+        'En resumen, seguimos adelante.',
+        'insomma = en pocas palabras.',
+      ),
+      f(
+        'Mi ha fatto venire i brividi.',
+        'Me dio escalofríos / me llegó muy hondo.',
+        'Idioma para algo que te afecta mucho.',
+      ),
+    ],
+  },
+  pt: {
+    A2: [
+      f(
+        'Ontem eu estava em casa.',
+        'Ayer estuve en casa.',
+        'ontem = ayer; imperfeito para el fondo.',
+      ),
+      f('Amanhã vou à cidade.', 'Mañana voy a la ciudad.', 'amanhã = mañana.'),
+      f('Ontem eu trabalhei.', 'Ayer trabajé.', 'Pretérito perfeito: trabalhei.'),
+      f(
+        'Você quer vir neste fim de semana?',
+        '¿Quieres venir este fin de semana?',
+        'Invitación directa.',
+      ),
+      f(
+        'Hoje preciso fazer compras.',
+        'Hoy tengo que ir a comprar.',
+        'precisar = necesitar/tener que.',
+      ),
+    ],
+    B1: [
+      f(
+        'Trabalho aqui há dois anos.',
+        'Trabajo aquí desde hace dos años.',
+        'há + tiempo = desde hace.',
+      ),
+      f(
+        'Na minha opinião, isso é importante.',
+        'En mi opinión, eso es importante.',
+        'na minha opinião = en mi opinión.',
+      ),
+      f(
+        'Você poderia me ajudar, por favor?',
+        '¿Podría ayudarme, por favor?',
+        'Futuro do pretérito de cortesía.',
+      ),
+      f(
+        'Quando eu era pequeno, morava em Cuba.',
+        'Cuando era pequeño, vivía en Cuba.',
+        'Imperfeito para recuerdos.',
+      ),
+      f('Decidi fazer o curso.', 'Decidí hacer el curso.', 'decidir + infinitivo.'),
+    ],
+    B2: [
+      f(
+        'Por um lado é caro; por outro, economiza tempo.',
+        'Por un lado es caro; por otro, ahorra tiempo.',
+        'por um lado… por outro…',
+      ),
+      f(
+        'Se eu tivesse mais tempo, leria mais.',
+        'Si tuviera más tiempo, leería más.',
+        'Se + imperfeito do subjuntivo → condicional.',
+      ),
+      f('Depende da situação.', 'Depende de la situación.', 'depender de = depender de.'),
+      f(
+        'Embora estivesse chovendo, saímos para passear.',
+        'Aunque llovía, salimos a pasear.',
+        'embora + subjuntivo.',
+      ),
+      f(
+        'É importante proteger o meio ambiente.',
+        'Es importante proteger el medio ambiente.',
+        'É importante + infinitivo.',
+      ),
+    ],
+    C1: [
+      f(
+        'Não se pode negar que a prática ajuda.',
+        'No se puede negar que practicar ayuda.',
+        'Registro formal.',
+      ),
+      f(
+        'No que diz respeito aos custos, isso faz sentido.',
+        'En cuanto a los costes, eso tiene sentido.',
+        'no que diz respeito a = en cuanto a.',
+      ),
+      f(
+        'Provavelmente é verdade.',
+        'Eso probablemente sea cierto.',
+        'provavelmente = probablemente.',
+      ),
+      f(
+        'Quanto mais se pratica, mais confiança se ganha.',
+        'Cuanto más practicas, más seguridad ganas.',
+        'quanto mais… mais…',
+      ),
+      f(
+        'Trata-se de um mal-entendido.',
+        'Se trata de un malentendido.',
+        'trata-se de = se trata de.',
+      ),
+    ],
+    C2: [
+      f('Ora, vejam só!', '¡Vaya! / ¡No me lo creo!', 'Exclamación coloquial de sorpresa.'),
+      f(
+        'A prática leva à perfeição.',
+        'La práctica hace al maestro.',
+        'Refrán muy usado en portugués.',
+      ),
+      f('Você acertou em cheio.', 'Diste en el clavo.', 'Idioma: acertar de pleno.'),
+      f(
+        'Em resumo, vamos em frente.',
+        'En resumen, seguimos adelante.',
+        'em resumo = en pocas palabras.',
+      ),
+      f(
+        'Isso me deu arrepios.',
+        'Me dio escalofríos / me llegó muy hondo.',
+        'Idioma para algo que te afecta mucho.',
+      ),
+    ],
+  },
+};

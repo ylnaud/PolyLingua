@@ -1,0 +1,457 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import SpeakButton from '../../../../components/SpeakButton.astro';
+
+// Capítulo 1 guiado A1 (alemán explicado en español): frases reales primero.
+// Contenido original de Frasuna. No sustituye ninguna lección: enlaza a la
+// lección completa de saludos al final y no toca progreso ni backups.
+const frases = [
+  { de: 'Hallo!', es: '¡Hola!', nota: 'Sirve a cualquier hora. Es tu saludo seguro.' },
+  { de: 'Guten Morgen!', es: '¡Buenos días!', nota: 'Por la mañana, hasta media mañana.' },
+  { de: 'Guten Tag!', es: '¡Buen día!', nota: 'Durante el día, un poco más formal.' },
+  {
+    de: 'Guten Abend!',
+    es: '¡Buenas tardes/noches!',
+    nota: 'Al caer la tarde y por la noche al llegar.',
+  },
+  { de: 'Gute Nacht!', es: '¡Buenas noches!', nota: 'Solo para despedirte e ir a dormir.' },
+  {
+    de: 'Ich heiße Ana.',
+    es: 'Me llamo Ana.',
+    nota: 'Cambia Ana por tu nombre. Ich heiße… = me llamo…',
+  },
+  {
+    de: 'Wie heißt du?',
+    es: '¿Cómo te llamas?',
+    nota: 'Para preguntar el nombre a alguien de confianza.',
+  },
+  { de: 'Freut mich!', es: '¡Encantado/a!', nota: 'Lo dices después de presentarte.' },
+];
+const orden = ['Ich', 'heiße', 'Ana'];
+const quiz = [
+  {
+    q: 'Llegas por la mañana. ¿Qué dices?',
+    opts: ['Gute Nacht!', 'Guten Morgen!', 'Tschüss!'],
+    ok: 1,
+  },
+  {
+    q: '¿Cómo preguntas el nombre?',
+    opts: ['Wie heißt du?', 'Wo bist du?', 'Was ist das?'],
+    ok: 0,
+  },
+  {
+    q: '«Ich heiße Luis» significa…',
+    opts: ['Soy de Luis.', 'Me llamo Luis.', 'Busco a Luis.'],
+    ok: 1,
+  },
+];
+---
+
+<BaseLayout
+  title="Capítulo 1: Saludos y presentaciones en alemán A1 gratis"
+  description="Empieza alemán A1 con frases reales: hola, buenos días, buenas noches, decir tu nombre y preguntar el nombre. Escucha, repite, ordena palabras y haz la mini prueba."
+  path="/es/de/a1/empezar"
+  siloContext={{
+    userLang: 'es',
+    targetLang: 'de',
+    restPath: '/a1/empezar',
+    breadcrumbs: [
+      { name: 'Idiomas', href: '/es/' },
+      { name: 'Alemán', href: '/es/de/' },
+      { name: 'A1', href: '/es/de/a1/' },
+      { name: 'Capítulo 1', href: '/es/de/a1/empezar/' },
+    ],
+  }}
+>
+  <main class="container cap" data-lang="de-DE">
+    <header class="card cap-hero">
+      <p class="eyebrow">🇩🇪 Alemán A1 · Capítulo 1 · Gratis</p>
+      <h1>Saludos y presentaciones</h1>
+      <p>
+        Nada de palabras sueltas: hoy sales diciendo frases reales. Escucha cada frase, repítela en
+        voz alta y después practica.
+      </p>
+      <p class="cap-progress" data-cap-progress aria-live="polite"></p>
+      <p class="frase-grande" lang="de">Hallo! <span>¡Hola!</span></p>
+      <nav aria-label="Ruta del capítulo 1">
+        <ol class="ruta">
+          <li><a href="#paso1">👋 Hallo! Saludos</a></li>
+          <li><a href="#paso1">🙋 Presentarte</a></li>
+          <li><a href="#paso1">❓ Preguntar por el nombre</a></li>
+          <li><a href="#paso2">🧩 Practicar: ordena la frase</a></li>
+          <li><a href="#paso3">🗣️ Decir tu nombre</a></li>
+          <li><a href="#paso4">🏁 Prueba de control</a></li>
+        </ol>
+      </nav>
+      <p>
+        <small
+          >Las explicaciones largas y la gramática quedan como extra para después, en las lecciones
+          completas.</small
+        >
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="paso1">
+      <h2 id="paso1">1 · Escucha y repite</h2>
+      <p>Toca 🔊, escucha y repite en voz alta. Sin prisa.</p>
+      <ul class="frases">
+        {
+          frases.map((f) => (
+            <li>
+              <div>
+                <strong lang="de">{f.de}</strong>
+                <span>{f.es}</span>
+                <small>{f.nota}</small>
+              </div>
+              <SpeakButton text={f.de} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="paso2">
+      <h2 id="paso2">2 · Ordena la frase</h2>
+      <p>«Me llamo Ana» en alemán. Toca las palabras en orden.</p>
+      <p class="orden-salida" data-orden-salida aria-live="polite">…</p>
+      <div class="orden-btns">
+        {
+          [...orden].reverse().map((w) => (
+            <button type="button" class="btn btn-ghost" data-palabra={w}>
+              {w}
+            </button>
+          ))
+        }
+        <button type="button" class="btn btn-ghost" data-orden-reset>Empezar de nuevo</button>
+      </div>
+      <p data-orden-msg aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="paso3">
+      <h2 id="paso3">3 · Preséntate tú</h2>
+      <label for="tu-nombre">Tu nombre</label>
+      <div class="nombre-fila">
+        <input
+          id="tu-nombre"
+          data-nombre
+          type="text"
+          autocomplete="given-name"
+          placeholder="Ej.: Duanly"
+        />
+        <button type="button" class="btn btn-primary" data-presentarme>Escuchar mi frase</button>
+      </div>
+      <p class="mi-frase" data-mi-frase lang="de" aria-live="polite"></p>
+      <p><small>Tu nombre se queda en tu teléfono, no se envía a ningún sitio.</small></p>
+    </section>
+
+    <section class="card" aria-labelledby="paso-dialogo">
+      <h2 id="paso-dialogo">3b · Diálogo: repite las mismas frases</h2>
+      <p>Pocas frases, muchas veces. Lee en voz alta, escucha y vuelve a empezar: así se quedan.</p>
+      <ol class="dialogo" data-lang="de-DE">
+        <li><span>— Hallo! Wie heißt du?</span><SpeakButton text="Hallo! Wie heißt du?" /></li>
+        <li>
+          <span>— Hallo! Ich heiße Ana. Und du?</span><SpeakButton
+            text="Hallo! Ich heiße Ana. Und du?"
+          />
+        </li>
+        <li>
+          <span>— Ich heiße Luis. Freut mich!</span><SpeakButton
+            text="Ich heiße Luis. Freut mich!"
+          />
+        </li>
+        <li>
+          <span>— Freut mich auch! Guten Tag!</span><SpeakButton
+            text="Freut mich auch! Guten Tag!"
+          />
+        </li>
+      </ol>
+      <div class="orden-btns">
+        <button type="button" class="btn btn-primary" data-dialogo-escuchar
+          >▶ Escuchar el diálogo</button
+        >
+        <button type="button" class="btn btn-ghost" data-minuto>⏱ Práctica de 1 minuto</button>
+      </div>
+      <p data-minuto-msg aria-live="polite"></p>
+      <p>
+        <small>
+          En la práctica de 1 minuto: preséntate en voz alta una y otra vez («Hallo! Ich heiße…»)
+          hasta que suene el aviso. Cambia solo el nombre cada vez.
+        </small>
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="paso4">
+      <h2 id="paso4">4 · Mini prueba de control</h2>
+      {
+        quiz.map((item, i) => (
+          <fieldset class="quiz" data-quiz={i} data-ok={item.ok}>
+            <legend>{item.q}</legend>
+            {item.opts.map((o, j) => (
+              <button
+                type="button"
+                class="btn btn-ghost quiz-opt"
+                data-opt={j}
+                lang={j === item.ok ? 'de' : undefined}
+              >
+                {o}
+              </button>
+            ))}
+            <p data-quiz-msg aria-live="polite" />
+          </fieldset>
+        ))
+      }
+      <p class="cap-final" data-cap-final aria-live="polite"></p>
+      <div class="cap-links">
+        <a class="btn btn-primary" href="/es/de/a1/saludos-presentarse/"
+          >Lección completa de saludos →</a
+        >
+        <a class="btn btn-ghost" href="/es/de/a1/">Ver todo el A1</a>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .cap {
+      display: grid;
+      gap: 1rem;
+      padding-block: 1rem 2rem;
+      max-width: 760px;
+    }
+    .cap .card {
+      padding: 1.25rem;
+    }
+    .frases {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .frases li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .frases strong {
+      display: block;
+      font-size: 1.15rem;
+    }
+    .frases span {
+      display: block;
+    }
+    .frases small {
+      color: var(--muted, inherit);
+    }
+    .orden-salida {
+      font-size: 1.3rem;
+      font-weight: 700;
+      min-height: 1.6em;
+    }
+    .orden-btns,
+    .cap-links,
+    .nombre-fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .orden-btns .btn,
+    .quiz-opt {
+      min-height: 48px;
+    }
+    .nombre-fila input {
+      flex: 1 1 180px;
+      min-height: 48px;
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .mi-frase {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .quiz {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 0 0 0.8rem;
+      padding: 1rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .quiz-opt[aria-pressed='true'] {
+      outline: 3px solid var(--accent);
+    }
+    .frase-grande {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 0.5rem 0;
+    }
+    .frase-grande span {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .ruta {
+      list-style: none;
+      padding: 0 0 0 1.2rem;
+      display: grid;
+      gap: 0.4rem;
+      border-left: 3px dotted var(--border);
+    }
+    .dialogo {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .dialogo li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.1rem;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .dialogo li:nth-child(even) {
+      margin-left: 2rem;
+    }
+    .ruta a {
+      display: inline-block;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      min-height: 44px;
+    }
+    .cap-progress:empty,
+    .cap-final:empty {
+      display: none;
+    }
+  </style>
+
+  <script>
+    import { speak } from '../../../../lib/sound';
+    const KEY = 'frasuna-a1-cap1-v1';
+    const done = () => {
+      try {
+        return JSON.parse(localStorage.getItem(KEY) || '{}');
+      } catch {
+        return {};
+      }
+    };
+    const save = (patch: Record<string, boolean>) => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ ...done(), ...patch }));
+      } catch {}
+      render();
+    };
+    const render = () => {
+      const d = done();
+      const n = ['orden', 'nombre', 'quiz'].filter((k) => d[k]).length;
+      const p = document.querySelector('[data-cap-progress]');
+      if (p) p.textContent = n ? `Capítulo 1: ${n} de 3 prácticas hechas ✓` : '';
+      const f = document.querySelector('[data-cap-final]');
+      if (f && n === 3)
+        f.textContent = '🎉 ¡Capítulo 1 completado! Ya sabes saludar y presentarte.';
+    };
+    // Ordenar palabras
+    const esperado = ['Ich', 'heiße', 'Ana'];
+    let elegido: string[] = [];
+    const salida = document.querySelector('[data-orden-salida]');
+    const msg = document.querySelector('[data-orden-msg]');
+    document.querySelectorAll<HTMLButtonElement>('[data-palabra]').forEach((b) =>
+      b.addEventListener('click', () => {
+        if (b.disabled) return;
+        elegido.push(b.dataset.palabra || '');
+        b.disabled = true;
+        if (salida) salida.textContent = elegido.join(' ');
+        if (elegido.length === esperado.length) {
+          const bien = elegido.every((w, i) => w === esperado[i]);
+          if (msg)
+            msg.textContent = bien
+              ? '✓ ¡Eso es! Ich heiße Ana.'
+              : 'Casi. Toca «Empezar de nuevo» y prueba otra vez.';
+          if (bien) {
+            speak('Ich heiße Ana.', 'de-DE');
+            save({ orden: true });
+          }
+        }
+      }),
+    );
+    document.querySelector('[data-orden-reset]')?.addEventListener('click', () => {
+      elegido = [];
+      if (salida) salida.textContent = '…';
+      if (msg) msg.textContent = '';
+      document
+        .querySelectorAll<HTMLButtonElement>('[data-palabra]')
+        .forEach((b) => (b.disabled = false));
+    });
+    // Presentarse
+    document.querySelector('[data-presentarme]')?.addEventListener('click', () => {
+      const input = document.querySelector<HTMLInputElement>('[data-nombre]');
+      const nombre = (input?.value || '').trim().slice(0, 40);
+      const out = document.querySelector('[data-mi-frase]');
+      if (!nombre) {
+        if (out) out.textContent = 'Escribe tu nombre primero.';
+        return;
+      }
+      const frase = `Hallo! Ich heiße ${nombre}. Freut mich!`;
+      if (out) out.textContent = frase;
+      speak(frase, 'de-DE');
+      save({ nombre: true });
+    });
+    // Quiz
+    const aciertos = new Set<number>();
+    document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((box) => {
+      const ok = Number(box.dataset.ok);
+      const idx = Number(box.dataset.quiz);
+      box.querySelectorAll<HTMLButtonElement>('[data-opt]').forEach((b) =>
+        b.addEventListener('click', () => {
+          box
+            .querySelectorAll('[data-opt]')
+            .forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          const m = box.querySelector('[data-quiz-msg]');
+          const bien = Number(b.dataset.opt) === ok;
+          if (m) m.textContent = bien ? '✓ Correcto.' : 'No es esa. Prueba otra.';
+          if (bien) aciertos.add(idx);
+          else aciertos.delete(idx);
+          if (aciertos.size === 3) save({ quiz: true });
+        }),
+      );
+    });
+    // Diálogo en bucle + práctica de 1 minuto
+    document.querySelector('[data-dialogo-escuchar]')?.addEventListener('click', () => {
+      speak(
+        'Hallo! Wie heißt du? Hallo! Ich heiße Ana. Und du? Ich heiße Luis. Freut mich! Freut mich auch! Guten Tag!',
+        'de-DE',
+      );
+    });
+    let minutoTimer: ReturnType<typeof setInterval> | undefined;
+    document.querySelector('[data-minuto]')?.addEventListener('click', () => {
+      const m = document.querySelector('[data-minuto-msg]');
+      let quedan = 60;
+      clearInterval(minutoTimer);
+      if (m) m.textContent = `⏱ ${quedan}s — preséntate en voz alta, otra vez y otra vez…`;
+      minutoTimer = setInterval(() => {
+        quedan -= 1;
+        if (m)
+          m.textContent =
+            quedan > 0
+              ? `⏱ ${quedan}s — sigue: «Hallo! Ich heiße…»`
+              : '🎉 ¡Minuto cumplido! Esa frase ya es tuya.';
+        if (quedan <= 0) {
+          clearInterval(minutoTimer);
+          speak('Hallo! Ich heiße Ana. Freut mich!', 'de-DE');
+          save({ nombre: true });
+        }
+      }, 1000);
+    });
+    render();
+  </script>
+</BaseLayout>

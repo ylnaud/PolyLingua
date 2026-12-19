@@ -196,6 +196,15 @@ const structuredData = {
     </aside>
 
     <div class="level-path">
+      {
+        userLang === 'es' && targetLang === 'de' && level === 'a1' && (
+          <p class="desc">
+            👋 <strong>¿Empiezas de cero?</strong> Haz primero el{' '}
+            <a href="/es/de/a1/empezar/">Capítulo 1: Saludos y presentaciones</a> — frases reales,
+            con audio y mini prueba, gratis.
+          </p>
+        )
+      }
       {lessons.length === 0 && <p class="empty">{dict.silo.nivelVacio}</p>}
 
       {

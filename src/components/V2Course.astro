@@ -1,5 +1,6 @@
 ---
 import {
+  CAPITULOS_NIVEL_V2,
   CAPITULOS_V2,
   CURSOS_V2,
   FRASES_NIVEL_V2,
@@ -29,15 +30,14 @@ const leccionesDeCap = (prefijo: string) => [
   { id: `${prefijo}-prueba`, emoji: '🏁', titulo: 'Prueba de control' },
 ];
 const capitulosA1 = [
-  { n: 1, titulo: 'Saludos y presentaciones', lecciones: leccionesCap1, jugable: true },
+  { n: 1, titulo: 'Saludos y presentaciones', lecciones: leccionesCap1 },
   ...(CAPITULOS_V2[curso.code] ?? []).map((cap) => ({
     n: cap.n,
     titulo: cap.titulo,
     lecciones: leccionesDeCap(`cap${cap.n}`),
-    jugable: true,
   })),
 ];
-// Cada nivel A2-C2: Capítulo 1 jugable + capítulos 2-4 visibles en la ruta.
+// Cada nivel A2-C2: capítulos 1-4 jugables, con candado en orden.
 const niveles = NIVELES_V2.map((nivel) => ({
   nivel,
   capitulos:
@@ -46,20 +46,27 @@ const niveles = NIVELES_V2.map((nivel) => ({
       : (TEMAS_NIVEL_V2[nivel] ?? []).map((titulo, i) => ({
           n: i + 1,
           titulo,
-          lecciones: i === 0 ? leccionesDeCap(`${nivel.toLowerCase()}-cap1`) : [],
-          jugable: i === 0,
+          lecciones: leccionesDeCap(`${nivel.toLowerCase()}-cap${i + 1}`),
         })),
 }));
-// Datos para el motor: capítulos A1 2-4 (ids de siempre) + cap. 1 de A2-C2.
+// Datos para el motor: capítulos A1 2-4 (ids de siempre) + capítulos 1-4
+// de A2-C2 (el cap. 1 conserva su id y su progreso guardado).
 const datosCapitulos = [
   ...(CAPITULOS_V2[curso.code] ?? []).map((cap) => ({ ...cap, prefijo: `cap${cap.n}` })),
-  ...NIVELES_V2.filter((n) => n !== 'A1').map((nivel) => ({
-    n: 1,
-    titulo: TEMAS_NIVEL_V2[nivel]![0]!,
-    frases: FRASES_NIVEL_V2[curso.code]?.[nivel] ?? [],
-    prefijo: `${nivel.toLowerCase()}-cap1`,
-    nivel,
-  })),
+  ...NIVELES_V2.filter((n) => n !== 'A1').flatMap((nivel) => [
+    {
+      n: 1,
+      titulo: TEMAS_NIVEL_V2[nivel]![0]!,
+      frases: FRASES_NIVEL_V2[curso.code]?.[nivel] ?? [],
+      prefijo: `${nivel.toLowerCase()}-cap1`,
+      nivel,
+    },
+    ...(CAPITULOS_NIVEL_V2[curso.code]?.[nivel] ?? []).map((cap) => ({
+      ...cap,
+      prefijo: `${nivel.toLowerCase()}-cap${cap.n}`,
+      nivel,
+    })),
+  ]),
 ];
 ---
 
@@ -69,28 +76,42 @@ const datosCapitulos = [
   data-curso={JSON.stringify(curso)}
   data-capitulos={JSON.stringify(datosCapitulos)}
 >
-  <nav class="v2-selector" aria-label="Elegir versión de Frasuna">
-    <a href={`/es/${curso.code}/a1/`}>Versión 1</a>
-    <a href={`/es/${curso.code}/v2/`} aria-current="page" class="activo">Versión 2 ✨</a>
-  </nav>
-  <nav class="v2-idiomas" aria-label="Versión 2 en otros idiomas">
-    {
-      CURSOS_V2.map((c) => (
-        <a href={`/es/${c.code}/v2/`} aria-current={c.code === curso.code ? 'page' : undefined}>
-          {c.flag} {c.nombre}
-        </a>
-      ))
-    }
-  </nav>
-
   <!-- Ruta por capítulos -->
   <section data-vista-ruta>
     <header class="v2-hero">
-      <p class="eyebrow">{curso.flag} {curso.nombre} · Versión 2 · A1 a C2 · Gratis</p>
-      <h1>Tu ruta, capítulo a capítulo</h1>
-      <p>Frases reales desde la primera pantalla. Pocas frases, repetidas hasta que sean tuyas.</p>
+      <p class="eyebrow">{curso.flag} {curso.nombre} · Niveles A1 a C2</p>
+      <h1>Aprende {curso.nombre.toLowerCase()} capítulo a capítulo</h1>
+      <p class="v2-hero-sub">
+        Frases reales desde la primera pantalla, una tarea cada vez y repetición hasta que sean
+        tuyas. Cada capítulo se desbloquea al aprobar su prueba de control.
+      </p>
       <p class="v2-progreso" data-progreso aria-live="polite"></p>
+      <p class="v2-elige">Elige idioma</p>
+      <nav class="v2-idiomas" aria-label="Elige idioma">
+        {
+          CURSOS_V2.map((c) => (
+            <a href={`/es/${c.code}/v2/`} aria-current={c.code === curso.code ? 'page' : undefined}>
+              <span aria-hidden="true">{c.flag}</span> {c.nombre}
+            </a>
+          ))
+        }
+      </nav>
+      <button type="button" class="btn btn-primary v2-continuar-ruta" data-continuar-ruta>
+        Continuar
+      </button>
     </header>
+
+    <a class="v2-premium" href="/premium/">
+      <span class="v2-premium-ico" aria-hidden="true">👑</span>
+      <span class="v2-premium-texto">
+        <strong>Premium llega pronto</strong>
+        <small>
+          Beta gratuita: ahora puedes probar toda la ruta y no se cobra nada. Cuando Premium se
+          active, A1 y A2 seguirán gratis, el resto será Premium y quien pague no verá anuncios.
+        </small>
+      </span>
+      <span class="v2-premium-flecha" aria-hidden="true">→</span>
+    </a>
 
     <nav class="v2-niveles" aria-label="Elegir nivel">
       {
@@ -101,6 +122,7 @@ const datosCapitulos = [
             aria-pressed={nivel === 'A1' ? 'true' : 'false'}
           >
             {nivel}
+            <span class="v2-nivel-candado" data-nivel-candado aria-hidden="true" />
           </button>
         ))
       }
@@ -110,44 +132,44 @@ const datosCapitulos = [
       niveles.map(({ nivel, capitulos }) => (
         <div data-nivel-seccion={nivel} hidden={nivel !== 'A1'}>
           <p class="v2-nivel-nota">
-            Nivel {nivel}
-            {nivel === 'A1'
-              ? ' · Capítulos 1 a 4 jugables'
-              : ' · Capítulo 1 jugable, el resto viene pronto'}
+            Nivel {nivel} · Capítulos 1 a 4
+            {(nivel === 'B2' || nivel === 'C1' || nivel === 'C2') && ' · 👑 Premium próximamente'}
+            {nivel === 'B1' && ' · Gratis en beta; Premium próximamente'}
           </p>
           {capitulos.map((cap) => (
             <section class="capitulo" aria-labelledby={`cap-${nivel}-${cap.n}`}>
               <h2 id={`cap-${nivel}-${cap.n}`}>
                 Capítulo {cap.n} · {cap.titulo}
               </h2>
-              {cap.jugable ? (
-                <ol class="ruta">
-                  {cap.lecciones.map((lec) => (
-                    <li>
-                      <button
-                        type="button"
-                        class="nodo"
-                        data-leccion={lec.id}
-                        data-grupo={nivel}
-                        aria-label={`${nivel}, capítulo ${cap.n}, lección: ${lec.titulo}`}
+              <ol class="ruta">
+                {cap.lecciones.map((lec) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="nodo"
+                      data-leccion={lec.id}
+                      data-grupo={nivel}
+                      aria-label={`${nivel}, capítulo ${cap.n}, lección: ${lec.titulo}`}
+                    >
+                      <span
+                        class="nodo-circulo"
+                        data-nodo-circulo
+                        data-emoji={lec.emoji}
+                        aria-hidden="true"
                       >
-                        <span class="nodo-circulo" aria-hidden="true">
-                          {lec.emoji}
-                        </span>
-                        <span class="nodo-texto">
-                          <strong>
-                            {lec.id === 'hallo' ? `${curso.hola.frase} Saludos` : lec.titulo}
-                          </strong>
-                          <small data-nodo-estado>1 minuto</small>
-                        </span>
-                        <span class="nodo-check" data-nodo-check aria-hidden="true" />
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p class="cap-bloqueado">🔒 Próximamente en la Versión 2</p>
-              )}
+                        {lec.emoji}
+                      </span>
+                      <span class="nodo-texto">
+                        <strong>
+                          {lec.id === 'hallo' ? `${curso.hola.frase} Saludos` : lec.titulo}
+                        </strong>
+                        <small data-nodo-estado>1 minuto</small>
+                      </span>
+                      <span class="nodo-check" data-nodo-check aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ol>
             </section>
           ))}
         </div>
@@ -155,8 +177,9 @@ const datosCapitulos = [
     }
 
     <p class="v2-nota">
-      ¿Prefieres la de siempre? La <a href={`/es/${curso.code}/a1/`}>Versión 1</a> sigue igual, con todas
-      sus lecciones y tu progreso.
+      ¿Prefieres estudiar lección a lección? La
+      <a href={`/es/${curso.code}/a1/`}>ruta clásica de {curso.nombre.toLowerCase()}</a> sigue igual,
+      con todas sus lecciones y tu progreso.
     </p>
   </section>
 
@@ -202,10 +225,12 @@ const datosCapitulos = [
 </main>
 
 <style>
+  /* Ruta por capítulos: mismo hilo visual que el resto de Frasuna
+     (naranja de marca, Poppins en títulos, superficies y sombras globales). */
   .v2 {
-    max-width: 680px;
+    max-width: 720px;
     margin-inline: auto;
-    padding: 1rem 1rem 3rem;
+    padding: 0.75rem 1rem calc(var(--bottom-nav-h) + var(--bottom-nav-gap) + 2.5rem);
     box-sizing: border-box;
     width: 100%;
   }
@@ -214,137 +239,233 @@ const datosCapitulos = [
   .v2 *::after {
     box-sizing: border-box;
   }
-  .v2-selector {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-  }
-  .v2-selector a {
-    flex: 1;
-    text-align: center;
-    padding: 0.85rem 0.5rem;
-    min-height: 52px;
-    border: 2px solid var(--border);
-    border-radius: 999px;
-    font-weight: 700;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .v2-selector a.activo {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-  }
-  .v2-idiomas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-  }
-  .v2-idiomas a {
-    padding: 0.55rem 0.9rem;
-    min-height: 44px;
+  .v2-hero {
+    background: linear-gradient(180deg, var(--surface-raised-top), var(--surface-bottom));
     border: 1px solid var(--border);
-    border-radius: 999px;
-    text-decoration: none;
-    color: inherit;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    padding: 1.25rem 1.15rem 1.15rem;
   }
-  .v2-idiomas a[aria-current='page'] {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  .v2-hero .eyebrow {
+    margin: 0;
+    color: var(--accent-text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .v2-hero h1 {
-    font-size: clamp(1.7rem, 6vw, 2.4rem);
-    margin: 0.3rem 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.55rem, 6vw, 2.15rem);
+    line-height: 1.15;
+    margin: 0.4rem 0 0.5rem;
+  }
+  .v2-hero-sub {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 56ch;
+  }
+  .v2-progreso {
+    margin: 0.8rem 0 0;
+    font-weight: 700;
   }
   .v2-progreso:empty {
     display: none;
   }
-  .v2-progreso {
-    font-weight: 700;
+  .v2-elige {
+    margin: 1.1rem 0 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .v2-idiomas {
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .v2-idiomas::-webkit-scrollbar {
+    display: none;
+  }
+  .v2-idiomas a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 42px;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .v2-idiomas a[aria-current='page'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #221100;
+    font-weight: 800;
+  }
+  .v2-continuar-ruta {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 0.9rem;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .v2-premium {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 0.9rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--accent) 9%, var(--bg-card));
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+  }
+  .v2-premium-ico {
+    font-size: 1.5rem;
+    flex: 0 0 auto;
+  }
+  .v2-premium-texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .v2-premium-texto strong,
+  .v2-premium-texto small {
+    display: block;
+  }
+  .v2-premium-texto small {
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 0.15rem;
+  }
+  .v2-premium-flecha {
+    font-weight: 800;
+    color: var(--accent-text);
   }
   .v2-niveles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.4rem;
+    margin-top: 1.1rem;
   }
   .v2-niveles button {
-    flex: 1 1 3.5rem;
-    min-height: 52px;
-    padding: 0.7rem 0.4rem;
-    border: 2px solid var(--border);
-    border-radius: 14px;
-    background: none;
-    color: inherit;
+    min-height: 50px;
+    padding: 0.55rem 0.2rem;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--bg-card);
+    color: var(--text);
     font: inherit;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1rem;
     cursor: pointer;
+    box-shadow: var(--shadow-card);
   }
   .v2-niveles button[aria-pressed='true'] {
+    background: var(--accent);
     border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: #221100;
+  }
+  .v2-niveles button.bloqueado {
+    color: var(--text-muted);
+  }
+  .v2-nivel-candado {
+    font-size: 0.75rem;
+  }
+  [data-nivel-seccion='A1'] {
+    --nivel: #0f766e;
+  }
+  [data-nivel-seccion='A2'] {
+    --nivel: #16a34a;
+  }
+  [data-nivel-seccion='B1'] {
+    --nivel: #2563eb;
+  }
+  [data-nivel-seccion='B2'] {
+    --nivel: #7c3aed;
+  }
+  [data-nivel-seccion='C1'] {
+    --nivel: #db2777;
+  }
+  [data-nivel-seccion='C2'] {
+    --nivel: #d97706;
   }
   .v2-nivel-nota {
+    margin: 1.15rem 0 0;
     font-weight: 700;
-    margin: 1.25rem 0 0;
+    color: var(--text-muted);
   }
   .capitulo {
-    margin-top: 1.75rem;
+    margin-top: 1.4rem;
   }
   .capitulo h2 {
-    font-size: 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    margin: 0 0 0.65rem;
+    padding-left: 0.65rem;
+    border-left: 5px solid var(--nivel, var(--accent));
   }
   .ruta {
     list-style: none;
     margin: 0;
-    padding: 0 0 0 0.4rem;
+    padding: 0;
     display: grid;
-    gap: 0.25rem;
-    border-left: 3px dotted var(--border);
+    gap: 0.55rem;
   }
   .nodo {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.9rem;
     width: 100%;
-    min-height: 72px;
-    padding: 0.6rem 0.8rem;
-    background: none;
-    border: none;
+    min-height: 66px;
+    padding: 0.65rem 0.9rem;
+    background: linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
+    border: 1px solid var(--border);
     border-radius: 16px;
-    color: inherit;
+    box-shadow: var(--shadow-card);
+    color: var(--text);
     font: inherit;
     text-align: left;
     cursor: pointer;
   }
-  .nodo:hover:not(:disabled),
-  .nodo:focus-visible {
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  .nodo:hover:not(:disabled) {
+    box-shadow: var(--shadow-card-hover);
   }
   .nodo:disabled {
-    opacity: 0.55;
     cursor: not-allowed;
+  }
+  .nodo.bloqueada {
+    opacity: 0.62;
   }
   .nodo-circulo {
     flex: 0 0 auto;
-    width: 56px;
-    height: 56px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    border: 3px solid var(--accent);
+    border: 2px solid var(--nivel, var(--accent));
+    background: color-mix(in srgb, var(--nivel, var(--accent)) 14%, var(--bg-card));
     display: grid;
     place-items: center;
-    font-size: 1.5rem;
-    background: var(--bg-elevated, transparent);
+    font-size: 1.25rem;
+  }
+  .nodo.hecha {
+    border-color: var(--success-solid);
   }
   .nodo.hecha .nodo-circulo {
-    border-color: #2e9e5b;
+    border-color: var(--success-solid);
+    background: color-mix(in srgb, var(--success-solid) 16%, var(--bg-card));
   }
   .nodo-texto {
     flex: 1;
@@ -355,27 +476,20 @@ const datosCapitulos = [
     display: block;
     overflow-wrap: anywhere;
   }
+  .nodo-texto small {
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
   .nodo-check {
-    font-size: 1.3rem;
-    color: #2e9e5b;
+    font-size: 1.25rem;
+    color: var(--success);
     font-weight: 800;
   }
-  .cap-bloqueado {
-    padding: 0.9rem 1rem;
-    border: 1px dashed var(--border);
-    border-radius: 14px;
-    opacity: 0.8;
-  }
-  .cap-bloqueado.desbloqueado {
-    border-style: solid;
-    border-color: #2e9e5b;
-    opacity: 1;
-    font-weight: 700;
-  }
   .v2-nota {
-    margin-top: 2rem;
+    margin-top: 1.8rem;
+    color: var(--text-muted);
   }
-  /* Lección */
+  /* Lección: una tarea por pantalla, tarjeta protagonista */
   .lec-top {
     display: flex;
     align-items: center;
@@ -383,51 +497,61 @@ const datosCapitulos = [
   }
   .lec-salir {
     flex: 0 0 auto;
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    border: 2px solid var(--border);
-    background: none;
-    color: inherit;
-    font-size: 1.1rem;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 1.05rem;
     cursor: pointer;
   }
   .lec-barra {
     flex: 1;
-    height: 14px;
+    height: 12px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--border) 60%, transparent);
+    background: color-mix(in srgb, var(--border) 45%, transparent);
     overflow: hidden;
   }
   .lec-barra span {
     display: block;
     height: 100%;
     width: 0;
-    background: #2e9e5b;
+    background: linear-gradient(90deg, var(--accent), var(--accent-strong));
     border-radius: 999px;
     transition: width 0.35s ease;
   }
   .lec-titulo {
+    font-family: var(--font-heading);
     font-size: 1.05rem;
-    opacity: 0.85;
-    margin: 1rem 0 0;
+    color: var(--text-muted);
+    margin: 1rem 0 0.7rem;
   }
   .lec-pantalla {
-    min-height: 46vh;
+    min-height: min(54vh, 520px);
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 1rem;
-    padding-block: 1.5rem;
+    padding: 1.4rem 1.2rem;
+    background: linear-gradient(180deg, var(--surface-raised-top), var(--surface-bottom));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
   }
   .lec-instruccion {
-    font-size: 1.15rem;
-    font-weight: 700;
     margin: 0;
+    color: var(--accent-text);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .frase-grande {
-    font-size: clamp(2rem, 9vw, 3rem);
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 9vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.15;
     margin: 0;
     overflow-wrap: anywhere;
   }
@@ -437,19 +561,19 @@ const datosCapitulos = [
   }
   .frase-nota {
     margin: 0;
-    opacity: 0.85;
+    color: var(--text-muted);
   }
   .audio-btn {
     align-self: flex-start;
-    min-height: 56px;
-    padding: 0.7rem 1.4rem;
+    min-height: 52px;
+    padding: 0.65rem 1.3rem;
     border-radius: 999px;
     border: 2px solid var(--accent);
-    background: none;
-    color: inherit;
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg-card));
+    color: var(--text);
     font: inherit;
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     cursor: pointer;
   }
   .opciones {
@@ -457,36 +581,39 @@ const datosCapitulos = [
     gap: 0.7rem;
   }
   .opcion {
-    min-height: 64px;
-    padding: 0.9rem 1.1rem;
+    min-height: 60px;
+    padding: 0.85rem 1.1rem;
     border: 2px solid var(--border);
     border-radius: 16px;
-    background: var(--bg-elevated, transparent);
-    color: inherit;
+    background: var(--bg-card);
+    color: var(--text);
     font: inherit;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 600;
     text-align: left;
     cursor: pointer;
     overflow-wrap: anywhere;
+    box-shadow: var(--shadow-card);
   }
   .opcion[aria-pressed='true'] {
     border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-card));
   }
   .opcion:disabled {
-    opacity: 0.6;
+    opacity: 0.65;
     cursor: default;
   }
   .frase-hueco {
-    font-size: clamp(1.6rem, 7vw, 2.2rem);
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 7vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.25;
     margin: 0;
     overflow-wrap: anywhere;
   }
   .fichas-salida {
-    min-height: 64px;
-    border-bottom: 3px solid var(--border);
+    min-height: 60px;
+    border-bottom: 3px solid var(--accent);
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -501,16 +628,17 @@ const datosCapitulos = [
     gap: 0.6rem;
   }
   .ficha {
-    min-height: 56px;
-    padding: 0.7rem 1.2rem;
+    min-height: 54px;
+    padding: 0.65rem 1.15rem;
     border: 2px solid var(--border);
     border-radius: 14px;
-    background: var(--bg-elevated, transparent);
-    color: inherit;
+    background: var(--bg-card);
+    color: var(--text);
     font: inherit;
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: var(--shadow-card);
   }
   .ficha:disabled {
     opacity: 0.35;
@@ -518,25 +646,31 @@ const datosCapitulos = [
   }
   .parejas {
     display: grid;
-    gap: 0.7rem;
+    gap: 0.65rem;
   }
   .pareja-fila {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.7rem;
+    gap: 0.65rem;
   }
   @media (max-width: 420px) {
     .pareja-fila {
       grid-template-columns: 1fr;
     }
+    .v2 {
+      padding-inline: 0.8rem;
+    }
+    .lec-pantalla {
+      padding: 1.15rem 1rem;
+    }
   }
   .pareja {
-    min-height: 60px;
-    padding: 0.8rem;
+    min-height: 58px;
+    padding: 0.75rem;
     border: 2px solid var(--border);
     border-radius: 14px;
-    background: var(--bg-elevated, transparent);
-    color: inherit;
+    background: var(--bg-card);
+    color: var(--text);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -544,21 +678,21 @@ const datosCapitulos = [
   }
   .pareja[aria-pressed='true'] {
     border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-card));
   }
   .pareja.unida {
-    border-color: #2e9e5b;
-    opacity: 0.75;
+    border-color: var(--success-solid);
+    background: color-mix(in srgb, var(--success-solid) 14%, var(--bg-card));
     cursor: default;
   }
   .nombre-input {
     width: 100%;
-    min-height: 60px;
+    min-height: 58px;
     padding: 0.8rem 1rem;
     border-radius: 14px;
     border: 2px solid var(--border);
-    background: var(--bg-elevated, transparent);
-    color: inherit;
+    background: var(--bg-card);
+    color: var(--text);
     font-size: 1.15rem;
   }
   .dialogo {
@@ -576,30 +710,32 @@ const datosCapitulos = [
     padding: 0.8rem 1rem;
     border: 1px solid var(--border);
     border-radius: 14px;
-    font-size: 1.1rem;
+    background: var(--bg-card);
+    font-size: 1.08rem;
     overflow-wrap: anywhere;
   }
   .dialogo li:nth-child(even) {
     margin-left: clamp(0px, 8vw, 2.5rem);
   }
   .dialogo .audio-btn {
-    min-height: 48px;
-    padding: 0.4rem 0.9rem;
+    min-height: 46px;
+    padding: 0.35rem 0.85rem;
     flex: 0 0 auto;
   }
   .lec-feedback {
     border-radius: 16px;
     padding: 1rem 1.1rem;
-    margin-bottom: 1rem;
+    margin-top: 0.9rem;
     font-size: 1.05rem;
   }
   .lec-feedback.bien {
-    background: color-mix(in srgb, #2e9e5b 16%, transparent);
-    border: 2px solid #2e9e5b;
+    background: color-mix(in srgb, var(--success-solid) 16%, var(--bg-card));
+    border: 2px solid var(--success-solid);
+    animation: v2-pop 0.35s ease;
   }
   .lec-feedback.mal {
-    background: color-mix(in srgb, #d64545 14%, transparent);
-    border: 2px solid #d64545;
+    background: color-mix(in srgb, var(--error) 14%, var(--bg-card));
+    border: 2px solid var(--error);
   }
   .lec-feedback strong {
     display: block;
@@ -607,14 +743,19 @@ const datosCapitulos = [
   }
   .lec-acciones {
     position: sticky;
-    bottom: 0;
-    padding-block: 0.8rem;
-    background: var(--bg, inherit);
+    bottom: calc(var(--bottom-nav-h) + var(--bottom-nav-gap) + 0.6rem);
+    z-index: 40;
+    margin-top: 0.9rem;
+    padding: 0.6rem;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
   }
   .v2-grande {
     width: 100%;
-    min-height: 64px;
-    font-size: 1.2rem;
+    min-height: 58px;
+    font-size: 1.18rem;
     font-weight: 800;
     border-radius: 16px;
   }
@@ -623,12 +764,17 @@ const datosCapitulos = [
   }
   .final-card {
     text-align: center;
-    padding-block: 2rem;
+    padding: 2rem 1.15rem;
+    background: linear-gradient(180deg, var(--surface-raised-top), var(--surface-bottom));
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
   }
   .final-estrellas {
     font-size: 2.6rem;
     margin: 0;
     letter-spacing: 0.2rem;
+    animation: v2-celebra 0.7s ease;
   }
   .final-puntos {
     font-size: 1.2rem;
@@ -650,177 +796,24 @@ const datosCapitulos = [
     padding: 0.8rem 1rem;
     border: 1px solid var(--border);
     border-radius: 14px;
+    background: var(--bg-card);
     overflow-wrap: anywhere;
   }
   .final-vocab .audio-btn {
-    min-height: 48px;
-    padding: 0.4rem 0.9rem;
+    min-height: 46px;
+    padding: 0.35rem 0.85rem;
     flex: 0 0 auto;
   }
   .v2 :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
-  }
-
-  /* Identidad V2: aurora suave Frasuna, un color por nivel */
-  .v2-hero {
-    background: linear-gradient(135deg, #0f766e 0%, #2563eb 55%, #7c3aed 100%);
-    color: #fff;
-    border-radius: 24px;
-    padding: 1.4rem 1.25rem;
-    box-shadow: 0 12px 32px rgb(37 99 235 / 0.28);
-  }
-  .v2-hero .eyebrow {
-    opacity: 0.92;
-    font-weight: 700;
-    margin: 0;
-  }
-  .v2-hero p {
-    margin-bottom: 0;
-  }
-  .v2-selector a.activo {
-    background: linear-gradient(135deg, #0f766e, #2563eb);
-    border-color: transparent;
-    color: #fff;
-    box-shadow: 0 8px 20px rgb(37 99 235 / 0.3);
-  }
-  .v2-idiomas a {
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
-    transition: transform 0.15s ease;
-  }
-  .v2-idiomas a:hover {
-    transform: translateY(-2px);
-  }
-  .v2-niveles button {
-    transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-  .v2-niveles button:hover {
-    transform: translateY(-2px);
-  }
-  .v2-niveles button[aria-pressed='true'] {
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    border-color: transparent;
-    color: #fff;
-    box-shadow: 0 8px 20px rgb(124 58 237 / 0.32);
-  }
-  [data-nivel-seccion='A1'] {
-    --nivel: #0f766e;
-  }
-  [data-nivel-seccion='A2'] {
-    --nivel: #16a34a;
-  }
-  [data-nivel-seccion='B1'] {
-    --nivel: #2563eb;
-  }
-  [data-nivel-seccion='B2'] {
-    --nivel: #7c3aed;
-  }
-  [data-nivel-seccion='C1'] {
-    --nivel: #db2777;
-  }
-  [data-nivel-seccion='C2'] {
-    --nivel: #d97706;
-  }
-  .v2-nivel-nota {
-    color: var(--nivel, inherit);
-    font-size: 1.05rem;
-  }
-  .capitulo h2 {
-    border-left: 6px solid var(--nivel, var(--accent));
-    padding-left: 0.6rem;
-  }
-  .ruta {
-    border-left-color: color-mix(in srgb, var(--nivel, var(--accent)) 45%, transparent);
-  }
-  .nodo {
-    background: var(--bg-elevated, transparent);
-    border: 1px solid var(--border);
-    box-shadow: 0 3px 12px rgb(0 0 0 / 0.07);
-    transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease;
-    margin-block: 0.2rem;
-  }
-  .nodo:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
-  }
-  .nodo-circulo {
-    border-color: var(--nivel, var(--accent));
-    background: linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--nivel, var(--accent)) 22%, transparent),
-      transparent
-    );
-    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.08);
-  }
-  .nodo.hecha {
-    border-color: #2e9e5b;
-    background: color-mix(in srgb, #2e9e5b 9%, transparent);
-  }
-  .cap-bloqueado {
-    border-color: color-mix(in srgb, var(--nivel, var(--accent)) 50%, transparent);
-  }
-  .lec-barra span {
-    background: linear-gradient(90deg, #0f766e, #2563eb, #7c3aed);
-  }
-  .frase-grande {
-    letter-spacing: -0.01em;
-  }
-  .audio-btn {
-    background: linear-gradient(135deg, #0f766e, #2563eb);
-    border-color: transparent;
-    color: #fff;
-    box-shadow: 0 6px 16px rgb(37 99 235 / 0.28);
-    transition: transform 0.15s ease;
-  }
-  .audio-btn:hover {
-    transform: translateY(-2px);
-  }
-  .opcion,
-  .ficha,
-  .pareja {
-    transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
-  }
-  .opcion:hover:not(:disabled),
-  .ficha:hover:not(:disabled),
-  .pareja:hover {
-    transform: translateY(-2px);
-  }
-  .v2-grande {
-    background: linear-gradient(135deg, #16a34a, #0f766e);
-    border: none;
-    color: #fff;
-    box-shadow: 0 10px 24px rgb(22 163 74 / 0.32);
-  }
-  .lec-feedback.bien {
-    animation: v2-pop 0.35s ease;
-  }
-  .final-card {
-    background: linear-gradient(
-      160deg,
-      color-mix(in srgb, #7c3aed 12%, transparent),
-      color-mix(in srgb, #0f766e 12%, transparent)
-    );
-    border: 2px solid color-mix(in srgb, #7c3aed 35%, transparent);
-    border-radius: 24px;
-    padding-inline: 1rem;
-    box-shadow: 0 14px 36px rgb(124 58 237 / 0.18);
-  }
-  .final-estrellas {
-    animation: v2-celebra 0.7s ease;
   }
   @keyframes v2-pop {
     0% {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
     60% {
-      transform: scale(1.02);
+      transform: scale(1.015);
     }
     100% {
       transform: scale(1);
@@ -838,24 +831,8 @@ const datosCapitulos = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lec-barra span,
-    .v2-idiomas a,
-    .v2-niveles button,
-    .nodo,
-    .audio-btn,
-    .opcion,
-    .ficha,
-    .pareja {
+    .lec-barra span {
       transition: none;
-    }
-    .v2-idiomas a:hover,
-    .v2-niveles button:hover,
-    .nodo:hover:not(:disabled),
-    .audio-btn:hover,
-    .opcion:hover:not(:disabled),
-    .ficha:hover:not(:disabled),
-    .pareja:hover {
-      transform: none;
     }
     .lec-feedback.bien,
     .final-estrellas {
@@ -1293,10 +1270,7 @@ const datosCapitulos = [
       const id = btn.dataset.leccion || '';
       const hecha = p.hechas.includes(id);
       const anterior = botones[i - 1];
-      const desbloqueada =
-        !anterior ||
-        anterior.dataset.grupo !== btn.dataset.grupo ||
-        p.hechas.includes(anterior.dataset.leccion || '');
+      const desbloqueada = hecha || !anterior || p.hechas.includes(anterior.dataset.leccion || '');
       btn.disabled = !desbloqueada;
       btn.classList.toggle('hecha', hecha);
       const estado = btn.querySelector('[data-nodo-estado]');
@@ -1308,12 +1282,41 @@ const datosCapitulos = [
             : '🔒 Termina la anterior';
       const check = btn.querySelector('[data-nodo-check]');
       if (check) check.textContent = hecha ? '✓' : '';
+      const circulo = btn.querySelector<HTMLElement>('[data-nodo-circulo]');
+      if (circulo) circulo.textContent = desbloqueada ? circulo.dataset.emoji || '' : '🔒';
+      btn.classList.toggle('bloqueada', !desbloqueada);
+      btn.setAttribute(
+        'aria-label',
+        `${btn.getAttribute('aria-label')?.replace(/ · bloqueada$/, '') || ''}${
+          desbloqueada ? '' : ' · bloqueada'
+        }`,
+      );
     });
+    // Candado visible en el selector de nivel hasta desbloquearlo.
+    document.querySelectorAll<HTMLButtonElement>('[data-nivel-btn]').forEach((btnNivel) => {
+      const delNivel = botones.filter((b) => b.dataset.grupo === btnNivel.dataset.nivelBtn);
+      const abierto = delNivel.some((b) => !b.disabled);
+      const candado = btnNivel.querySelector('[data-nivel-candado]');
+      if (candado) candado.textContent = abierto ? '' : '🔒';
+      btnNivel.classList.toggle('bloqueado', !abierto);
+    });
+    const btnRuta = $('[data-continuar-ruta]') as HTMLButtonElement | null;
+    if (btnRuta) {
+      const siguiente = botones.find(
+        (b) => !b.disabled && !p.hechas.includes(b.dataset.leccion || ''),
+      );
+      btnRuta.textContent = siguiente
+        ? p.hechas.length
+          ? 'Continuar donde ibas'
+          : 'Empezar ahora'
+        : 'Ruta completada 🎉';
+      btnRuta.disabled = !siguiente;
+    }
     const prog = $('[data-progreso]');
     if (prog)
       prog.textContent =
         p.hechas.length >= ORDEN.length
-          ? '🎉 Ruta V2 completada: de A1 a C2. ¡Enhorabuena!'
+          ? '🎉 Ruta completada: de A1 a C2. ¡Enhorabuena!'
           : p.hechas.length
             ? `Tu ruta: ${p.hechas.length} de ${ORDEN.length} lecciones hechas`
             : '';
@@ -1681,5 +1684,16 @@ const datosCapitulos = [
         .forEach((sec) => (sec.hidden = sec.dataset.nivelSeccion !== nivel));
     }),
   );
+  $('[data-continuar-ruta]')?.addEventListener('click', () => {
+    const p = leerProgreso();
+    const siguiente = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-leccion]'),
+    ).find((b) => !b.disabled && !p.hechas.includes(b.dataset.leccion || ''));
+    if (!siguiente) return;
+    document
+      .querySelector<HTMLButtonElement>(`[data-nivel-btn="${siguiente.dataset.grupo}"]`)
+      ?.click();
+    siguiente.click();
+  });
   pintarRuta();
 </script>

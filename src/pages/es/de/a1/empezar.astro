@@ -86,7 +86,8 @@ const quiz = [
       <p>
         <small
           >Las explicaciones largas y la gramática quedan como extra para después, en las lecciones
-          completas.</small>
+          completas.</small
+        >
       </p>
     </header>
 
@@ -141,6 +142,42 @@ const quiz = [
       </div>
       <p class="mi-frase" data-mi-frase lang="de" aria-live="polite"></p>
       <p><small>Tu nombre se queda en tu teléfono, no se envía a ningún sitio.</small></p>
+    </section>
+
+    <section class="card" aria-labelledby="paso-dialogo">
+      <h2 id="paso-dialogo">3b · Diálogo: repite las mismas frases</h2>
+      <p>Pocas frases, muchas veces. Lee en voz alta, escucha y vuelve a empezar: así se quedan.</p>
+      <ol class="dialogo" data-lang="de-DE">
+        <li><span>— Hallo! Wie heißt du?</span><SpeakButton text="Hallo! Wie heißt du?" /></li>
+        <li>
+          <span>— Hallo! Ich heiße Ana. Und du?</span><SpeakButton
+            text="Hallo! Ich heiße Ana. Und du?"
+          />
+        </li>
+        <li>
+          <span>— Ich heiße Luis. Freut mich!</span><SpeakButton
+            text="Ich heiße Luis. Freut mich!"
+          />
+        </li>
+        <li>
+          <span>— Freut mich auch! Guten Tag!</span><SpeakButton
+            text="Freut mich auch! Guten Tag!"
+          />
+        </li>
+      </ol>
+      <div class="orden-btns">
+        <button type="button" class="btn btn-primary" data-dialogo-escuchar
+          >▶ Escuchar el diálogo</button
+        >
+        <button type="button" class="btn btn-ghost" data-minuto>⏱ Práctica de 1 minuto</button>
+      </div>
+      <p data-minuto-msg aria-live="polite"></p>
+      <p>
+        <small>
+          En la práctica de 1 minuto: preséntate en voz alta una y otra vez («Hallo! Ich heiße…»)
+          hasta que suene el aviso. Cambia solo el nombre cada vez.
+        </small>
+      </p>
     </section>
 
     <section class="card" aria-labelledby="paso4">
@@ -265,6 +302,25 @@ const quiz = [
       gap: 0.4rem;
       border-left: 3px dotted var(--border);
     }
+    .dialogo {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .dialogo li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.1rem;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .dialogo li:nth-child(even) {
+      margin-left: 2rem;
+    }
     .ruta a {
       display: inline-block;
       padding: 0.55rem 0.9rem;
@@ -368,6 +424,33 @@ const quiz = [
           if (aciertos.size === 3) save({ quiz: true });
         }),
       );
+    });
+    // Diálogo en bucle + práctica de 1 minuto
+    document.querySelector('[data-dialogo-escuchar]')?.addEventListener('click', () => {
+      speak(
+        'Hallo! Wie heißt du? Hallo! Ich heiße Ana. Und du? Ich heiße Luis. Freut mich! Freut mich auch! Guten Tag!',
+        'de-DE',
+      );
+    });
+    let minutoTimer: ReturnType<typeof setInterval> | undefined;
+    document.querySelector('[data-minuto]')?.addEventListener('click', () => {
+      const m = document.querySelector('[data-minuto-msg]');
+      let quedan = 60;
+      clearInterval(minutoTimer);
+      if (m) m.textContent = `⏱ ${quedan}s — preséntate en voz alta, otra vez y otra vez…`;
+      minutoTimer = setInterval(() => {
+        quedan -= 1;
+        if (m)
+          m.textContent =
+            quedan > 0
+              ? `⏱ ${quedan}s — sigue: «Hallo! Ich heiße…»`
+              : '🎉 ¡Minuto cumplido! Esa frase ya es tuya.';
+        if (quedan <= 0) {
+          clearInterval(minutoTimer);
+          speak('Hallo! Ich heiße Ana. Freut mich!', 'de-DE');
+          save({ nombre: true });
+        }
+      }, 1000);
     });
     render();
   </script>

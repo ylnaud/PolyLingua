@@ -41,24 +41,24 @@ function siloOf(url: string): string {
 }
 
 describe('U-03 — baseline de páginas, sitemap y rutas críticas', () => {
-  it('el build genera exactamente 1559 páginas HTML', () => {
+  it('el build genera exactamente 1564 páginas HTML', () => {
     // 1044 rutas de Astro + 404.html, que Astro genera aparte y no cuenta en
     // su propio «page(s) built» (es un archivo de error, no una ruta). La
     // comparativa del blog se conserva renombrada a Frasuna.
-    expect(countHtmlFiles(DIST)).toBe(1559);
+    expect(countHtmlFiles(DIST)).toBe(1564);
   });
 
-  it('el sitemap tiene exactamente 971 URLs (/buscar/ es noindex)', () => {
-    expect(sitemapUrls()).toHaveLength(971);
+  it('el sitemap tiene exactamente 976 URLs (/buscar/ es noindex)', () => {
+    expect(sitemapUrls()).toHaveLength(976);
   });
 
-  it('el sitemap por silo: es 438, en 92, de 424', () => {
+  it('el sitemap por silo: es 443, en 92, de 424', () => {
     const porSilo = new Map<string, number>();
     for (const u of sitemapUrls()) {
       const s = siloOf(u);
       porSilo.set(s, (porSilo.get(s) ?? 0) + 1);
     }
-    expect(porSilo.get('es'), 'silo es').toBe(438);
+    expect(porSilo.get('es'), 'silo es').toBe(443);
     expect(porSilo.get('en'), 'silo en').toBe(92);
     expect(porSilo.get('de'), 'silo de').toBe(424);
   });

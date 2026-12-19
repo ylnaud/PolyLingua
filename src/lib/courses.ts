@@ -100,7 +100,13 @@ export const SPANISH_GLOSS_USER_LANG = 'es';
 // Las herramientas afectadas, por slug. Además de acotar sus rutas, sirve para
 // que el selector de idioma de interfaz no ofrezca "esta misma página en
 // alemán" cuando esa página no se genera.
-export const SPANISH_GLOSS_TOOLS = ['dialogos', 'generador-frases', 'recursos', 'canta-aleman'];
+export const SPANISH_GLOSS_TOOLS = [
+  'dialogos',
+  'generador-frases',
+  'recursos',
+  'canta-aleman',
+  'v2',
+];
 
 export function getSpanishGlossCourseStaticPaths() {
   return COURSE_COMBOS.filter((c) => c.userLang === SPANISH_GLOSS_USER_LANG).map((params) => ({

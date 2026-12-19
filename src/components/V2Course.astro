@@ -1,0 +1,1390 @@
+---
+import { CAPITULOS_V2, CURSOS_V2, type CursoV2 } from '../data/v2';
+
+// Frasuna Versión 2: ruta por capítulos, una tarea por pantalla, frases
+// reales con repetición constante. Contenido 100% original, datos por curso
+// en src/data/v2.ts. La Versión 1 queda intacta: ruta aparte, progreso
+// propio por idioma y sin tocar lecciones ni backups de la V1.
+interface Props {
+  curso: CursoV2;
+}
+const { curso } = Astro.props;
+const leccionesCap1 = [
+  { id: 'hallo', emoji: '👋', titulo: 'Saludos' },
+  { id: 'presentarte', emoji: '🙋', titulo: 'Presentarte' },
+  { id: 'preguntar', emoji: '❓', titulo: 'Preguntar por el nombre' },
+  { id: 'practicar', emoji: '🗣️', titulo: 'Practicar las presentaciones' },
+  { id: 'prueba', emoji: '🏁', titulo: 'Prueba de control' },
+];
+const capitulos = [
+  { n: 1, titulo: 'Saludos y presentaciones', lecciones: leccionesCap1 },
+  ...(CAPITULOS_V2[curso.code] ?? []).map((cap) => ({
+    n: cap.n,
+    titulo: cap.titulo,
+    lecciones: [
+      { id: `cap${cap.n}-frases`, emoji: '💬', titulo: 'Frases nuevas' },
+      { id: `cap${cap.n}-practicar`, emoji: '🗣️', titulo: 'Practicar' },
+      { id: `cap${cap.n}-prueba`, emoji: '🏁', titulo: 'Prueba de control' },
+    ],
+  })),
+];
+---
+
+<main
+  class="v2"
+  data-lang={curso.tts}
+  data-curso={JSON.stringify(curso)}
+  data-capitulos={JSON.stringify(CAPITULOS_V2[curso.code] ?? [])}
+>
+  <nav class="v2-selector" aria-label="Elegir versión de Frasuna">
+    <a href={`/es/${curso.code}/a1/`}>Versión 1</a>
+    <a href={`/es/${curso.code}/v2/`} aria-current="page" class="activo">Versión 2 ✨</a>
+  </nav>
+  <nav class="v2-idiomas" aria-label="Versión 2 en otros idiomas">
+    {
+      CURSOS_V2.map((c) => (
+        <a href={`/es/${c.code}/v2/`} aria-current={c.code === curso.code ? 'page' : undefined}>
+          {c.flag} {c.nombre}
+        </a>
+      ))
+    }
+  </nav>
+
+  <!-- Ruta por capítulos -->
+  <section data-vista-ruta>
+    <header class="v2-hero">
+      <p class="eyebrow">{curso.flag} {curso.nombre} A1 · Versión 2 · Gratis</p>
+      <h1>Tu ruta, capítulo a capítulo</h1>
+      <p>Frases reales desde la primera pantalla. Pocas frases, repetidas hasta que sean tuyas.</p>
+      <p class="v2-progreso" data-progreso aria-live="polite"></p>
+    </header>
+
+    {
+      capitulos.map((cap) => (
+        <section class="capitulo" aria-labelledby={`cap-${cap.n}`}>
+          <h2 id={`cap-${cap.n}`}>
+            Capítulo {cap.n} · {cap.titulo}
+          </h2>
+          <ol class="ruta">
+            {cap.lecciones.map((lec) => (
+              <li>
+                <button
+                  type="button"
+                  class="nodo"
+                  data-leccion={lec.id}
+                  aria-label={`Capítulo ${cap.n}, lección: ${lec.titulo}`}
+                >
+                  <span class="nodo-circulo" aria-hidden="true">
+                    {lec.emoji}
+                  </span>
+                  <span class="nodo-texto">
+                    <strong>
+                      {lec.id === 'hallo' ? `${curso.hola.frase} Saludos` : lec.titulo}
+                    </strong>
+                    <small data-nodo-estado>1 minuto</small>
+                  </span>
+                  <span class="nodo-check" data-nodo-check aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+
+    <p class="v2-nota">
+      ¿Prefieres la de siempre? La <a href={`/es/${curso.code}/a1/`}>Versión 1</a> sigue igual, con todas
+      sus lecciones y tu progreso.
+    </p>
+  </section>
+
+  <!-- Lección: una tarea por pantalla -->
+  <section data-vista-leccion hidden aria-labelledby="lec-titulo">
+    <div class="lec-top">
+      <button type="button" class="lec-salir" data-salir aria-label="Salir de la lección">
+        ✕
+      </button>
+      <div
+        class="lec-barra"
+        role="progressbar"
+        aria-label="Avance de la lección"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        data-barra
+      >
+        <span data-barra-relleno></span>
+      </div>
+    </div>
+    <h2 id="lec-titulo" class="lec-titulo" data-lec-titulo></h2>
+    <div class="lec-pantalla" data-pantalla></div>
+    <div class="lec-feedback" data-feedback hidden aria-live="polite"></div>
+    <div class="lec-acciones">
+      <button type="button" class="btn btn-primary v2-grande" data-continuar>Continuar</button>
+    </div>
+  </section>
+
+  <!-- Final de lección -->
+  <section data-vista-final hidden aria-labelledby="final-titulo">
+    <div class="final-card">
+      <p class="final-estrellas" data-estrellas aria-hidden="true"></p>
+      <h2 id="final-titulo">¡Un paso más cerca!</h2>
+      <p class="final-puntos" data-puntos></p>
+      <h3>Vocabulario aprendido</h3>
+      <ul class="final-vocab" data-vocab></ul>
+      <button type="button" class="btn btn-primary v2-grande" data-volver-ruta>
+        Volver a la ruta
+      </button>
+    </div>
+  </section>
+</main>
+
+<style>
+  .v2 {
+    max-width: 680px;
+    margin-inline: auto;
+    padding: 1rem 1rem 3rem;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .v2 *,
+  .v2 *::before,
+  .v2 *::after {
+    box-sizing: border-box;
+  }
+  .v2-selector {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .v2-selector a {
+    flex: 1;
+    text-align: center;
+    padding: 0.85rem 0.5rem;
+    min-height: 52px;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .v2-selector a.activo {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .v2-idiomas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .v2-idiomas a {
+    padding: 0.55rem 0.9rem;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+  }
+  .v2-idiomas a[aria-current='page'] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .v2-hero h1 {
+    font-size: clamp(1.7rem, 6vw, 2.4rem);
+    margin: 0.3rem 0;
+  }
+  .v2-progreso:empty {
+    display: none;
+  }
+  .v2-progreso {
+    font-weight: 700;
+  }
+  .capitulo {
+    margin-top: 1.75rem;
+  }
+  .capitulo h2 {
+    font-size: 1.25rem;
+  }
+  .ruta {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.4rem;
+    display: grid;
+    gap: 0.25rem;
+    border-left: 3px dotted var(--border);
+  }
+  .nodo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    min-height: 72px;
+    padding: 0.6rem 0.8rem;
+    background: none;
+    border: none;
+    border-radius: 16px;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .nodo:hover:not(:disabled),
+  .nodo:focus-visible {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .nodo:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .nodo-circulo {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    background: var(--bg-elevated, transparent);
+  }
+  .nodo.hecha .nodo-circulo {
+    border-color: #2e9e5b;
+  }
+  .nodo-texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .nodo-texto strong,
+  .nodo-texto small {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .nodo-check {
+    font-size: 1.3rem;
+    color: #2e9e5b;
+    font-weight: 800;
+  }
+  .cap-bloqueado {
+    padding: 0.9rem 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    opacity: 0.8;
+  }
+  .cap-bloqueado.desbloqueado {
+    border-style: solid;
+    border-color: #2e9e5b;
+    opacity: 1;
+    font-weight: 700;
+  }
+  .v2-nota {
+    margin-top: 2rem;
+  }
+  /* Lección */
+  .lec-top {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .lec-salir {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: none;
+    color: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .lec-barra {
+    flex: 1;
+    height: 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--border) 60%, transparent);
+    overflow: hidden;
+  }
+  .lec-barra span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #2e9e5b;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .lec-titulo {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    margin: 1rem 0 0;
+  }
+  .lec-pantalla {
+    min-height: 46vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+  .lec-instruccion {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .frase-grande {
+    font-size: clamp(2rem, 9vw, 3rem);
+    font-weight: 800;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .frase-traduccion {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+  .frase-nota {
+    margin: 0;
+    opacity: 0.85;
+  }
+  .audio-btn {
+    align-self: flex-start;
+    min-height: 56px;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .opciones {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .opcion {
+    min-height: 64px;
+    padding: 0.9rem 1.1rem;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elevated, transparent);
+    color: inherit;
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .opcion[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .opcion:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .frase-hueco {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    font-weight: 800;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .fichas-salida {
+    min-height: 64px;
+    border-bottom: 3px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .fichas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .ficha {
+    min-height: 56px;
+    padding: 0.7rem 1.2rem;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated, transparent);
+    color: inherit;
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ficha:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .parejas {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .pareja-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+  }
+  @media (max-width: 420px) {
+    .pareja-fila {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pareja {
+    min-height: 60px;
+    padding: 0.8rem;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-elevated, transparent);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .pareja[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .pareja.unida {
+    border-color: #2e9e5b;
+    opacity: 0.75;
+    cursor: default;
+  }
+  .nombre-input {
+    width: 100%;
+    min-height: 60px;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--bg-elevated, transparent);
+    color: inherit;
+    font-size: 1.15rem;
+  }
+  .dialogo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .dialogo li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+  }
+  .dialogo li:nth-child(even) {
+    margin-left: clamp(0px, 8vw, 2.5rem);
+  }
+  .dialogo .audio-btn {
+    min-height: 48px;
+    padding: 0.4rem 0.9rem;
+    flex: 0 0 auto;
+  }
+  .lec-feedback {
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+  .lec-feedback.bien {
+    background: color-mix(in srgb, #2e9e5b 16%, transparent);
+    border: 2px solid #2e9e5b;
+  }
+  .lec-feedback.mal {
+    background: color-mix(in srgb, #d64545 14%, transparent);
+    border: 2px solid #d64545;
+  }
+  .lec-feedback strong {
+    display: block;
+    font-size: 1.2rem;
+  }
+  .lec-acciones {
+    position: sticky;
+    bottom: 0;
+    padding-block: 0.8rem;
+    background: var(--bg, inherit);
+  }
+  .v2-grande {
+    width: 100%;
+    min-height: 64px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    border-radius: 16px;
+  }
+  .v2-grande:disabled {
+    opacity: 0.5;
+  }
+  .final-card {
+    text-align: center;
+    padding-block: 2rem;
+  }
+  .final-estrellas {
+    font-size: 2.6rem;
+    margin: 0;
+    letter-spacing: 0.2rem;
+  }
+  .final-puntos {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .final-vocab {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+    text-align: left;
+  }
+  .final-vocab li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+  }
+  .final-vocab .audio-btn {
+    min-height: 48px;
+    padding: 0.4rem 0.9rem;
+    flex: 0 0 auto;
+  }
+  .v2 :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lec-barra span {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { speak } from '../lib/sound';
+
+  type Pantalla =
+    | { tipo: 'aprender'; de: string; es: string; nota: string }
+    | {
+        tipo: 'elegir';
+        instruccion: string;
+        hueco: string;
+        opciones: string[];
+        ok: number;
+        de: string;
+        es: string;
+        nota: string;
+      }
+    | {
+        tipo: 'ordenar';
+        instruccion: string;
+        fichas: string[];
+        respuesta: string[];
+        de: string;
+        es: string;
+        nota: string;
+      }
+    | { tipo: 'parejas'; instruccion: string; pares: [string, string][]; nota: string }
+    | { tipo: 'nombre' }
+    | { tipo: 'dialogo' }
+    | { tipo: 'minuto' };
+
+  const C = JSON.parse(document.querySelector('.v2')?.getAttribute('data-curso') || '{}');
+  const VOCAB: Record<string, [string, string][]> = {
+    hallo: [
+      [C.hola.frase, C.hola.es],
+      [C.manana.frase, C.manana.es],
+      [C.dia.frase, C.dia.es],
+      [C.tarde.frase, C.tarde.es],
+      [C.noche.frase, C.noche.es],
+    ],
+    presentarte: [
+      [C.meLlamoAna, 'Me llamo Ana.'],
+      [C.soyAna, 'Soy Ana.'],
+      [C.encantado, '¡Encantado/a!'],
+    ],
+    preguntar: [
+      [C.pregunta, '¿Cómo te llamas?'],
+      [C.yTu, '¿Y tú?'],
+      [C.encantadoTambien, '¡Encantado/a también!'],
+    ],
+    practicar: [
+      [`${C.hola.frase} ${C.meLlamoAna}`, '¡Hola! Me llamo Ana.'],
+      [C.pregunta, '¿Cómo te llamas?'],
+      [C.encantado, '¡Encantado/a!'],
+    ],
+    prueba: [
+      [C.hola.frase, C.hola.es],
+      [C.meLlamoAna, 'Me llamo Ana.'],
+      [C.pregunta, '¿Cómo te llamas?'],
+      [C.encantado, '¡Encantado/a!'],
+    ],
+  };
+  const aprender = (f: { frase: string; es: string; nota: string }): Pantalla => ({
+    tipo: 'aprender',
+    de: f.frase,
+    es: f.es,
+    nota: f.nota,
+  });
+  const LECCIONES: Record<string, { titulo: string; pantallas: Pantalla[] }> = {
+    hallo: {
+      titulo: `👋 ${C.hola.frase} Saludos`,
+      pantallas: [
+        aprender(C.hola),
+        {
+          tipo: 'elegir',
+          instruccion: 'Completa la frase.',
+          hueco: '___ !',
+          opciones: [C.hola.frase.replace(/[!¡?¿.]/g, '').trim(), C.adios],
+          ok: 0,
+          de: C.hola.frase,
+          es: C.hola.es,
+          nota: `${C.hola.frase} es hola. ${C.adios} es para despedirse.`,
+        },
+        aprender(C.manana),
+        aprender(C.dia),
+        {
+          tipo: 'elegir',
+          instruccion: 'Llegas por la mañana. ¿Qué dices?',
+          hueco: '___ !',
+          opciones: [
+            C.noche.frase.replace(/[!¡?¿.]/g, '').trim(),
+            C.manana.frase.replace(/[!¡?¿.]/g, '').trim(),
+          ],
+          ok: 1,
+          de: C.manana.frase,
+          es: C.manana.es,
+          nota: C.manana.nota,
+        },
+        aprender(C.tarde),
+        aprender(C.noche),
+        {
+          tipo: 'ordenar',
+          instruccion: `Ordena: «${C.noche.es}»`,
+          fichas: C.nocheFichas,
+          respuesta: C.nocheRespuesta,
+          de: C.noche.frase,
+          es: C.noche.es,
+          nota: C.noche.nota,
+        },
+        {
+          tipo: 'elegir',
+          instruccion: 'Es de noche y llegas a casa de un amigo. ¿Qué dices?',
+          hueco: '___ !',
+          opciones: [
+            C.tarde.frase.replace(/[!¡?¿.]/g, '').trim(),
+            C.manana.frase.replace(/[!¡?¿.]/g, '').trim(),
+          ],
+          ok: 0,
+          de: C.tarde.frase,
+          es: C.tarde.es,
+          nota: C.tarde.nota,
+        },
+      ],
+    },
+    presentarte: {
+      titulo: '🙋 Presentarte',
+      pantallas: [
+        { tipo: 'aprender', de: C.meLlamoAna, es: 'Me llamo Ana.', nota: C.notaMeLlamo },
+        {
+          tipo: 'elegir',
+          instruccion: 'Completa la frase.',
+          hueco: '___ Ana.',
+          opciones: [C.meLlamoMal, C.meLlamoPrefijo],
+          ok: 1,
+          de: C.meLlamoAna,
+          es: 'Me llamo Ana.',
+          nota: C.notaMeLlamo,
+        },
+        {
+          tipo: 'aprender',
+          de: C.soyAna,
+          es: 'Soy Ana.',
+          nota: 'Otra forma corta de presentarte.',
+        },
+        {
+          tipo: 'ordenar',
+          instruccion: 'Ordena: «Me llamo Luis»',
+          fichas: [...C.meLlamoLuis.split(' ')].reverse(),
+          respuesta: C.meLlamoLuis.split(' '),
+          de: C.meLlamoLuis,
+          es: 'Me llamo Luis.',
+          nota: C.notaMeLlamo,
+        },
+        { tipo: 'nombre' },
+        {
+          tipo: 'aprender',
+          de: C.encantado,
+          es: '¡Encantado/a!',
+          nota: 'Lo dices justo después de presentarte.',
+        },
+        {
+          tipo: 'elegir',
+          instruccion: 'Completa la frase.',
+          hueco: `${C.hola.frase} ___ Ana. ${C.encantado}`,
+          opciones: [C.meLlamoPrefijo, C.pregunta],
+          ok: 0,
+          de: `${C.hola.frase} ${C.meLlamoAna} ${C.encantado}`,
+          es: '¡Hola! Me llamo Ana. ¡Encantado/a!',
+          nota: 'La pregunta es para preguntar, no para responder.',
+        },
+      ],
+    },
+    preguntar: {
+      titulo: '❓ Preguntar por el nombre',
+      pantallas: [
+        { tipo: 'aprender', de: C.pregunta, es: '¿Cómo te llamas?', nota: C.notaPregunta },
+        {
+          tipo: 'ordenar',
+          instruccion: 'Traduce ordenando: «¿Cómo te llamas?»',
+          fichas: C.preguntaFichas,
+          respuesta: C.preguntaRespuesta,
+          de: C.pregunta,
+          es: '¿Cómo te llamas?',
+          nota: C.notaPregunta,
+        },
+        {
+          tipo: 'aprender',
+          de: C.yTu,
+          es: '¿Y tú?',
+          nota: 'Para devolver la pregunta en dos palabras.',
+        },
+        {
+          tipo: 'elegir',
+          instruccion: 'Te preguntan tu nombre. ¿Qué respondes?',
+          hueco: '___ Luis.',
+          opciones: [C.meLlamoPrefijo, C.pregunta],
+          ok: 0,
+          de: C.meLlamoLuis,
+          es: 'Me llamo Luis.',
+          nota: 'Para responder tu nombre; la otra es la pregunta.',
+        },
+        {
+          tipo: 'parejas',
+          instruccion: 'Une cada pregunta con su respuesta.',
+          pares: [
+            [C.pregunta, C.meLlamoAna],
+            [C.hola.frase, `${C.hola.frase} ${C.encantado}`],
+            [C.yTu, C.soyLuis],
+          ],
+          nota: 'Pregunta y respuesta, siempre juntas.',
+        },
+        {
+          tipo: 'aprender',
+          de: C.encantadoTambien,
+          es: '¡Encantado/a también!',
+          nota: 'Lo respondes cuando te dicen encantado.',
+        },
+      ],
+    },
+    practicar: {
+      titulo: '🗣️ Practicar las presentaciones',
+      pantallas: [
+        { tipo: 'dialogo' },
+        {
+          tipo: 'ordenar',
+          instruccion: 'Ordena: «¡Hola! Me llamo Ana»',
+          fichas: [...`${C.hola.frase} ${C.meLlamoAna}`.split(' ')].reverse(),
+          respuesta: `${C.hola.frase} ${C.meLlamoAna}`.split(' '),
+          de: `${C.hola.frase} ${C.meLlamoAna}`,
+          es: '¡Hola! Me llamo Ana.',
+          nota: 'Saludo primero, nombre después.',
+        },
+        {
+          tipo: 'elegir',
+          instruccion: 'Completa el diálogo.',
+          hueco: `— ${C.pregunta} — ___ Ana.`,
+          opciones: [C.meLlamoPrefijo, C.encantado.replace(/[!¡]/g, '').trim()],
+          ok: 0,
+          de: C.meLlamoAna,
+          es: 'Me llamo Ana.',
+          nota: 'Primero tu nombre; encantado va después.',
+        },
+        { tipo: 'minuto' },
+        {
+          tipo: 'parejas',
+          instruccion: 'Une las parejas.',
+          pares: [
+            [C.manana.frase, C.manana.es],
+            [C.pregunta, '¿Cómo te llamas?'],
+            [C.encantado, '¡Encantado/a!'],
+          ],
+          nota: 'Las mismas frases, otra vez. Así se quedan.',
+        },
+      ],
+    },
+    prueba: {
+      titulo: '🏁 Prueba de control',
+      pantallas: [
+        {
+          tipo: 'elegir',
+          instruccion: 'Prueba 1 de 5 · Llegas por la mañana. ¿Qué dices?',
+          hueco: '___ !',
+          opciones: [
+            C.manana.frase.replace(/[!¡?¿.]/g, '').trim(),
+            C.noche.frase.replace(/[!¡?¿.]/g, '').trim(),
+          ],
+          ok: 0,
+          de: C.manana.frase,
+          es: C.manana.es,
+          nota: C.manana.nota,
+        },
+        {
+          tipo: 'elegir',
+          instruccion: 'Prueba 2 de 5 · Completa la frase.',
+          hueco: '___ Ana.',
+          opciones: [C.meLlamoMal, C.meLlamoPrefijo],
+          ok: 1,
+          de: C.meLlamoAna,
+          es: 'Me llamo Ana.',
+          nota: C.notaMeLlamo,
+        },
+        {
+          tipo: 'ordenar',
+          instruccion: 'Prueba 3 de 5 · «¿Cómo te llamas?»',
+          fichas: C.preguntaFichas,
+          respuesta: C.preguntaRespuesta,
+          de: C.pregunta,
+          es: '¿Cómo te llamas?',
+          nota: C.notaPregunta,
+        },
+        {
+          tipo: 'elegir',
+          instruccion: 'Prueba 4 de 5 · Acabas de presentarte. ¿Qué dices?',
+          hueco: `${C.meLlamoLuis} ___`,
+          opciones: [C.encantado, C.manana.frase],
+          ok: 0,
+          de: C.encantado,
+          es: '¡Encantado/a!',
+          nota: 'Encantado justo después del nombre.',
+        },
+        {
+          tipo: 'elegir',
+          instruccion: 'Prueba 5 de 5 · Es hora de dormir. ¿Qué dices?',
+          hueco: '___ !',
+          opciones: [
+            C.dia.frase.replace(/[!¡?¿.]/g, '').trim(),
+            C.noche.frase.replace(/[!¡?¿.]/g, '').trim(),
+          ],
+          ok: 1,
+          de: C.noche.frase,
+          es: C.noche.es,
+          nota: C.noche.nota,
+        },
+      ],
+    },
+  };
+
+  // Capítulos 2-4: misma estructura (aprender → practicar → prueba).
+  const CAPS = JSON.parse(document.querySelector('.v2')?.getAttribute('data-capitulos') || '[]');
+  const elegirTraduccion = (cap: any, i: number, instruccion: string): Pantalla => {
+    const f = cap.frases[i];
+    const otra = cap.frases[(i + 2) % cap.frases.length];
+    const opciones = i % 2 === 0 ? [f.es, otra.es] : [otra.es, f.es];
+    return {
+      tipo: 'elegir',
+      instruccion,
+      hueco: f.frase,
+      opciones,
+      ok: opciones.indexOf(f.es),
+      de: f.frase,
+      es: f.es,
+      nota: f.nota,
+    };
+  };
+  for (const cap of CAPS) {
+    VOCAB[`cap${cap.n}-frases`] = cap.frases.map((f: any) => [f.frase, f.es]);
+    VOCAB[`cap${cap.n}-practicar`] = VOCAB[`cap${cap.n}-frases`];
+    VOCAB[`cap${cap.n}-prueba`] = VOCAB[`cap${cap.n}-frases`];
+    LECCIONES[`cap${cap.n}-frases`] = {
+      titulo: `💬 Capítulo ${cap.n} · Frases nuevas`,
+      pantallas: [
+        aprender(cap.frases[0]),
+        aprender(cap.frases[1]),
+        elegirTraduccion(cap, 0, '¿Qué significa?'),
+        aprender(cap.frases[2]),
+        elegirTraduccion(cap, 1, '¿Qué significa?'),
+      ],
+    };
+    LECCIONES[`cap${cap.n}-practicar`] = {
+      titulo: `🗣️ Capítulo ${cap.n} · Practicar`,
+      pantallas: [
+        aprender(cap.frases[3]),
+        aprender(cap.frases[4]),
+        {
+          tipo: 'parejas',
+          instruccion: 'Une cada frase con su significado.',
+          pares: [
+            [cap.frases[0].frase, cap.frases[0].es],
+            [cap.frases[1].frase, cap.frases[1].es],
+            [cap.frases[2].frase, cap.frases[2].es],
+          ],
+          nota: 'Las mismas frases, otra vez. Así se quedan.',
+        },
+        {
+          tipo: 'ordenar',
+          instruccion: `Ordena: «${cap.frases[1].es}»`,
+          fichas: [...cap.frases[1].frase.split(' ')].reverse(),
+          respuesta: cap.frases[1].frase.split(' '),
+          de: cap.frases[1].frase,
+          es: cap.frases[1].es,
+          nota: cap.frases[1].nota,
+        },
+        elegirTraduccion(cap, 3, '¿Qué significa?'),
+      ],
+    };
+    LECCIONES[`cap${cap.n}-prueba`] = {
+      titulo: `🏁 Capítulo ${cap.n} · Prueba de control`,
+      pantallas: [
+        elegirTraduccion(cap, 0, 'Prueba 1 de 4 · ¿Qué significa?'),
+        elegirTraduccion(cap, 2, 'Prueba 2 de 4 · ¿Qué significa?'),
+        {
+          tipo: 'ordenar',
+          instruccion: `Prueba 3 de 4 · «${cap.frases[1].es}»`,
+          fichas: [...cap.frases[1].frase.split(' ')].reverse(),
+          respuesta: cap.frases[1].frase.split(' '),
+          de: cap.frases[1].frase,
+          es: cap.frases[1].es,
+          nota: cap.frases[1].nota,
+        },
+        elegirTraduccion(cap, 4, 'Prueba 4 de 4 · ¿Qué significa?'),
+      ],
+    };
+  }
+  const ORDEN = [
+    'hallo',
+    'presentarte',
+    'preguntar',
+    'practicar',
+    'prueba',
+    ...CAPS.flatMap((cap: any) => [
+      `cap${cap.n}-frases`,
+      `cap${cap.n}-practicar`,
+      `cap${cap.n}-prueba`,
+    ]),
+  ];
+  const KEY = `frasuna-v2-${C.code}-progreso-v1`;
+
+  const $ = <T extends Element>(sel: string) => document.querySelector<T>(sel);
+  const vistaRuta = $('[data-vista-ruta]') as HTMLElement;
+  const vistaLeccion = $('[data-vista-leccion]') as HTMLElement;
+  const vistaFinal = $('[data-vista-final]') as HTMLElement;
+  const pantallaEl = $('[data-pantalla]') as HTMLElement;
+  const feedbackEl = $('[data-feedback]') as HTMLElement;
+  const btnContinuar = $('[data-continuar]') as HTMLButtonElement;
+
+  type Progreso = { hechas: string[]; prueba: boolean };
+  const leerProgreso = (): Progreso => {
+    try {
+      const p = JSON.parse(localStorage.getItem(KEY) || '{}');
+      return { hechas: Array.isArray(p.hechas) ? p.hechas : [], prueba: !!p.prueba };
+    } catch {
+      return { hechas: [], prueba: false };
+    }
+  };
+  const guardarProgreso = (p: Progreso) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(p));
+    } catch {}
+  };
+
+  function pintarRuta() {
+    const p = leerProgreso();
+    document.querySelectorAll<HTMLButtonElement>('[data-leccion]').forEach((btn, i) => {
+      const id = btn.dataset.leccion || '';
+      const hecha = p.hechas.includes(id);
+      const desbloqueada = i === 0 || p.hechas.includes(ORDEN[i - 1] || '');
+      btn.disabled = !desbloqueada;
+      btn.classList.toggle('hecha', hecha);
+      const estado = btn.querySelector('[data-nodo-estado]');
+      if (estado)
+        estado.textContent = hecha
+          ? 'Completada ✓ · toca para repetir'
+          : desbloqueada
+            ? '1 minuto'
+            : '🔒 Termina la anterior';
+      const check = btn.querySelector('[data-nodo-check]');
+      if (check) check.textContent = hecha ? '✓' : '';
+    });
+    const prog = $('[data-progreso]');
+    if (prog)
+      prog.textContent =
+        p.hechas.length >= ORDEN.length
+          ? '🎉 Capítulos 1 a 4 completados. ¡Ya te presentas y hablas de ti!'
+          : p.hechas.length
+            ? `Tu ruta: ${p.hechas.length} de ${ORDEN.length} lecciones hechas`
+            : '';
+  }
+
+  // Estado de la lección en curso
+  let leccionId = '';
+  let cola: Pantalla[] = [];
+  let indice = 0;
+  let totalEjercicios = 0;
+  let aciertosPrimera = 0;
+  let vistos = new Set<Pantalla>();
+  let esperandoContinuar: (() => void) | null = null;
+  let minutoTimer: ReturnType<typeof setInterval> | undefined;
+
+  const esEjercicio = (p: Pantalla) =>
+    p.tipo === 'elegir' || p.tipo === 'ordenar' || p.tipo === 'parejas';
+
+  function mostrar(vista: HTMLElement) {
+    [vistaRuta, vistaLeccion, vistaFinal].forEach((v) => (v.hidden = v !== vista));
+    window.scrollTo({ top: 0 });
+  }
+
+  function pintarBarra() {
+    const pct = cola.length ? Math.round((indice / cola.length) * 100) : 0;
+    const barra = $('[data-barra]') as HTMLElement;
+    barra.setAttribute('aria-valuenow', String(pct));
+    ($('[data-barra-relleno]') as HTMLElement).style.width = `${pct}%`;
+  }
+
+  function botonAudio(texto: string, etiqueta = '🔊 Escuchar'): HTMLButtonElement {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'audio-btn';
+    b.textContent = etiqueta;
+    b.setAttribute('aria-label', `Escuchar: ${texto}`);
+    b.addEventListener('click', () => speak(texto, C.tts));
+    return b;
+  }
+  const el = (tag: string, clase: string, texto: string) => {
+    const n = document.createElement(tag);
+    n.className = clase;
+    n.textContent = texto;
+    return n;
+  };
+
+  function feedback(bien: boolean, de: string, es: string, nota: string) {
+    feedbackEl.hidden = false;
+    feedbackEl.className = `lec-feedback ${bien ? 'bien' : 'mal'}`;
+    feedbackEl.replaceChildren(
+      el('strong', '', bien ? '✓ Correcto' : 'Casi. La frase es:'),
+      el('span', '', `${de} — ${es}`),
+      document.createElement('br'),
+      el('small', '', nota),
+    );
+    if (bien) speak(de, C.tts);
+    btnContinuar.disabled = false;
+    btnContinuar.focus();
+  }
+
+  function responder(p: Pantalla, bien: boolean, de: string, es: string, nota: string) {
+    if (!vistos.has(p)) {
+      vistos.add(p);
+      if (bien) aciertosPrimera += 1;
+    }
+    if (!bien) {
+      // Se repite más adelante en la misma lección.
+      const pos = Math.min(indice + 3, cola.length);
+      cola.splice(pos, 0, p);
+    }
+    feedback(bien, de, es, nota);
+    esperandoContinuar = () => {
+      indice += 1;
+      pintarPantalla();
+    };
+  }
+
+  function pintarPantalla() {
+    clearInterval(minutoTimer);
+    feedbackEl.hidden = true;
+    esperandoContinuar = null;
+    pintarBarra();
+    if (indice >= cola.length) return terminarLeccion();
+    const p = cola[indice]!;
+    pantallaEl.replaceChildren();
+    btnContinuar.textContent = 'Continuar';
+    btnContinuar.disabled = true;
+
+    if (p.tipo === 'aprender') {
+      pantallaEl.append(
+        el('p', 'lec-instruccion', 'Frase nueva. Escucha y repite en voz alta:'),
+        el('p', 'frase-grande', p.de),
+        el('p', 'frase-traduccion', p.es),
+        el('p', 'frase-nota', p.nota),
+        botonAudio(p.de),
+      );
+      (pantallaEl.children[1] as HTMLElement).lang = C.code;
+      btnContinuar.disabled = false;
+      esperandoContinuar = () => {
+        indice += 1;
+        pintarPantalla();
+      };
+    } else if (p.tipo === 'elegir') {
+      const opciones = document.createElement('div');
+      opciones.className = 'opciones';
+      p.opciones.forEach((op, i) => {
+        const b = el('button', 'opcion', op) as HTMLButtonElement;
+        b.type = 'button';
+        b.lang = C.code;
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => {
+          opciones
+            .querySelectorAll('button')
+            .forEach((x) => ((x as HTMLButtonElement).disabled = true));
+          b.setAttribute('aria-pressed', 'true');
+          responder(p, i === p.ok, p.de, p.es, p.nota);
+        });
+        opciones.append(b);
+      });
+      pantallaEl.append(
+        el('p', 'lec-instruccion', p.instruccion),
+        el('p', 'frase-hueco', p.hueco),
+        opciones,
+      );
+    } else if (p.tipo === 'ordenar') {
+      const salida = el('p', 'fichas-salida', '…');
+      salida.setAttribute('aria-live', 'polite');
+      const fichas = document.createElement('div');
+      fichas.className = 'fichas';
+      const elegidas: string[] = [];
+      p.fichas.forEach((f) => {
+        const b = el('button', 'ficha', f) as HTMLButtonElement;
+        b.type = 'button';
+        b.lang = C.code;
+        b.addEventListener('click', () => {
+          b.disabled = true;
+          elegidas.push(f);
+          salida.textContent = elegidas.join(' ');
+          if (elegidas.length === p.respuesta.length) {
+            const bien = elegidas.every((w, i) => w === p.respuesta[i]);
+            responder(p, bien, p.de, p.es, p.nota);
+          }
+        });
+        fichas.append(b);
+      });
+      pantallaEl.append(el('p', 'lec-instruccion', p.instruccion), salida, fichas);
+    } else if (p.tipo === 'parejas') {
+      const caja = document.createElement('div');
+      caja.className = 'parejas';
+      let elegida: { btn: HTMLButtonElement; par: number } | null = null;
+      let unidas = 0;
+      let fallos = 0;
+      const respuestas = [...p.pares].reverse();
+      p.pares.forEach(([de], i) => {
+        const fila = document.createElement('div');
+        fila.className = 'pareja-fila';
+        const bDe = el('button', 'pareja', de) as HTMLButtonElement;
+        bDe.type = 'button';
+        bDe.lang = 'de';
+        bDe.setAttribute('aria-pressed', 'false');
+        const [esTexto] = [respuestas[i]![1]];
+        const parEs = p.pares.findIndex(([, es]) => es === esTexto);
+        const bEs = el('button', 'pareja', esTexto) as HTMLButtonElement;
+        bEs.type = 'button';
+        bEs.setAttribute('aria-pressed', 'false');
+        const tocar = (btn: HTMLButtonElement, par: number, esDe: boolean) => {
+          if (btn.classList.contains('unida')) return;
+          if (esDe) speak(de, C.tts);
+          if (!elegida) {
+            elegida = { btn, par };
+            btn.setAttribute('aria-pressed', 'true');
+            return;
+          }
+          if (elegida.btn === btn) {
+            elegida = null;
+            btn.setAttribute('aria-pressed', 'false');
+            return;
+          }
+          if (elegida.par === par) {
+            [elegida.btn, btn].forEach((x) => {
+              x.classList.add('unida');
+              x.setAttribute('aria-pressed', 'false');
+            });
+            elegida = null;
+            unidas += 1;
+            if (unidas === p.pares.length)
+              responder(
+                p,
+                fallos === 0,
+                p.pares.map(([d]) => d).join(' '),
+                p.pares.map(([, e]) => e).join(' '),
+                p.nota,
+              );
+          } else {
+            fallos += 1;
+            elegida.btn.setAttribute('aria-pressed', 'false');
+            elegida = null;
+            feedbackEl.hidden = false;
+            feedbackEl.className = 'lec-feedback mal';
+            feedbackEl.replaceChildren(
+              el('strong', '', 'Esa pareja no va junta. Prueba otra vez.'),
+            );
+          }
+        };
+        bDe.addEventListener('click', () => tocar(bDe, i, true));
+        bEs.addEventListener('click', () => tocar(bEs, parEs, false));
+        fila.append(bDe, bEs);
+        caja.append(fila);
+      });
+      pantallaEl.append(el('p', 'lec-instruccion', p.instruccion), caja);
+    } else if (p.tipo === 'nombre') {
+      const input = document.createElement('input');
+      input.className = 'nombre-input';
+      input.type = 'text';
+      input.autocomplete = 'given-name';
+      input.placeholder = 'Tu nombre. Ej.: Duanly';
+      input.setAttribute('aria-label', 'Tu nombre');
+      const miFrase = el('p', 'frase-grande', '');
+      miFrase.setAttribute('aria-live', 'polite');
+      const btn = botonAudio('', '🔊 Escuchar mi frase');
+      btn.addEventListener('click', () => {
+        const nombre = input.value.trim().slice(0, 40);
+        if (!nombre) {
+          miFrase.textContent = 'Escribe tu nombre primero.';
+          return;
+        }
+        const frase = C.minuto.replace('{nombre}', nombre);
+        miFrase.textContent = frase;
+        speak(frase, C.tts);
+        btnContinuar.disabled = false;
+      });
+      pantallaEl.append(
+        el('p', 'lec-instruccion', 'Ahora tú. Preséntate con tu nombre:'),
+        input,
+        btn,
+        miFrase,
+        el('p', 'frase-nota', 'Tu nombre se queda en tu teléfono, no se envía a ningún sitio.'),
+      );
+      esperandoContinuar = () => {
+        indice += 1;
+        pintarPantalla();
+      };
+    } else if (p.tipo === 'dialogo') {
+      const lineas: [string, string][] = [
+        [`— ${C.hola.frase} ${C.pregunta}`, `${C.hola.frase} ${C.pregunta}`],
+        [`— ${C.hola.frase} ${C.meLlamoAna} ${C.yTu}`, `${C.hola.frase} ${C.meLlamoAna} ${C.yTu}`],
+        [`— ${C.meLlamoLuis} ${C.encantado}`, `${C.meLlamoLuis} ${C.encantado}`],
+        [`— ${C.encantadoTambien} ${C.dia.frase}`, `${C.encantadoTambien} ${C.dia.frase}`],
+      ];
+      const lista = document.createElement('ol');
+      lista.className = 'dialogo';
+      lineas.forEach(([texto, audio]) => {
+        const li = document.createElement('li');
+        li.append(el('span', '', texto), botonAudio(audio, '🔊'));
+        lista.append(li);
+      });
+      const todo = botonAudio('', '▶ Escuchar el diálogo entero');
+      todo.addEventListener('click', () => speak(lineas.map(([, a]) => a).join(' '), C.tts));
+      pantallaEl.append(
+        el('p', 'lec-instruccion', 'Diálogo: las mismas frases, otra vez. Lee en voz alta.'),
+        lista,
+        todo,
+      );
+      btnContinuar.disabled = false;
+      esperandoContinuar = () => {
+        indice += 1;
+        pintarPantalla();
+      };
+    } else if (p.tipo === 'minuto') {
+      const cuenta = el('p', 'frase-grande', '⏱ 60s');
+      cuenta.setAttribute('aria-live', 'polite');
+      const btn = botonAudio('', '⏱ Empezar el minuto');
+      btn.addEventListener('click', () => {
+        let quedan = 60;
+        btn.disabled = true;
+        clearInterval(minutoTimer);
+        minutoTimer = setInterval(() => {
+          quedan -= 1;
+          cuenta.textContent =
+            quedan > 0 ? `⏱ ${quedan}s` : '🎉 ¡Minuto cumplido! Esa frase ya es tuya.';
+          if (quedan <= 0) {
+            clearInterval(minutoTimer);
+            speak(C.minuto.replace('{nombre}', 'Ana'), C.tts);
+            btnContinuar.disabled = false;
+          }
+        }, 1000);
+      });
+      pantallaEl.append(
+        el(
+          'p',
+          'lec-instruccion',
+          'Práctica de 1 minuto: preséntate en voz alta una y otra vez. Cambia solo el nombre cada vez.',
+        ),
+        el('p', 'frase-traduccion', `«${C.minuto.replace('{nombre}', '…')}»`),
+        cuenta,
+        btn,
+      );
+      esperandoContinuar = () => {
+        indice += 1;
+        pintarPantalla();
+      };
+    }
+  }
+
+  function terminarLeccion() {
+    const pct = totalEjercicios ? Math.round((aciertosPrimera / totalEjercicios) * 100) : 100;
+    const estrellas = pct >= 90 ? '⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
+    ($('[data-estrellas]') as HTMLElement).textContent = estrellas;
+    ($('[data-puntos]') as HTMLElement).textContent =
+      `Puntuación: ${pct}% · ${aciertosPrimera} de ${totalEjercicios} a la primera`;
+    const vocab = $('[data-vocab]') as HTMLElement;
+    vocab.replaceChildren(
+      ...(VOCAB[leccionId] || []).map(([de, es]) => {
+        const li = document.createElement('li');
+        const texto = document.createElement('span');
+        texto.append(el('strong', '', de), document.createElement('br'), el('small', '', es));
+        li.append(texto, botonAudio(de, '🔊'));
+        return li;
+      }),
+    );
+    const p = leerProgreso();
+    if (!p.hechas.includes(leccionId)) p.hechas.push(leccionId);
+    if (leccionId === 'prueba') p.prueba = true;
+    guardarProgreso(p);
+    mostrar(vistaFinal);
+  }
+
+  function empezarLeccion(id: string) {
+    const lec = LECCIONES[id];
+    if (!lec) return;
+    leccionId = id;
+    cola = [...lec.pantallas];
+    indice = 0;
+    vistos = new Set();
+    aciertosPrimera = 0;
+    totalEjercicios = cola.filter(esEjercicio).length;
+    ($('[data-lec-titulo]') as HTMLElement).textContent = lec.titulo;
+    mostrar(vistaLeccion);
+    pintarPantalla();
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-leccion]')
+    .forEach((btn) =>
+      btn.addEventListener('click', () => empezarLeccion(btn.dataset.leccion || '')),
+    );
+  btnContinuar.addEventListener('click', () => esperandoContinuar?.());
+  $('[data-salir]')?.addEventListener('click', () => {
+    clearInterval(minutoTimer);
+    pintarRuta();
+    mostrar(vistaRuta);
+  });
+  $('[data-volver-ruta]')?.addEventListener('click', () => {
+    pintarRuta();
+    mostrar(vistaRuta);
+  });
+  pintarRuta();
+</script>

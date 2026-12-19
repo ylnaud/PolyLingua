@@ -73,14 +73,14 @@ describe('U-04 — A1 es→de sin regresión', () => {
     expect(slugsReales).toEqual([...SLUGS_ESPERADOS].sort());
   });
 
-  it('el build genera exactamente 34 páginas bajo /es/de/a1/', () => {
-    // 32 lecciones + el índice del nivel + examen.astro (página especial,
+  it('el build genera exactamente 35 páginas bajo /es/de/a1/', () => {
+    // 32 lecciones + índice del nivel + examen + capítulo 1 guiado (empezar.astro) (página especial,
     // no viene de una lección — la misma clase de página que causó el
     // defecto D0 de U-01 cuando se olvidó del eje userLang).
     const paginas = readdirSync(DIST_LEVEL_DIR, { withFileTypes: true, recursive: true }).filter(
       (e) => e.isFile() && e.name === 'index.html',
     );
-    expect(paginas).toHaveLength(34);
+    expect(paginas).toHaveLength(35);
   });
 
   it('exactamente 106 items de quiz y 170 de exercises, sumados', () => {
